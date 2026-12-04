@@ -42,6 +42,17 @@ Breadcrumb, then `ProductDetail`: a two-column `Gallery` and a sticky buy panel 
 
 The phone buy bar (`rp-buybar`) shows the sale price and a marigold "Add to bag · 4Y". `Lightbox` opens on image tap, then `FabricBand` and the "Complete the look" rail. Add to bag opens the `CartDrawer`. Include `Product` JSON-LD (name, image, price, availability) and a unique title and meta description per CLAUDE.md.
 
+## Utility pages (v10.5)
+
+| Route | Card | Notes |
+|---|---|---|
+| `/checkout` payment step, `/checkout/pay`, `/checkout/payment-return` | `PaymentPages` | Four ways to pay: Cash on delivery, JazzCash, Easypaisa, card. Card details are typed on the provider's hosted page, never in our form (this corrects `CheckoutPage`). One calm page per payment state. |
+| `/cod/confirm` | `CodConfirmPage` | Confirm or cancel a COD order from the email link; confirmed, cancelled, already handled, link not usable. |
+| `/track-order`, `/track-parcel` | `TrackOrderPage` | Guest tracking by order number + mobile, or by waybill. |
+| `/account/verify-email`, `/newsletter/subscribed`, `/newsletter/unsubscribed`, `/notify-me/requested`, `/account/preferences` | `AccountResultPages` | One pattern (`rp-state`): icon + words, `<h1>`, one sentence, one way forward. |
+
+All of these are `noindex` and never cached.
+
 ## Bag and checkout (later)
 
 The bag is the `CartDrawer`; the full cart is `CartPage` (`CartEmpty` when empty). Checkout is one page, guest by default: `CheckoutPage` (mobile number, address, delivery, payment: Cash on delivery, Card, review) then `OrderConfirmation`. **Open question:** does the bag icon open the drawer only, or also link to the cart page? The cart, checkout and accounts are not yet specified (cart is Sprint 11; FR-39 vs SEC-02 is undecided), so these are design proposals, not approved scope.

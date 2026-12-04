@@ -1,0 +1,1 @@
+Small pages a link or a form without JavaScript lands on. One pattern (`rp-state`): a tinted icon that also says the result in words, an `<h1>`, one sentence, one way forward. Words are the app's own. Plus **Email preferences**: one switch for news and offers, and a line saying order emails always arrive. All `noindex`, never cached.

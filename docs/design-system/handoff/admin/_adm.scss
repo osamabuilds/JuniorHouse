@@ -331,3 +331,31 @@
 @media (min-width: 40rem) { .adm-dodont { grid-template-columns: 1fr 1fr; } .adm-ends { grid-template-columns: 1fr 1fr; } .adm-sees { grid-template-columns: repeat(3, 1fr); } .adm-scn li { grid-template-columns: 110px 1fr auto; align-items: start; } .adm-scn .adm-badge { grid-column: auto; } }
 .adm-flow__stage li em { font: 600 12px/16px var(--font-sans); font-style: normal; margin-top: 6px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .adm-helpbtn { font-weight: 700; }
+
+/* v10.5 Admin sign-in, two-step verification and print documents */
+.adm-auth { min-height: 100%; display: grid; place-items: start center; padding: 48px 16px; }
+.adm-auth__box { width: 100%; max-width: 380px; display: grid; gap: 12px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.adm-auth__box h1 { margin: 12px 0 0; font: 700 24px/30px var(--font-display); } .adm-auth__lead { margin: 0 0 8px; color: var(--ink-muted); }
+.adm-auth__box .adm-btn--primary { width: 100%; justify-content: center; margin-top: 4px; }
+.adm-code-in { font: 600 22px/1 var(--font-sans); letter-spacing: .3em; text-align: center; }
+.adm-qr { display: grid; grid-template-columns: repeat(21, 1fr); grid-template-rows: repeat(21, 1fr); width: 168px; height: 168px; padding: 8px; margin: 8px 0; border: 1px solid var(--line); background: #fff; }
+.adm-qr i { background: #111; }
+.adm-codes { list-style: none; margin: 0; padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--surface-sunken); border-radius: 8px; }
+.adm-codes code { font: 600 14px/20px ui-monospace, Menlo, monospace; letter-spacing: .06em; }
+.adm-paper { background: #fff; color: #000; padding: 36px; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.08); font: 400 13px/18px var(--font-sans); display: grid; gap: 18px; align-content: start; }
+.adm-paper h2 { margin: 0 0 6px; font: 700 10px/14px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; } .adm-paper p { margin: 0; }
+.pp-h { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 12px; border-bottom: 2px solid #000; } .pp-h div { display: grid; text-align: right; } .pp-h b { font-size: 16px; }
+.pp-logo { font: 500 28px/1 var(--font-display); letter-spacing: -0.03em; }
+.pp-t { width: 100%; border-collapse: collapse; } .pp-t th { text-align: left; font: 700 10px/14px var(--font-sans); letter-spacing: .1em; text-transform: uppercase; border-bottom: 2px solid #000; padding: 6px 4px; } .pp-t td { padding: 7px 4px; border-bottom: 1px solid #000; } .pp-t .n { text-align: right; } .pp-box { font-size: 16px; text-align: center; }
+.pp-tot { display: flex; justify-content: space-between; padding-top: 8px; font-size: 15px; }
+.pp-cod { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border: 3px solid #000; font-size: 15px; } .pp-cod b { font-size: 22px; }
+.pp-foot { font-size: 11px; }
+.pp-lab { display: grid; gap: 10px; border: 2px solid #000; padding: 14px; height: 100%; } .pp-lab__top { display: flex; justify-content: space-between; align-items: center; }
+.pp-bar { height: 64px; background: repeating-linear-gradient(90deg, #000 0 2px, #fff 2px 4px, #000 4px 7px, #fff 7px 8px, #000 8px 9px, #fff 9px 12px); }
+.pp-wb { text-align: center; font: 700 16px/1 ui-monospace, Menlo, monospace; letter-spacing: .1em; }
+.pp-lab small { display: block; font: 700 9px/12px var(--font-sans); letter-spacing: .14em; }
+.pp-lab__to { display: grid; padding: 10px 0; border-top: 2px solid #000; border-bottom: 2px solid #000; font-size: 15px; line-height: 21px; } .pp-lab__to b { font-size: 20px; line-height: 26px; }
+.pp-lab__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .pp-lab__row b { font-size: 15px; } .pp-lab__row div:first-child b { font-size: 18px; }
+.pp-lab__from { font-size: 11px; line-height: 15px; }
+.pp-sign { display: grid; grid-template-columns: 2fr 2fr 1fr; gap: 24px; margin-top: 24px; } .pp-sign div { border-top: 1px solid #000; padding-top: 6px; font-size: 11px; }
+@media print { .adm-paper { box-shadow: none; padding: 0; } }

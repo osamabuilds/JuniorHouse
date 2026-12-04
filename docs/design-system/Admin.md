@@ -55,6 +55,8 @@ Every admin route is drawn by one of the pattern cards. Build a screen by copyin
 
 | Area | Screens | Pattern card |
 |---|---|---|
+| Sign in | Sign in, two-step code, first password, two-step setup, recovery codes | `AdminSignIn` |
+| Print | Packing slip, shipping label, manifest | `AdminPrintDocs` |
 | Today | Home | `AdminDashboard` |
 | Sell | Orders (queue), one order | `AdminList`, `AdminOrder` |
 | Sell | Discount codes, Delivery fees, Notify-me demand | `AdminList` + a side form like `AdminStorefrontMenu`'s edit panel |
