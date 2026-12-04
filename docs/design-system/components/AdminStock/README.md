@@ -1,0 +1,1 @@
+Stock and adjustments. The table explains **Available** in its footer. An adjustment asks for what was counted (the difference is worked out and shown), a reason whose option text includes its meaning, and a required note. The primary button states the change ("Record −1") so nobody guesses what will happen. Adjustments can never be edited, which the hint says before saving.

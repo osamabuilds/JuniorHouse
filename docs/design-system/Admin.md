@@ -26,6 +26,7 @@ Same routes and permissions; only grouping and labels change. A group shows only
 | Today | `/` (new home, see Open questions) |
 | Sell | Orders `/orders`, Discount codes `/discounts`, Delivery fees `/shipping`, Notify-me demand `/customers/notify-me` |
 | Fulfil | Pick `/fulfilment/pick`, Pack `/fulfilment/pack`, Pick exceptions `/fulfilment/exceptions` |
+| Ship (new) | Shipments `/dispatch/shipments`, Booking queue `/dispatch/queue`, Manifests `/dispatch/manifests`, COD reconciliation `/dispatch/cod`, Returned parcels `/returns` |
 | Warehouse | Putaway, Stock, Stock alerts, Bins, Adjustments, Cycle counts (`/warehouse/*`) |
 | Make | Vendors, Purchase orders, Production, Receiving & QC, Labelling |
 | Catalog | Products and Size charts `/catalog/*`, Styles, Reference data |
@@ -48,29 +49,34 @@ Landmarks (`header`, `nav`, `main`, `aside`) and one `<h1>` per page; `aria-curr
 
 ## Screen map (every route has a pattern)
 
+Start with `AdminFlowMap` (the six stages) and `AdminStatuses` (what every status means). Words, labels and the one-sentence purpose of every screen are in [`AdminGuide.md`](AdminGuide.md).
+
 Every admin route is drawn by one of the pattern cards. Build a screen by copying its card and swapping the content; do not invent a new layout.
 
 | Area | Screens | Pattern card |
 |---|---|---|
 | Today | Home | `AdminDashboard` |
-| Sell | Orders (queue) | `AdminList` (list), `AdminDetail` (order) |
+| Sell | Orders (queue), one order | `AdminList`, `AdminOrder` |
 | Sell | Discount codes, Delivery fees, Notify-me demand | `AdminList` + a side form like `AdminStorefrontMenu`'s edit panel |
 | Fulfil | Pick | `AdminStation` |
 | Fulfil | Pack, packing slips | `AdminPackStation` |
 | Fulfil | Pick exceptions | `AdminList` |
-| Shipping | Bookings, Manual booking queue, Manifests, Labels, Tracking, COD reconciliation | `AdminList` (+ `AdminDetail` for one booking or manifest) |
+| Ship | Shipments, Booking queue, Manifests, Labels, Tracking | `AdminShipments`, `AdminList` (+ `AdminDetail` for one manifest) |
+| Ship | COD reconciliation | `AdminCod` |
 | Warehouse | Putaway | `AdminStation` |
-| Warehouse | Stock, Stock ledger, Stock alerts, Bins, Adjustments, Cycle counts | `AdminList` (+ `AdminDetail`) |
-| Make | Vendors, Purchase orders, Production runs | `AdminList`, `AdminDetail` |
+| Warehouse | Stock, Adjustments | `AdminStock` |
+| Warehouse | Stock alerts, Bins, Cycle counts | `AdminList` (+ `AdminDetail`) |
+| Make | Vendors, Purchase orders, Production runs | `AdminList`, `AdminDetail`, `AdminPurchaseOrderNew` (new PO) |
 | Make | Receiving & QC | `AdminQuality` |
 | Make | Labelling (label work, print jobs, variants) | `AdminList` + `AdminStation` for printing |
-| Returns | Reverse QC | `AdminQuality` (same result badges and blocking banner) |
+| Ship | Returned parcels (reverse QC) | `AdminReturns` |
 | Catalog | Products, Styles | `AdminList`, `AdminProductEditor` |
 | Catalog | Size charts | `AdminSizeCharts` |
 | Catalog | Reference data (lookups: categories, sizes, colours, seasons) | `AdminList` with inline edit |
 | Storefront | Storefront settings (brand, announcement, **menu**, footer, ages, pages) | `AdminStorefrontMenu` |
 | Storefront | Search (synonyms, e.g. frock → dress) | `AdminList` + side form |
-| Admin | Staff, Roles, Sessions, MFA, Audit trail, Notification log | `AdminList`, `AdminDetail` |
+| Admin | Staff, Roles | `AdminStaff` |
+| Admin | Sessions, MFA, Audit trail, Notification log | `AdminList`, `AdminDetail` |
 
 **Western naming in the admin.** Use the same words as the storefront (see `Pages.md`, "Naming: the western range"): seasons Winter and Summer, categories T-shirts to Dresses, sizes 1Y to 8Y, plain western product names. Age range fields offer 1Y to 8Y only.
 

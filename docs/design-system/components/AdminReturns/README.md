@@ -1,0 +1,1 @@
+Returned parcel case. A stepper (Awaiting receipt → In inspection → Completed) shows where the case is. Each item is a row with three radio choices, and every choice says **what it does** ("Back to sellable stock"). The footer counts decided items and warns that completing freezes the case. Parcel facts (why it came back, who received it, cash collected) sit beside.

@@ -20,6 +20,6 @@
   "by": "Osama",
   "at": "2026-10-16T20:06:05Z",
   "via": "Claude Code",
-  "note": "Romp v10.2: home refinements (compact hero with shop-the-look, inline ages, category counts, girls/boys shortcuts, new-in toggle, WhatsApp size help); v10.1: western range naming (Winter, Summer, Girls, Boys, New in, Sale; T-shirts to Dresses; 1Y-8Y), shop by category, admin menu editor, size charts and pack station; v10: storefront UX upgrade (trust strip under the hero, shop by age, sizes on cards, stock-aware sizes, delivery estimate, phone filter button); v9: admin redesign proposal (adm-*), Offers and QuickAdd"
+  "note": "Romp v10.3: complete admin (flow map, status guide, order, shipments, COD, returns, stock, new PO, staff; AdminGuide.md words and every screen); v10.2: home refinements (compact hero with shop-the-look, inline ages, category counts, girls/boys shortcuts, new-in toggle, WhatsApp size help); v10.1: western range naming (Winter, Summer, Girls, Boys, New in, Sale; T-shirts to Dresses; 1Y-8Y), shop by category, admin menu editor, size charts and pack station; v10: storefront UX upgrade (trust strip under the hero, shop by age, sizes on cards, stock-aware sizes, delivery estimate, phone filter button); v9: admin redesign proposal (adm-*), Offers and QuickAdd"
  }
 }
