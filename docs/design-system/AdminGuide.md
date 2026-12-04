@@ -7,7 +7,7 @@ The admin is used all day by people who are not developers: the order desk, pick
 3. **What do I do next?** One primary (marigold) button, named with a verb and its object. When a step finishes, a *Next step* box (`adm-nextstep`) says what happened and links to the next screen.
 4. **What does this status mean?** The word on the badge says it; a legend or the badge's `title` explains it in one line (`AdminStatuses`).
 
-Start new staff on `AdminFlowMap`: six stages, every screen in its place, and what hands work from one stage to the next.
+Start new staff on `AdminFlowMap`: six stages, every screen in its place, and what hands work from one stage to the next. Each screen card opens its **step guide**, and real cases are told end to end as **scenarios**, in English and Roman Urdu: see [`manual/`](manual/README.md) and the `AdminHelpStep` / `AdminHelpScenario` designs. Every screen has a **Help** button that opens its guide beside the work.
 
 ## Writing rules
 
