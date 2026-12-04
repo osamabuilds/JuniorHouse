@@ -1,0 +1,1 @@
+Customer email designs. The HTML that ships is in `handoff/email/` (one file per email, inline styles, 600px, phone-safe); subjects, preview text, triggers and build rules are in `handoff/email/README.md`. One layout for every email: wordmark, eyebrow, heading, one sentence, one marigold button, the facts (items, totals, address), then WhatsApp help and a short footer.

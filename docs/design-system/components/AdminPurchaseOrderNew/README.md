@@ -1,0 +1,1 @@
+Creating a purchase order is split into four named steps (Vendor and style → Quantities → Price and dates → Check and send). Each step says what it wants in one sentence. Quantities are a colour by size grid (1Y–8Y) with row totals and a running total compared with the style's plan. The primary button names the next step ("Next: price and dates"); Save draft is always there.

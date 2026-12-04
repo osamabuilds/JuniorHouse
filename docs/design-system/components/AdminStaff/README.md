@@ -1,0 +1,1 @@
+Staff. Status badges say what is needed ("Must set up two-step sign-in"), not a code. Selecting a role shows what it allows as plain sentences with ✓ and — (the mark has an `aria-label`, so it is never colour alone). Passwords are never shown; only a new temporary one can be made.
