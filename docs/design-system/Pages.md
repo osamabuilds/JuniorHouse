@@ -4,24 +4,36 @@ Blueprints for the storefront. Sections appear in the order listed.
 
 ## Home (`/`)
 
-1. Announcement bar and sticky `SiteHeader` (New in, Girls, Boys, Baby, Gifts; search visible).
-2. `Hero`: full-bleed photo or muted loop, `<h1>` "Dressed for the day", one primary action and one link.
-3. `CategorySplit`: Girls and Boys, two 4:5 tiles.
-4. New in: eight 4:5 `ProductCard`s on the tight grid, "View all".
-5. `EditorialBand` (dark): one image, one italic line, link to the story.
-6. `GiftsStrip`: four gift entries on a sand band.
-7. `FabricBand`: macro textures and Fabric and care.
-8. `TrustLine`, then `SiteFooter` (light, with the newsletter; owner decision Q-CR-3).
+1. Announcement bar and sticky `SiteHeader` (New in, Girls, Boys, Collections, Sale; search visible). Sale is the only nav item in the sale colour.
+2. `Hero`: full-bleed photo or muted loop, `<h1>` "Dressed for the day", one marigold primary ("Shop new in") and one link ("Shop the sale").
+3. Trust strip (`rp-trust rp-trust--top`): cash on delivery, free delivery threshold, exchange within 7 days. It sits right under the hero because these answer the first questions a Pakistani parent asks. On phones and tablets it is one row that scrolls sideways.
+4. Shop by age (`rp-ages`): eight round tiles, 1Y to 8Y, linking to `/new-in?age=4Y` and so on. Four across on phones, eight from 40rem. *(Proposal: needs a spec.)*
+5. `CategorySplit`: Girls and Boys, two 4:5 tiles.
+6. New in: four `ProductCard`s with the size line (`rp-avail`) under the price, "View all".
+7. The sale edit: four discounted cards on the sunken band, using the `Offers` treatment. Replaces the old Gifts strip. *(Proposal: shown only while a sale is live.)*
+8. `EditorialBand` (dark), then `FabricBand`.
+9. `SiteFooter` with the newsletter. The big wordmark is capped at 220px.
 
 Heading order: one `<h1>`, `<h2>` per section, `<h3>` per card and tile. Landmarks: `<header>`, `<nav aria-label="Primary">`, `<main>`, `<section aria-labelledby>`, `<footer>`.
 
-## Listing (`/new-in`, `/girls`, `/boys`, `/baby`, `/gifts`, `/search?q=`)
+## Listing (`/new-in`, `/girls`, `/boys`, `/collections/:slug`, `/sale`, `/search?q=`)
 
-Breadcrumb, `<h1>` (`display-lg`), one-line lead, sticky `FilterBar`, active-filter chips, 4:5 grid (2 / 3 / 4 columns) with an editorial banner after the fourth card, "Show more". Filters (including age) and sort are query parameters so pages are shareable and server-rendered. Age pages are reachable from the mega-menu (`/girls?age=4-6`).
+Breadcrumb, `<h1>` (`display-lg`), one-line lead, then the age row (`rp-agebar`): All plus 1Y to 8Y as toggle chips, because age is the first filter parents use. Then the sticky `FilterBar`, active-filter chips and the result count ("32 pieces in 4Y"). The grid is 4:5 cards (2 / 3 / 4 columns); every card shows its sizes, with sold-out sizes struck through. An editorial banner sits after the fourth card. "Show more" with a progress bar and "Showing 8 of 32". Filters (age included, `?age=4Y`) and sort are query parameters so pages are shareable and server-rendered, with a canonical tag (SEO-06).
+
+On phones the filter bar shows only the applied filters; a floating "Filter and sort · 1" button (`rp-filterfab`) opens the filter sheet. The number counts the applied filters.
 
 ## Product (`/p/:slug`)
 
-Breadcrumb, `ProductDetail` (two-column `Gallery` and sticky buy panel on desktop; swipe gallery and sticky buy bar on phone), `Lightbox` on image tap, `FabricBand` for the product, "Complete the look" rail. Add to bag opens the `CartDrawer`. Include `Product` JSON-LD (name, image, price, availability) and a unique title and meta description per CLAUDE.md.
+Breadcrumb, then `ProductDetail`: a two-column `Gallery` and a sticky buy panel on desktop; a swipe gallery and the sticky buy bar on phones. The buy panel, in order:
+
+1. Eyebrow (department · category), `<h1>`, price. On sale: the sale price, the struck-through old price, "Save Rs. X" and the percentage tag, per `Offers`.
+2. Colour swatches with the selected name in the label.
+3. Sizes 1Y to 8Y, with the selected size in the label. A size with only a few left gets an amber dot (`rp-size--low`, also said in its label). A sold-out size is struck through and keeps a "notify me" link. Under the sizes, one stock line (`rp-stock`) and a size tip. *(Proposal: the low-stock threshold needs a spec.)*
+4. Marigold "Add to bag · Rs. 3,490" (the one marigold action on the page) and the wishlist heart.
+5. Delivery estimate (`rp-eta`): "Delivered in [2–4] working days, to [city]" with "change city". Values in brackets are placeholders until courier lead times are specified.
+6. Perks (cash on delivery, exchange, WhatsApp help), then accordions (Details, Fabric and care, Delivery and exchange).
+
+The phone buy bar (`rp-buybar`) shows the sale price and a marigold "Add to bag · 4Y". `Lightbox` opens on image tap, then `FabricBand` and the "Complete the look" rail. Add to bag opens the `CartDrawer`. Include `Product` JSON-LD (name, image, price, availability) and a unique title and meta description per CLAUDE.md.
 
 ## Bag and checkout (later)
 
