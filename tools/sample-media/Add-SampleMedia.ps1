@@ -20,7 +20,13 @@
 param(
     [string]$Api = 'http://localhost:5051',
     [switch]$Force,
-    [switch]$DryRun
+    [switch]$DryRun,
+    # Only for a stack with real sign-in (the secure compose files). Not needed against a Development stand-in user.
+    [string]$UserName,
+    [string]$Password = $env:ROMP_ADMIN_PASSWORD,
+    [string]$MfaSecret = $env:ROMP_ADMIN_MFA_SECRET,
+    # The Origin the API accepts for sign-in (the admin app's address).
+    [string]$Origin = 'http://localhost:4201'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -32,8 +38,56 @@ if ($Api -notmatch '^https?://(localhost|127\.0\.0\.1)(:\d+)?$') {
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $manifest = Join-Path $root 'photos\manifest.tsv'
-$client = New-Object System.Net.Http.HttpClient
+$handler = New-Object System.Net.Http.HttpClientHandler
+$handler.CookieContainer = New-Object System.Net.CookieContainer
+$client = New-Object System.Net.Http.HttpClient $handler
 $client.Timeout = [TimeSpan]::FromSeconds(60)
+$client.DefaultRequestHeaders.Add('Origin', $Origin)
+
+function Get-Totp([string]$base32) {
+    $alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
+    $bits = ''
+    foreach ($ch in ($base32.ToUpper() -replace '[^A-Z2-7]', '').ToCharArray()) { $bits += [Convert]::ToString($alphabet.IndexOf($ch), 2).PadLeft(5, '0') }
+    $key = [byte[]]@(for ($i = 0; $i + 8 -le $bits.Length; $i += 8) { [Convert]::ToByte($bits.Substring($i, 8), 2) })
+    $msg = [BitConverter]::GetBytes([long][Math]::Floor([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() / 30))
+    [Array]::Reverse($msg)
+    $hash = [System.Security.Cryptography.HMACSHA1]::new($key).ComputeHash($msg)
+    $o = $hash[-1] -band 0xF
+    $n = (([int]$hash[$o] -band 0x7F) -shl 24) -bor ([int]$hash[$o + 1] -shl 16) -bor ([int]$hash[$o + 2] -shl 8) -bor [int]$hash[$o + 3]
+    return ($n % 1000000).ToString('000000')
+}
+
+function Send-Json([string]$path, $body) {
+    $content = New-Object System.Net.Http.StringContent (($body | ConvertTo-Json -Compress)), ([Text.Encoding]::UTF8), 'application/json'
+    $resp = $client.PostAsync("$Api$path", $content).Result
+    if (-not $resp.IsSuccessStatusCode) { throw "POST $path failed: $([int]$resp.StatusCode) $($resp.Content.ReadAsStringAsync().Result)" }
+    # Windows PowerShell's cookie jar drops a cookie whose path is not a prefix of the request path (the two-step cookie is
+    # set on /api/auth/mfa by a request to /api/auth/sign-in), so add every Set-Cookie by hand.
+    $headers = $null
+    if ($resp.Headers.TryGetValues('Set-Cookie', [ref]$headers)) {
+        foreach ($line in $headers) {
+            $parts = $line -split ';' | ForEach-Object { $_.Trim() }
+            $pair = $parts[0] -split '=', 2
+            $cookiePath = '/'
+            foreach ($p in ($parts | Select-Object -Skip 1)) { if ($p -match '^path=(.+)$') { $cookiePath = $Matches[1] } }
+            $handler.CookieContainer.Add((New-Object System.Net.Cookie $pair[0], $pair[1], $cookiePath, ([Uri]$Api).Host))
+        }
+    }
+    return $resp.Content.ReadAsStringAsync().Result
+}
+
+if ($UserName) {
+    if (-not $Password) { throw 'Give the password with -Password or the ROMP_ADMIN_PASSWORD environment variable.' }
+    Write-Host "Signing in as $UserName ..."
+    $status = (Send-Json '/api/auth/sign-in' @{ userName = $UserName; password = $Password }) | ConvertFrom-Json
+    if ($status.status -eq 'mfa_required') {
+        if (-not $MfaSecret) { throw 'Sign-in needs a two-step code: give -MfaSecret or ROMP_ADMIN_MFA_SECRET (the key shown when you set up the authenticator).' }
+        Send-Json '/api/auth/mfa/verify' @{ code = (Get-Totp $MfaSecret) } | Out-Null
+    }
+    $me = $client.GetAsync("$Api/api/auth/me").Result.Content.ReadAsStringAsync().Result | ConvertFrom-Json
+    if ($me.scope -ne 'Full') { throw "Signed in, but the session is limited ($($me.scope)): finish the password change and two-step setup in the admin first." }
+    $client.DefaultRequestHeaders.Add('X-Romp-Csrf', $me.csrfToken)
+}
 
 function Get-Json([string]$path) {
     $response = $client.GetAsync("$Api$path").Result
