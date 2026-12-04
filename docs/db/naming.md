@@ -470,3 +470,30 @@ Reused as they are: `ORDR`, `LINE`, `QTY`, `BIN`, `SKU`, `GTIN`, `SCAN`, `STS`, 
 | gram | GRM | | pack | PACK |
 | slip (packing slip) | SLIP | | put-back | PTBK |
 | raised | RAIS | | restocked | RSTK |
+
+### Added in Sprint 15 (shipping: bookings, labels, manifests, tracking)
+
+Reused as they are: `SHPG` (shipping, also the shipment), `CRER` (courier), `LBL` (label), `FAIL`, `DLVR`, `SRC`, `EVNT`, `CNTD`, `CNT`, `ATMP`, `ORDR`, `NO`, `STS`, `DTE`, `LKP`, `CASH`, `AMT`, `WGHT`, `GRM`, `NOTE`, `ERR`, `LAST`, `NXT`, `PRT`, `IND`. Only the words below are new.
+
+| Word | Abbr. | | Word | Abbr. |
+|---|---|---|---|---|
+| manifest | MNFS | | booking | BKNG |
+| waybill | WYBL | | staff | STAF |
+| needs | NEED | | poll | POLL |
+| handed over | HAND | | | |
+
+### Added in Sprint 16 (shipping: COD reconciliation)
+
+Reused as they are: `COD`, `REF`, `NO`, `TOT`, `AMT`, `RSLV`, `OTCM`, `NOTE`, `BY`, `DTE`, `STS`, `LKP`, `LINE`, `CRER`, `SHPG`, `WYBL`, `DLVR`, `INSR`. Only the words below are new.
+
+| Word | Abbr. | | Word | Abbr. |
+|---|---|---|---|---|
+| remittance | RMTN | | overdue | OVRD |
+
+### Added in Sprint 17 (returns: reverse QC)
+
+Reused as they are: `RTRN` (return, also the case), `KIND`, `STS`, `DCSN`, `RCVD`, `CMPL`, `BIN`, `CODE`, `VRNT`, `SKU`, `NAME`, `CLR`, `SIZE`, `ORDR`, `QTY`, `NOTE`, `BY`, `DTE`, `IND`, `LKP`, `LINE`, `NO`. Only the words below are new.
+
+| Word | Abbr. | | Word | Abbr. |
+|---|---|---|---|---|
+| seal | SEAL | | intact | INTC |

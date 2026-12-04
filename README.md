@@ -382,3 +382,33 @@ Features follow spec-driven development: spec → plan → tasks → test-first 
 5. Admin, **Pack**: open the picked order, scan every item again, weigh the parcel (a weight that does not fit needs a note), seal it, then open the packing slip (cash to collect is printed large).
 6. The numbers are settings (`Fulfilment:PolyBagMaxGrams`, `PolyBagMaxItems`, `WeightTolerancePercent`, `WeightToleranceGrams`, `GarmentGrams`, `PackagingGrams`). On a phone, "Add to home screen" installs the admin app.
 7. Tests: `dotnet test` in the Linux SDK container (see the notes), `node scripts/security/fulfilment-pentest.mjs`, and `npx playwright test e2e/journeys/pick-pack.e2e.spec.ts` (needs `E2E_OWNER_PASSWORD`).
+
+## Try Sprint 15 (ship and track)
+
+1. Start the stack (`docker compose -f docker-compose.yml -f docker-compose.secure.yml up -d --build`) and sign in to the admin app (http://localhost:4201) as the Owner.
+2. Place a cash on delivery order in the storefront (http://localhost:4000), confirm it, then pick and pack it as in Sprint 14. Sealing the parcel books it with the fake primary courier and gives it a waybill.
+3. Admin, **Shipments**: open the parcel to see the courier, waybill and timeline. "Open the shipping label" shows the label with the barcode; "Print the label" prints it and the next print is marked a reprint.
+4. Admin, **Booking queue**: when no courier can be reached the parcel waits here with the reason. Try again now, or enter a waybill from a phone call. The parcel stays in the pending-booking area until it has a label.
+5. Admin, **Manifests**: "Make today's manifests", open one, print it, type the number of parcels the courier took. A short count shows a mismatch: tick the parcels that were handed over and close it with a note. Parcels not handed over go on the next manifest.
+6. Tracking: the fake courier posts signed status pushes to `/api/shipping/webhooks/{courier}`. In the storefront, "Track order" shows the timeline under the order status, and http://localhost:4000/track-parcel shows the timeline for a tracking number alone, with no order data.
+7. The numbers are settings (`Shipping:RetryMinutes`, `MaxAttempts`, `PollMinutes`, `ManifestHour`).
+8. Tests: `dotnet test` in the Linux SDK container (see the notes), `npx ng test admin` and `npx ng test storefront`, and `npx playwright test e2e/journeys/ship-track.e2e.spec.ts` (needs `E2E_OWNER_PASSWORD`).
+
+## Try Sprint 16 (COD reconciliation)
+
+1. Start the stack (`docker compose -f docker-compose.yml -f docker-compose.secure.yml up -d --build`) and sign in to the admin app (http://localhost:4201) as the Owner.
+2. Place and pack a cash on delivery order as in Sprint 15, then deliver it: post a signed `DELIVERED` push for its waybill (the development control `POST /dev/shipping/push`, or wait for the fake courier).
+3. Admin, **COD cash**: the overview shows the parcel under "Awaiting" for its courier.
+4. **Record a courier statement**: choose the courier, a reference, the date, the total, and paste a row `WAYBILL, amount`. The page checks the total against the rows. A matching row settles the parcel; a smaller or larger amount, an unknown waybill, a parcel not yet delivered, or a parcel paid before is listed under "Lines that need a decision".
+5. Resolve a line with a note: it records who and why, and a short or over parcel becomes resolved. Recording the same reference again changes nothing.
+6. A delivered parcel unpaid for more than `Shipping:CodRemitDays` (7) is flagged overdue once a day; tick "Only the overdue ones" to see them.
+7. Tests: `dotnet test` in the Linux SDK container, `npx ng test admin`, and `npx playwright test e2e/journeys/cod-reconciliation.e2e.spec.ts` (needs `E2E_OWNER_PASSWORD`).
+
+## Try Sprint 17 (reverse QC of returned parcels)
+
+1. Start the stack (`docker compose -f docker-compose.yml -f docker-compose.secure.yml up -d --build`) and sign in to the admin app (http://localhost:4201) as the Owner.
+2. Place, pack and book a parcel as in Sprint 15, then post a signed `RETURNED_TO_ORIGIN` push for its waybill (the development control `POST /dev/shipping/push`). Within a minute a case appears in Admin, **Returned parcels**.
+3. Open the case. **Receive** it with a bin code that exists in the warehouse and tick "The seal is intact" to restock every line as sellable stock and complete the case at once; leave it unticked to inspect line by line.
+4. For each line choose **Restock**, **Restock as seconds** (the concession grade) or **Reject** (a note is required), with a quantity from 1 to what was ordered. A line is decided once; the stock moves once.
+5. **Complete the case** when no line waits. Only then is `ReturnQcCompletedEvent` published; refunds and exchanges, built later, start from it.
+6. Tests: `dotnet test` in the Linux SDK container (`Romp.Modules.Returns.Tests`, `StockReturnsTests`, `ReturnsEndpointsTests`), `npx ng test admin`, and `npx playwright test e2e/journeys/returns-reverse-qc.e2e.spec.ts` (needs `E2E_OWNER_PASSWORD`).
