@@ -2,21 +2,26 @@
 
 Blueprints for the storefront. Sections appear in the order listed.
 
+## Naming: the western range
+
+Romp sells western wear. Use the live catalogue words everywhere (menus, headings, filters, product names, admin): seasons **Winter** and **Summer**; audiences **Girls** and **Boys**; categories **T-shirts, Sweaters, Jackets, Trousers, Shorts, Dresses** (no Dresses for Boys); sizes **1Y to 8Y**. Product names are plain western garment names ("Graphic cotton T-shirt", "Hooded puffer jacket", "Wide-leg jeans", "Tiered cotton dress"). Search keeps local words working through synonyms (frock → dress). The menu itself is owner data from Storefront settings, so the design shows the launch menu, not a fixed list.
+
 ## Home (`/`)
 
-1. Announcement bar and sticky `SiteHeader` (New in, Girls, Boys, Collections, Sale; search visible). Sale is the only nav item in the sale colour.
+1. Announcement bar and sticky `SiteHeader` with the western range: Winter, Summer, Girls, Boys, New in, Sale (search visible). Sale is the only nav item in the sale colour.
 2. `Hero`: full-bleed photo or muted loop, `<h1>` "Dressed for the day", one marigold primary ("Shop new in") and one link ("Shop the sale").
 3. Trust strip (`rp-trust rp-trust--top`): cash on delivery, free delivery threshold, exchange within 7 days. It sits right under the hero because these answer the first questions a Pakistani parent asks. On phones and tablets it is one row that scrolls sideways.
 4. Shop by age (`rp-ages`): eight round tiles, 1Y to 8Y, linking to `/new-in?age=4Y` and so on. Four across on phones, eight from 40rem. *(Proposal: needs a spec.)*
-5. `CategorySplit`: Girls and Boys, two 4:5 tiles.
-6. New in: four `ProductCard`s with the size line (`rp-avail`) under the price, "View all".
-7. The sale edit: four discounted cards on the sunken band, using the `Offers` treatment. Replaces the old Gifts strip. *(Proposal: shown only while a sale is live.)*
-8. `EditorialBand` (dark), then `FabricBand`.
-9. `SiteFooter` with the newsletter. The big wordmark is capped at 220px.
+5. Shop by category (`rp-cats`): T-shirts, Sweaters, Jackets, Trousers, Shorts, Dresses; square tiles, 3 across on phones and 6 from 40rem.
+6. `CategorySplit`: Girls and Boys, two 4:5 tiles.
+7. New in: four `ProductCard`s with the size line (`rp-avail`) under the price, "View all".
+8. The sale edit: four discounted cards on the sunken band, using the `Offers` treatment. Replaces the old Gifts strip. *(Proposal: shown only while a sale is live.)*
+9. `EditorialBand` (dark), then `FabricBand`.
+10. `SiteFooter` with the newsletter. The big wordmark is capped at 220px.
 
 Heading order: one `<h1>`, `<h2>` per section, `<h3>` per card and tile. Landmarks: `<header>`, `<nav aria-label="Primary">`, `<main>`, `<section aria-labelledby>`, `<footer>`.
 
-## Listing (`/new-in`, `/girls`, `/boys`, `/collections/:slug`, `/sale`, `/search?q=`)
+## Listing (`/new-in`, `/girls`, `/boys`, `/collections/winter`, `/collections/summer`, `/girls/dresses`, `/sale`, `/search?q=`)
 
 Breadcrumb, `<h1>` (`display-lg`), one-line lead, then the age row (`rp-agebar`): All plus 1Y to 8Y as toggle chips, because age is the first filter parents use. Then the sticky `FilterBar`, active-filter chips and the result count ("32 pieces in 4Y"). The grid is 4:5 cards (2 / 3 / 4 columns); every card shows its sizes, with sold-out sizes struck through. An editorial banner sits after the fourth card. "Show more" with a progress bar and "Showing 8 of 32". Filters (age included, `?age=4Y`) and sort are query parameters so pages are shareable and server-rendered, with a canonical tag (SEO-06).
 

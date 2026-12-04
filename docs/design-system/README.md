@@ -1,6 +1,6 @@
-Romp is a premium kidswear boutique for ages 1 to 12, made in Pakistan. The design is a **quiet gallery frame**: the interface never competes with the clothes. Product photography is the hero; fabric, fit and quality should be felt through the images. Quiet luxury: neither dull and flat, nor colourful. Build mobile-first: most visitors arrive on a phone.
+Romp is a premium **western wear** kidswear boutique for ages 1 to 8 (sizes 1Y to 8Y), made in Pakistan. The range is T-shirts, Sweaters, Jackets, Trousers, Shorts and Dresses, sold by season (Winter, Summer) and by Girls and Boys. The design is a **quiet gallery frame**: the interface never competes with the clothes. Product photography is the hero; fabric, fit and quality should be felt through the images. Quiet luxury: neither dull and flat, nor colourful. Build mobile-first: most visitors arrive on a phone.
 
-This pass covers the **storefront only** (the admin keeps its current look). Read `Implementation.md` before writing code.
+This pass covers the storefront; the admin redesign is a proposal in `Admin.md` (see its open questions). Read `Implementation.md` before writing code.
 
 ## Content fundamentals
 
@@ -33,7 +33,7 @@ Thin outline icons on a 24px grid, 1.25px stroke, round caps and joins, `current
 
 ## Pieces
 
-`SiteHeader`, `MegaMenu`, `SearchOverlay`, `FilterBar`, `Hero`, `CategorySplit`, `ProductCard`, `Skeleton`, `ProductRail`, `GiftsStrip`, `EditorialBand`, `FabricBand`, `TrustLine`, `SiteFooter`, `Gallery`, `Lightbox`, `SizeSelector`, `CartDrawer`, `QuickView`, `ProductDetail`, plus `Button`, `Field` and `Motion`. Pages: `HomePage`, `HomeResponsive`, `ListingPage`, `ProductPage`, `PagesPhone`, `SearchPage`, `NotFoundPage`, `WishlistPage`, `CollectionsPage`, `CartPage`, `CartEmpty`, `CheckoutPage`, `OrderConfirmation`, `AuthScreens`, `AccountPages`, `ReturnRequest`, `ContentPage`, `ContactPage`, `StoryPage`, `CookieBanner`. Brand: `Logo` (files in `brand/`). Quick add and sizes on the picture: `QuickAdd`. Discounts: `Offers` (the one place the sale treatment is defined). Class names begin `rp-`; `components/bundle.css` is the single stylesheet. Drop-in SCSS for the repo is in `handoff/storefront/`.
+`SiteHeader`, `MegaMenu`, `SearchOverlay`, `FilterBar`, `Hero`, `CategorySplit`, `ProductCard`, `Skeleton`, `ProductRail`, `GiftsStrip`, `EditorialBand`, `FabricBand`, `TrustLine`, `SiteFooter`, `Gallery`, `Lightbox`, `SizeSelector`, `CartDrawer`, `QuickView`, `ProductDetail`, plus `Button`, `Field` and `Motion`. Pages: `HomePage`, `HomeResponsive`, `ListingPage`, `ProductPage`, `PagesPhone`, `SearchPage`, `NotFoundPage`, `WishlistPage`, `CollectionsPage`, `CartPage`, `CartEmpty`, `CheckoutPage`, `OrderConfirmation`, `AuthScreens`, `AccountPages`, `ReturnRequest`, `ContentPage`, `ContactPage`, `StoryPage`, `CookieBanner`. Admin screens (proposal): `AdminShell`, `AdminDashboard`, `AdminList`, `AdminDetail`, `AdminProductEditor`, `AdminStation`, `AdminPackStation`, `AdminQuality`, `AdminStorefrontMenu`, `AdminSizeCharts`, `AdminFoundations`. Brand: `Logo` (files in `brand/`). Quick add and sizes on the picture: `QuickAdd`. Discounts: `Offers` (the one place the sale treatment is defined). Class names begin `rp-`; `components/bundle.css` is the single stylesheet. Drop-in SCSS for the repo is in `handoff/storefront/`.
 
 ## Admin (back office)
 

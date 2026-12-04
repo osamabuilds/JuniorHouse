@@ -569,3 +569,17 @@ fieldset.rp-step { padding-inline: 0; margin-inline: 0; min-width: 0; }
 .rp-filterfab .rp-btn { pointer-events: auto; box-shadow: var(--shadow-float); border-radius: var(--radius-pill); }
 @media (min-width: 64rem) { .rp-filterfab { display: none; } }
 @media (max-width: 63.99rem) { .rp-filterbar__in .rp-chips .rp-chip:not([aria-pressed="true"]) { display: none; } }
+
+/* v10.1 Shop by category (western range: T-shirts, Sweaters, Jackets, Trousers, Shorts, Dresses) */
+.rp-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4) var(--grid-gap-mobile); }
+.rp-cat { display: grid; gap: var(--space-2); color: var(--ink); text-decoration: none; }
+.rp-cat .rp-ph { aspect-ratio: 1 / 1; border-radius: var(--radius-sm); }
+.rp-cat .rp-ph svg.rp-garment { width: 56%; bottom: 14%; }
+.rp-cat span { font: 500 14px/20px var(--font-sans); text-align: center; }
+.rp-cat:hover span { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 40rem) { .rp-cats { grid-template-columns: repeat(6, 1fr); gap: var(--grid-gap-desktop); } }
+
+/* v10.1 Six-item western nav (Winter, Summer, Girls, Boys, New in, Sale): never wrap; on small desktops the search field becomes the icon */
+.rp-nav > li > a, .rp-nav > li > button { white-space: nowrap; }
+.rp-lineprice { white-space: nowrap; }
+@media (min-width: 64rem) and (max-width: 83.99rem) { .rp-nav { gap: var(--space-4); } .rp-search { display: none; } .rp-search-btn { display: inline-flex; } }

@@ -46,6 +46,34 @@ Same routes and permissions; only grouping and labels change. A group shows only
 
 Landmarks (`header`, `nav`, `main`, `aside`) and one `<h1>` per page; `aria-current="page"` on navigation, saved views and tabs; disclosure groups use `aria-expanded`; the drawer is a modal dialog with focus trap, Esc and focus return; errors use `role="alert"`, successes `role="status"`; every field has a visible label, errors are linked with `aria-describedby`; focus ring 2px with 2px offset; tables use `<th scope>`; the progress bar has `role="progressbar"`. Text contrast: muted text `#5f5f5f` on white is 6.3:1.
 
+## Screen map (every route has a pattern)
+
+Every admin route is drawn by one of the pattern cards. Build a screen by copying its card and swapping the content; do not invent a new layout.
+
+| Area | Screens | Pattern card |
+|---|---|---|
+| Today | Home | `AdminDashboard` |
+| Sell | Orders (queue) | `AdminList` (list), `AdminDetail` (order) |
+| Sell | Discount codes, Delivery fees, Notify-me demand | `AdminList` + a side form like `AdminStorefrontMenu`'s edit panel |
+| Fulfil | Pick | `AdminStation` |
+| Fulfil | Pack, packing slips | `AdminPackStation` |
+| Fulfil | Pick exceptions | `AdminList` |
+| Shipping | Bookings, Manual booking queue, Manifests, Labels, Tracking, COD reconciliation | `AdminList` (+ `AdminDetail` for one booking or manifest) |
+| Warehouse | Putaway | `AdminStation` |
+| Warehouse | Stock, Stock ledger, Stock alerts, Bins, Adjustments, Cycle counts | `AdminList` (+ `AdminDetail`) |
+| Make | Vendors, Purchase orders, Production runs | `AdminList`, `AdminDetail` |
+| Make | Receiving & QC | `AdminQuality` |
+| Make | Labelling (label work, print jobs, variants) | `AdminList` + `AdminStation` for printing |
+| Returns | Reverse QC | `AdminQuality` (same result badges and blocking banner) |
+| Catalog | Products, Styles | `AdminList`, `AdminProductEditor` |
+| Catalog | Size charts | `AdminSizeCharts` |
+| Catalog | Reference data (lookups: categories, sizes, colours, seasons) | `AdminList` with inline edit |
+| Storefront | Storefront settings (brand, announcement, **menu**, footer, ages, pages) | `AdminStorefrontMenu` |
+| Storefront | Search (synonyms, e.g. frock → dress) | `AdminList` + side form |
+| Admin | Staff, Roles, Sessions, MFA, Audit trail, Notification log | `AdminList`, `AdminDetail` |
+
+**Western naming in the admin.** Use the same words as the storefront (see `Pages.md`, "Naming: the western range"): seasons Winter and Summer, categories T-shirts to Dresses, sizes 1Y to 8Y, plain western product names. Age range fields offer 1Y to 8Y only.
+
 ## Moving the current app over
 
 The current templates use class names such as `.button`, `.badge`, `.card`, `.table`, `.banner`, `.form-field`. Migration is a rename plus the shell:
@@ -69,5 +97,5 @@ Shell work: replace `app.html` with the new header, sidebar and drawer (group op
 3. **Go to box.** Page names only (proposed), or search of records (orders, POs, SKUs) too? Records would need an API.
 4. **Bell.** What does it list: stock alerts only, or also exceptions and failed notifications?
 5. **Group names and the Warehouse split.** Confirm labels with the people who use them daily.
-6. **Pack station and print flow.** Only the pick station is drawn; pack follows the same pattern but has not been designed.
+6. **Pack station and print flow.** Drawn in `AdminPackStation` (v10.1). Still to confirm: box sizes, and whether the label and slip print together or separately.
 7. **Dark mode.** Out of scope; admin stays light.
