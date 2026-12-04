@@ -9,15 +9,17 @@ Romp sells western wear. Use the live catalogue words everywhere (menus, heading
 ## Home (`/`)
 
 1. Announcement bar and sticky `SiteHeader` with the western range: Winter, Summer, Girls, Boys, New in, Sale (search visible). Sale is the only nav item in the sale colour.
-2. `Hero`: full-bleed photo or muted loop, `<h1>` "Dressed for the day", one marigold primary ("Shop new in") and one link ("Shop the sale").
-3. Trust strip (`rp-trust rp-trust--top`): cash on delivery, free delivery threshold, exchange within 7 days. It sits right under the hero because these answer the first questions a Pakistani parent asks. On phones and tablets it is one row that scrolls sideways.
-4. Shop by age (`rp-ages`): eight round tiles, 1Y to 8Y, linking to `/new-in?age=4Y` and so on. Four across on phones, eight from 40rem. *(Proposal: needs a spec.)*
-5. Shop by category (`rp-cats`): T-shirts, Sweaters, Jackets, Trousers, Shorts, Dresses; square tiles, 3 across on phones and 6 from 40rem.
-6. `CategorySplit`: Girls and Boys, two 4:5 tiles.
-7. New in: four `ProductCard`s with the size line (`rp-avail`) under the price, "View all".
-8. The sale edit: four discounted cards on the sunken band, using the `Offers` treatment. Replaces the old Gifts strip. *(Proposal: shown only while a sale is live.)*
+2. `Hero` (`rp-hero--compact`: 560 / 600 / 640px, so the next section peeks above the fold): `<h1>` "Dressed for the day", one marigold primary ("Shop new in") and one link ("Shop the sale"). From 64rem a **Shop the look** card (`rp-look`) sits bottom-right: thumbnail, the product in the picture, price, sizes in stock and a go button, so the photo leads straight to a product. *(Proposal: the owner picks the product with the hero image.)*
+3. Trust strip (`rp-trust rp-trust--top`): cash on delivery, free delivery threshold, exchange within 7 days. One sideways-scrolling row below 64rem.
+4. Shop by age (`rp-find` + `rp-ages--inline`): heading, a one-line size tip and the Size guide link on the left; the eight age circles (1Y to 8Y, `?age=4Y`) on the right, on one row from 64rem. *(Proposal: needs a spec.)*
+5. Shop by category (`rp-cats rp-cats--tall`): T-shirts, Sweaters, Jackets, Trousers, Shorts, Dresses as 4:5 tiles with a piece count; six across from 40rem, a swipeable row on phones. *(Proposal: needs a spec.)*
+6. Girls and Boys (`rp-split--short`, 3:2 tiles) with a row of category shortcuts under each (`rp-quick`; Boys has no Dresses). The section has a visually hidden `<h2>` so headings never skip a level.
+7. New in: eight `ProductCard`s with sizes, and an All / Girls / Boys toggle (`rp-seg`, `aria-pressed` chips) that filters in place. "View all".
+8. The sale edit: four discounted cards on the sunken band, using the `Offers` treatment. *(Proposal: shown only while a sale is live.)*
 9. `EditorialBand` (dark), then `FabricBand`.
 10. `SiteFooter` with the newsletter. The big wordmark is capped at 220px.
+
+**Size help on WhatsApp** (`rp-wa`): a floating ink button, bottom-right on every storefront page, opening the shop's WhatsApp (the number in Storefront settings). Icon only on phones, "Size help" label from 40rem; it rides above the product page's buy bar. The preview shows it inline (`rp-wa-wrap--inline`) because a floating element can't be shown in a static card. *(Proposal.)*
 
 Heading order: one `<h1>`, `<h2>` per section, `<h3>` per card and tile. Landmarks: `<header>`, `<nav aria-label="Primary">`, `<main>`, `<section aria-labelledby>`, `<footer>`.
 
