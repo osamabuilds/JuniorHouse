@@ -38,9 +38,7 @@ const DEFERRED: Record<string, string> = {
   'rp-size--low': 'step 4',
   'rp-stock': 'step 4',
   'rp-eta': 'step 4',
-  'rp-wa-wrap': 'step 4',
-  'rp-wa': 'step 4',
-  'rp-wa-wrap--inline': 'step 4',
+  'rp-wa-wrap--inline': 'not built: preview-only inline variant of the floating button',
   'rp-quick': 'step 4',
   // Step 5 home
   'rp-offer__eyebrow': 'step 5',

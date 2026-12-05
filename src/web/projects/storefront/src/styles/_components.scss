@@ -634,3 +634,13 @@ dialog.rp-lb-dialog::backdrop { background: var(--lightbox); }
 /* The design marks the current age with aria-pressed; these are links, so aria-current carries the same look. */
 .rp-agebar .rp-chip[aria-current="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .rp-agebar__l { flex: none; font: 600 11px/16px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); margin-right: var(--space-2); }
+
+/* ==== Design v10.5 step 4: Size help on WhatsApp (floating, bottom right; icon only on phones) ================ */
+.rp-wa-wrap { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 30; pointer-events: none; }
+.rp-wa { pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); width: 52px; height: 52px; padding: 0; border-radius: 999px; background: var(--ink); color: var(--surface); text-decoration: none; font: 600 14px/1 var(--font-sans); box-shadow: var(--shadow-float); }
+.rp-wa .rp-ico { width: 22px; height: 22px; }
+.rp-wa:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.rp-wa span { display: none; }
+/* It rides above the product page buy bar (the design uses a sibling selector; the bar lives in another component here). */
+body:has(.rp-buybar) .rp-wa-wrap { bottom: calc(var(--space-4) + 72px); }
+@media (min-width: 40rem) { .rp-wa span { display: inline; } .rp-wa { width: auto; height: 48px; padding: 0 var(--space-5) 0 var(--space-4); } }
