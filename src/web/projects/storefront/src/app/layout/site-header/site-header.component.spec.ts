@@ -39,6 +39,12 @@ describe('SiteHeaderComponent', () => {
     expect(qa(f, '.rp-nav > li').map((li) => li.textContent!.trim())).toEqual(['Girls', 'Boys', 'New in', 'Collections', 'Sale']);
   });
 
+  it('SH-4 only the Sale link (target /sale) carries the sale class', () => {
+    const f = render();
+    const flagged = qa(f, '.rp-nav a.is-sale').map((a) => a.textContent!.trim());
+    expect(flagged).toEqual(['Sale']);
+  });
+
   it('SC-1 the wordmark link has an accessible name from the brand setting', () => {
     const f = render();
     expect(q(f, '.rp-logo').getAttribute('aria-label')).toBe('Romp, home');

@@ -20,7 +20,7 @@
                   (click)="toggle(entry.key)"
                 >{{ entry.label }}</button>
               } @else if (href(entry); as h) {
-                <a [routerLink]="h" routerLinkActive="is-active" ariaCurrentWhenActive="page">{{ entry.label }}</a>
+                <a [routerLink]="h" routerLinkActive="is-active" ariaCurrentWhenActive="page" [class.is-sale]="h === '/sale'">{{ entry.label }}</a>
               } @else {
                 <span>{{ entry.label }}</span>
               }
