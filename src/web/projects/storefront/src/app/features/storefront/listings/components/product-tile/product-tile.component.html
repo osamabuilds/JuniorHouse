@@ -1,7 +1,7 @@
 <article class="rp-card" [class.is-sold-out]="soldOut()" [class.is-open]="open()" [class.is-dismissed]="dismissed()">
   <div class="rp-media">
     @if (main(); as pic) {
-      <div #strip class="rp-swipe" (scroll)="onScroll()">
+      <div #strip class="rp-swipe" (scroll)="onScroll()" [attr.tabindex]="scrollable() ? 0 : null" [attr.role]="scrollable() ? 'group' : null" [attr.aria-label]="scrollable() ? 'Product pictures' : null">
         <div class="rp-slide">
           <picture>
             <source type="image/webp" [attr.srcset]="pic.webpSet" [attr.sizes]="sizes" />

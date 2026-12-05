@@ -8,6 +8,19 @@
       </div>
     </div>
 
+    @if (ageRow(); as ages) {
+      @if (ages.length > 0) {
+        <div class="rp-wrap">
+          <nav class="rp-agebar" aria-label="Shop by age">
+            <span class="rp-agebar__l" aria-hidden="true">Age</span>
+            @for (a of ages; track a.label) {
+              <a class="rp-chip" [routerLink]="path()" [queryParams]="a.query" [attr.aria-current]="a.active ? 'true' : null">{{ a.label }}</a>
+            }
+          </nav>
+        </div>
+      }
+    }
+
     <div class="rp-filterbar">
       <div class="rp-wrap">
         <rp-filter-bar [options]="r.options" [filter]="filter()" [action]="path()" [total]="r.page.total" [countFor]="countFor" (applied)="apply($event)" />

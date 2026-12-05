@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, RESPONSE_INIT, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NotFoundComponent } from '../../../../../shared/ui/not-found/not-found.component';
 import { Store } from '@ngrx/store';
 import { map } from 'rxjs';
@@ -22,7 +22,7 @@ import { selectListingKey, selectListingResult } from '../../store/listings.sele
 /** One listing: New in, Sale, an audience, a category or a collection (FR-02, FR-03, FR-05). Server-rendered, with real 404 and 301 statuses. */
 @Component({
   selector: 'rp-listing-page',
-  imports: [NotFoundComponent, BreadcrumbsComponent, ProductTileComponent, FilterBarComponent, ActiveFiltersComponent, PaginationComponent, EmptyStateComponent],
+  imports: [RouterLink, NotFoundComponent, BreadcrumbsComponent, ProductTileComponent, FilterBarComponent, ActiveFiltersComponent, PaginationComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './listing-page.container.html',
   styleUrl: './listing-page.container.scss',
@@ -103,6 +103,15 @@ export class ListingPageContainer {
   protected readonly page = computed(() => {
     const r = this.result();
     return r?.status === 'ok' ? r.page : null;
+  });
+
+  /** "Shop by age": All, then one link per age, each the same listing with ?age= (design v10.5 ListingPage; reuses the age filter). */
+  protected readonly ageRow = computed(() => {
+    const r = this.shown();
+    if (r?.status !== 'ok' || r.options.ages.length === 0) return [];
+    const f = this.filter();
+    const entry = (label: string, age: string | null) => ({ label, active: f.age === age, query: toCanonicalQuery({ ...f, age, page: 1 }) });
+    return [entry('All', null), ...r.options.ages.map((a) => entry(a.label, a.value))];
   });
 
   protected readonly crumbs = computed((): readonly Crumb[] => this.page()?.breadcrumbs ?? []);

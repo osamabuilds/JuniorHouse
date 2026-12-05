@@ -214,3 +214,30 @@ describe('ListingPageContainer', () => {
     expect(new Headers(init.headers).get('Location')).toBe('/girls/dresses?price=500-900');
   });
 });
+
+describe('ListingPageContainer age row (design v10.5 step 3, AGE-1..3)', () => {
+  const withAges = (): ListingResult => {
+    const r = ok([tile(1)]) as Extract<ListingResult, { status: 'ok' }>;
+    return { ...r, options: { ...r.options, ages: [{ value: '3y', label: '3Y' }, { value: '4y', label: '4Y' }] } };
+  };
+
+  it('AGE-1 shows a labelled "Shop by age" row of links, All first, when the listing has ages', () => {
+    const { el } = render(withAges());
+    const row = el.querySelector('nav.rp-agebar')!;
+    expect(row.getAttribute('aria-label')).toBe('Shop by age');
+    expect([...row.querySelectorAll('a')].map((a) => a.textContent!.trim())).toEqual(['All', '3Y', '4Y']);
+  });
+
+  it('AGE-2 each age link is the same listing with ?age= and the current one is marked aria-current', () => {
+    const { el } = render(withAges(), { age: '4y' });
+    const links = [...el.querySelectorAll<HTMLAnchorElement>('nav.rp-agebar a')];
+    expect(links[1].getAttribute('href')).toContain('age=3y');
+    expect(links[2].getAttribute('aria-current')).toBe('true');
+    expect(links[0].hasAttribute('aria-current')).toBe(false);
+  });
+
+  it('AGE-3 there is no age row when the listing has no ages', () => {
+    const { el } = render(ok([tile(1)]));
+    expect(el.querySelector('nav.rp-agebar')).toBeNull();
+  });
+});

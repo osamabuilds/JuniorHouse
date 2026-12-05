@@ -626,3 +626,11 @@ dialog.rp-lb-dialog::backdrop { background: var(--lightbox); }
 .rp-trust--top b { font-weight: 600; } .rp-trust--top span { color: var(--ink-muted); }
 @media (max-width: 63.99rem) { .rp-trust.rp-trust--top { padding-inline: var(--margin-mobile, 16px); display: flex; overflow-x: auto; gap: var(--space-6); scrollbar-width: none; } .rp-trust--top li { flex: none; border: 0; } }
 @media (min-width: 64rem) { .rp-trust--top li { justify-content: center; } }
+
+/* ==== Design v10.5 step 3: shop by age row on listings ===================================================== */
+.rp-agebar { display: flex; align-items: center; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; padding-block: var(--space-4); }
+.rp-agebar::-webkit-scrollbar { display: none; }
+.rp-agebar .rp-chip { flex: none; min-width: 52px; justify-content: center; }
+/* The design marks the current age with aria-pressed; these are links, so aria-current carries the same look. */
+.rp-agebar .rp-chip[aria-current="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.rp-agebar__l { flex: none; font: 600 11px/16px var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); margin-right: var(--space-2); }
