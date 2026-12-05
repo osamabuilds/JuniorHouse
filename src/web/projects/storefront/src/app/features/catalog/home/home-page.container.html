@@ -1,16 +1,40 @@
-<section class="rp-hero" aria-labelledby="hero-h">
+<section class="rp-hero rp-hero--compact" aria-labelledby="hero-h">
   <div class="rp-ph rp-ph--sun" role="img" aria-label="Placeholder image: a child in the courtyard, north light">
     <span class="rp-arch"></span><span class="rp-floor"></span>
   </div>
   <div class="rp-hero__scrim"></div>
   <div class="rp-wrap">
     <div class="rp-hero__copy">
-      <span class="rp-eyebrow">Autumn / Winter · Ages 1 to 12</span>
+      <span class="rp-eyebrow">Winter 2026 · Ages 1 to 8</span>
       <h1 id="hero-h" class="rp-display-xl">Dressed for the day</h1>
       <div class="rp-hero__ctas">
-        <a class="rp-btn rp-btn--light" routerLink="/new-in">Shop new in</a>
-        <a class="rp-link rp-link--light" routerLink="/girls">Shop girls <rp-icon name="arrow" /></a>
+        <a class="rp-btn rp-btn--action" routerLink="/new-in">Shop new in</a>
+        <a class="rp-link rp-link--light" routerLink="/sale">Shop the sale <rp-icon name="arrow" /></a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Delivery and exchange">
+  <ul class="rp-trust rp-trust--top" tabindex="0" aria-label="Delivery and exchange">
+    <li><rp-icon name="cash" /><span><b>Cash on delivery</b> · <span>Pay when it arrives</span></span></li>
+    <li><rp-icon name="swap" /><span><b>Exchange within 7 days</b> · <span>Wrong size? We swap it</span></span></li>
+  </ul>
+</section>
+
+<section class="rp-section" aria-labelledby="age-h">
+  <div class="rp-wrap">
+    <div class="rp-find">
+      <div class="rp-find__h">
+        <span class="rp-eyebrow">Find their size faster</span>
+        <h2 id="age-h" class="rp-display-md">Shop by age</h2>
+        <p class="rp-find__p">Sizes run 1Y to 8Y. Between sizes? Go up one. <a class="rp-link" routerLink="/size-guide">Size guide</a></p>
+      </div>
+      <ul class="rp-ages rp-ages--inline">
+        @for (age of ages(); track age.code) {
+          <li><a class="rp-age" routerLink="/new-in" [queryParams]="{ age: age.code }" [attr.aria-label]="'Shop age ' + years(age.code)"><b>{{ years(age.code) }}</b><span>{{ years(age.code) === '1' ? 'year' : 'years' }}</span></a></li>
+        }
+      </ul>
     </div>
   </div>
 </section>
@@ -19,7 +43,7 @@
   @if (h.audiences.length > 0) {
     <section class="rp-section" aria-label="Shop by audience">
       <div class="rp-wrap">
-        <ul class="rp-split rp-split--list" [class.rp-split--single]="h.audiences.length === 1">
+        <ul class="rp-split rp-split--list rp-split--short" [class.rp-split--single]="h.audiences.length === 1">
           @for (a of h.audiences; track a.code) {
             <li>
               <a class="rp-tile rp-zoomable" [routerLink]="a.path">
@@ -69,27 +93,6 @@
   </div>
 </section>
 
-<section class="rp-section rp-band" aria-labelledby="gift-h">
-  <div class="rp-wrap">
-    <div class="rp-head">
-      <div><span class="rp-eyebrow">Gifts</span><h2 id="gift-h" class="rp-display-md">Something they will wear on repeat</h2></div>
-      <a class="rp-link" routerLink="/new-in">Shop gifts <rp-icon name="arrow" /></a>
-    </div>
-    <ul class="rp-gifts">
-      @for (gift of gifts; track gift.title) {
-        <li>
-          <a class="rp-gift rp-zoomable" routerLink="/new-in">
-            <div style="overflow: hidden; border-radius: 2px">
-              <div class="rp-zoom"><div class="rp-ph rp-ph--{{ gift.tone }}" role="img" [attr.aria-label]="'Placeholder image: ' + gift.title"><rp-garment [shape]="gift.shape" /></div></div>
-            </div>
-            <div><h3>{{ gift.title }}</h3><p>{{ gift.note }}</p></div>
-          </a>
-        </li>
-      }
-    </ul>
-  </div>
-</section>
-
 <section class="rp-section rp-band" aria-labelledby="fab-h">
   <div class="rp-wrap">
     <div class="rp-fabric">
@@ -108,15 +111,5 @@
         }
       </div>
     </div>
-  </div>
-</section>
-
-<section class="rp-section rp-section--tight" aria-label="Why Romp">
-  <div class="rp-wrap">
-    <ul class="rp-trust">
-      <li><rp-icon name="pin" /><b>Made in Pakistan</b></li>
-      <li><rp-icon name="swap" /><b>Easy exchange within 7 days</b></li>
-      <li><rp-icon name="cash" /><b>Cash on delivery or card</b></li>
-    </ul>
   </div>
 </section>
