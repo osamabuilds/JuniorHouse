@@ -1,6 +1,7 @@
 # SCRUM-xxx: Storefront header and footer to the new design references
 
 - **Status:** Implemented (2026-10-24); Playwright axe and visual check pending (CI)
+- **Partly superseded by** [design-v10-foundation](../design-v10-foundation/spec.md) (v10.5 design): CR-1 (desktop header order).
 - **Jira:** SCRUM-xxx (to be created under SCRUM-203)
 - **BRD sections:** §4.1 FEAT-CAT-01, §14
 - **Requirement IDs:** FR-01 (presentation), NFR-17, NFR-19, SEO-01
