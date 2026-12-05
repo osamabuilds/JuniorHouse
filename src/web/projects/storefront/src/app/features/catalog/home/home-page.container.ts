@@ -5,11 +5,11 @@ import { NavigationActions, selectHome } from '../../storefront/navigation';
 import { ProductTileComponent } from '../../storefront/listings/components/product-tile/product-tile.component';
 import { GarmentComponent } from '../../../shared/garment/garment.component';
 import { SeoService } from '../../../shared/seo/seo.service';
-import { selectBrand } from '../../storefront/site-settings';
+import { selectAges, selectBrand } from '../../storefront/site-settings';
 import { IconComponent } from '../../../shared/ui/icon/icon.component';
 
 /**
- * Home (design system HomePage). The audience tiles and New in come from the API (NAV-10); the hero, story band, gifts and fabric
+ * Home (design system HomePage). The audience tiles and New in come from the API (NAV-10); the hero, story band and fabric
  * blocks are still placeholder imagery and copy.
  */
 @Component({
@@ -23,12 +23,11 @@ export class HomePageContainer {
   protected readonly home = this.store.selectSignal(selectHome);
   private readonly seo = inject(SeoService);
   private readonly brand = this.store.selectSignal(selectBrand);
-  protected readonly gifts = [
-    { title: 'Under Rs. 2,000', note: 'Small gestures', tone: 'oat', shape: 'hat' },
-    { title: 'Newborn sets', note: 'Soft first things', tone: 'sage', shape: 'shirt' },
-    { title: 'Eid and occasion', note: 'Dressed to celebrate', tone: 'clay', shape: 'dress' },
-    { title: 'Gift cards', note: 'Let them choose', tone: 'stone', shape: 'trouser' },
-  ] as const;
+  protected readonly ages = this.store.selectSignal(selectAges);
+  /** "4y" becomes "4": the circle shows the number and the label says year or years. */
+  protected years(code: string): string {
+    return String(parseInt(code, 10));
+  }
   protected readonly fabrics = [
     { name: 'Washed linen', note: '100% linen, softens with every wash', tex: 'linen' },
     { name: 'Cotton rib', note: 'Stretchy and gentle on skin', tex: 'rib' },
