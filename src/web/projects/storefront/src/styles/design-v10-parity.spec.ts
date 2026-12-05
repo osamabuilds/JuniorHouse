@@ -28,8 +28,6 @@ const DEFERRED: Record<string, string> = {
   'rp-avail__more': 'step 3',
   'rp-ages': 'step 3',
   'rp-age': 'step 3',
-  'rp-agebar': 'step 3',
-  'rp-agebar__l': 'step 3',
   'rp-ages--inline': 'step 3',
   'rp-filterfab': 'step 3',
   'rp-find': 'step 3',

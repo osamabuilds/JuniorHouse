@@ -81,6 +81,8 @@ export class ProductTileComponent {
 
   /** The second picture exists only once it is wanted: on first hover or focus on a desktop, straight away on touch (never at page load). */
   protected readonly second = computed(() => (this.secondWanted() || (this.enhanced() && this.touch()) ? view(this.tile().secondImage) : null));
+  /** The strip scrolls only on touch with two pictures; then it must be reachable by keyboard (arrow keys scroll it). */
+  protected readonly scrollable = computed(() => this.enhanced() && this.touch() && this.second() !== null);
   protected readonly soldOut = computed(() => this.tile().soldOut === true);
   protected readonly canQuickAdd = computed(() => !this.soldOut() && this.tile().sizes.some((s) => (s.variantId ?? 0) > 0));
 

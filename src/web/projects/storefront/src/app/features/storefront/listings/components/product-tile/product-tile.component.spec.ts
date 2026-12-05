@@ -180,6 +180,16 @@ describe('ProductTileComponent card extras', () => {
     expect(el.querySelector('.rp-pagedots')!.getAttribute('aria-hidden')).toBe('true');
   });
 
+  it('CRD-2 the scrolling strip on touch is a named, keyboard-reachable group (axe scrollable-region-focusable); it is not a tab stop where it does not scroll', () => {
+    const touch = renderEnhanced(tile({ image: picture('a'), secondImage: picture('b') }), true).el.querySelector('.rp-swipe')!;
+    expect(touch.getAttribute('tabindex')).toBe('0');
+    expect(touch.getAttribute('role')).toBe('group');
+    expect(touch.getAttribute('aria-label')).toBe('Product pictures');
+    TestBed.resetTestingModule();
+    const desktop = renderEnhanced(tile({ image: picture('a'), secondImage: picture('b') }), false).el.querySelector('.rp-swipe')!;
+    expect(desktop.hasAttribute('tabindex')).toBe(false);
+  });
+
   it('CRD-6 a + button opens the bar on touch and says whether it is open', () => {
     const { el } = renderEnhanced(tile({ image: picture('a'), sizes: quickSizes }), true);
     const plus = el.querySelector<HTMLButtonElement>('button.rp-qa__plus')!;
