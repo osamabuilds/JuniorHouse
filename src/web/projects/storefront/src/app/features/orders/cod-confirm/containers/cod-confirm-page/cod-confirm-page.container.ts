@@ -58,7 +58,7 @@ export class CodConfirmPageContainer {
       this.responseInit.headers = headers;
     }
 
-    effect(() => this.seo.set({ title: 'Confirm your order', description: 'Confirm your order.', path: '/cod/confirm', siteName: this.brand().name, crumbs: [], noindex: true }));
+    effect(() => this.seo.set({ title: 'Confirm your order', description: 'Confirm your cash on delivery order.', path: '/cod/confirm', siteName: this.brand().name, crumbs: [], noindex: true }));
 
     const browser = isPlatformBrowser(inject(PLATFORM_ID));
     afterNextRender(() => {

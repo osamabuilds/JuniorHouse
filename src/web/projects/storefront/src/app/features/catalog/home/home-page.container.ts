@@ -8,6 +8,10 @@ import { SeoService } from '../../../shared/seo/seo.service';
 import { selectAges, selectBrand } from '../../storefront/site-settings';
 import { IconComponent } from '../../../shared/ui/icon/icon.component';
 
+/** Meta description from the v10.5 copy deck (Copy.md, Home), 148 characters. */
+const HOME_DESCRIPTION =
+  'Western clothes for kids aged 1 to 8: T-shirts, sweaters, jackets, jeans, shorts and dresses. Cash on delivery across Pakistan, easy 7-day exchange.';
+
 /**
  * Home (design system HomePage). The audience tiles and New in come from the API (NAV-10); the hero, story band and fabric
  * blocks are still placeholder imagery and copy.
@@ -41,7 +45,7 @@ export class HomePageContainer {
       const brand = this.brand();
       this.seo.set({
         title: brand.tagline || 'Home',
-        description: brand.tagline ? `${brand.name}: ${brand.tagline}` : `Shop ${brand.name}.`,
+        description: HOME_DESCRIPTION,
         path: '/',
         siteName: brand.name,
         crumbs: [],

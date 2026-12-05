@@ -51,7 +51,7 @@ export class OrderPlacedPageContainer {
     }
 
     effect(() =>
-      this.seo.set({ title: 'Thank you for your order', description: 'Your order has been placed.', path: `/order-placed/${this.number}`, siteName: this.brand().name, crumbs: [], noindex: true }),
+      this.seo.set({ title: 'Order placed', description: 'Your order has been placed.', path: `/order-placed/${this.number}`, siteName: this.brand().name, crumbs: [], noindex: true }),
     );
 
     const browser = isPlatformBrowser(inject(PLATFORM_ID));
