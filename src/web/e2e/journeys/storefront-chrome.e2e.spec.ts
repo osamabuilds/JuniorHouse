@@ -157,7 +157,8 @@ for (const vp of VIEWPORTS) {
       const field = dialog.getByRole('searchbox', { name: 'Search' });
       await field.fill('shirt');
       await expect(dialog.getByRole('heading', { name: 'Suggestions' })).toBeVisible();
-      expect(await dialog.locator('.rp-suggestions li').count()).toBeLessThanOrEqual(4);
+      // SRC (search spec, behaviour 1): up to 8 suggestions. The earlier limit of 4 predates the real autosuggest.
+      expect(await dialog.locator('.rp-suggestions li').count()).toBeLessThanOrEqual(8);
       await field.press('Enter');
       await expect(page).toHaveURL(/\/search\?q=shirt/);
     });

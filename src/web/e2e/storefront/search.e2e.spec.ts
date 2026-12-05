@@ -134,8 +134,9 @@ test.describe('searching the demo shop', () => {
     const field = page.getByRole('dialog', { name: 'Search' }).getByRole('searchbox');
     await field.fill('flor');
     const first = page.locator('.rp-suggestions a').first();
-    await expect(first).toContainText('Floral Summer Dress');
-    await expect(first).toHaveAttribute('href', DEMO);
+    // The seeded shop now has several floral pieces, so the demo product is among the suggestions rather than always first (SRC-9).
+    const demo = page.locator(`.rp-suggestions a[href="${DEMO}"]`);
+    await expect(demo).toContainText('Floral Summer Dress');
     await field.press('ArrowDown');
     await expect(first).toBeFocused();
     await page.keyboard.press('Escape');

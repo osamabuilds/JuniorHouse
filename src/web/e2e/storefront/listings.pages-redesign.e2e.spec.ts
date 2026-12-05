@@ -36,7 +36,8 @@ for (const width of VIEWPORTS) {
       test.skip(response!.status() !== 200, 'the delivery page is not published');
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('main')).toHaveCount(1);
-      await expect(page.locator('.rp-eyebrow').first()).toContainText('Help');
+      // Scoped to main: the header's mega-menu panels (mega-menu-tile) carry their own eyebrows.
+      await expect(page.locator('main .rp-eyebrow').first()).toContainText('Help');
       const menu = page.getByRole('navigation', { name: 'Help' });
       await expect(menu.locator('a[aria-current="page"]')).toHaveCount(1);
       await expect(page.locator('article.rp-prose')).toBeVisible();
@@ -54,7 +55,8 @@ for (const width of VIEWPORTS) {
       const cards = page.locator('rp-product-tile');
       test.skip((await cards.count()) === 0, 'the shop lists no products');
       await expect(cards.first().locator('.rp-avail li').first()).toBeVisible();
-      await expect(cards.first().locator('button:not([aria-pressed])')).toHaveCount(0);
+      // PR-9 as amended by product-card-quick-add (CRD-4, CRD-6): no visible Add to bag button sits on the card; the + toggle and the bar are the quick add.
+      await expect(cards.first().getByRole('button', { name: /^Add to bag$/ })).toHaveCount(0);
       // The visually hidden "Now / Was / sold out" text must not take up room on screen.
       for (const hidden of await page.locator('rp-product-tile .sr-only').all()) {
         const box = await hidden.boundingBox();
