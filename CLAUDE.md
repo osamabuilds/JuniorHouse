@@ -143,7 +143,8 @@ The API runs on http://localhost:5051 (`/health/live`, `/health/ready`).
 
 - Windows 11. The shell is PowerShell 5.1, so `&&` doesn't work; use `;`.
 - **Windows Application Control blocks locally built DLLs** from loading in `Romp.Api.IntegrationTests`. This is a machine policy, so don't try to bypass it. CI (Linux) is the verification for those tests; say so when reporting results.
-- The `gh` CLI is not installed. Open PRs through a compare link: `https://github.com/osamabuilds/JuniorHouse/compare/main...<branch>?expand=1`.
+- The `gh` CLI is installed and signed in as the repo owner: open PRs with `gh pr create`, watch CI with `gh pr checks`, merge with `gh pr merge --merge`. (If it is ever missing, use the compare link `https://github.com/osamabuilds/JuniorHouse/compare/main...<branch>?expand=1`.)
+- **Playwright is not run by CI.** Run the journeys locally before every merge, against the right Docker stack: the storefront guest, cart, checkout and sign-in journeys need the **secure** stack (`docker compose -f docker-compose.yml -f docker-compose.secure.yml up -d --build`, real customer sign-in and `Site__PublicBaseUrl`); the admin `storefront-settings` journeys (ST-*) need the **open** stack (`docker compose up -d`, development stand-in staff user). On the open stack every anonymous visitor is one shared stand-in customer, so cart tests fail there. Run with `--workers=1` for stable results.
 - Docker Desktop may not be running. Check before relying on it.
 
 ## Scope decisions (override the BRD)

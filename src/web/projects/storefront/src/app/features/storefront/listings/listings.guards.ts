@@ -1,7 +1,8 @@
 import { inject } from '@angular/core';
 import { CanMatchFn } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { filter, map, take } from 'rxjs';
+import { filter, map, of, switchMap, take } from 'rxjs';
+import { PageApi } from '../page/services/page-api.service';
 import { siteSettingsFeature } from '../site-settings/store/site-settings.reducer';
 
 /**
@@ -14,15 +15,20 @@ const RESERVED = new Set(['search', 'cart', 'checkout', 'account', 'wishlist']);
 
 export const audienceCanMatch: CanMatchFn = (_route, segments) => {
   const store = inject(Store);
+  const pages = inject(PageApi);
   const slug = segments[0]?.path ?? '';
   if (RESERVED.has(slug)) return false;
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return false;
   return store.select(siteSettingsFeature.selectStatus).pipe(
     filter((status) => status === 'loaded' || status === 'failed'),
     take(1),
-    map(() => true),
     // The settings are read straight from the store after they have loaded.
-    map(() => !publishedPages(store).has(slug)),
+    switchMap(() =>
+      publishedPages(store).has(slug)
+        ? of(false)
+        : // An archived page is no longer in the settings, so ask the page API: a gone address belongs to the page route, which answers 410 (ST-8).
+          pages.get(slug).pipe(map((result) => result.status !== 'gone')),
+    ),
   );
 };
 

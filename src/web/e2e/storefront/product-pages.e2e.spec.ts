@@ -53,7 +53,7 @@ test.describe('a product page', () => {
   test('PDP-2 PDP-3 PDP-15 picking a colour and a size updates the page in place and the URL', async ({ page }) => {
     await page.goto(DEMO);
     await expect(page.locator('rp-product-price')).toBeVisible();
-    await page.getByRole('link', { name: /^2-3 Years/ }).click();
+    await page.getByRole('link', { name: /^2-3Y/ }).click();
     await expect(page).toHaveURL(/size=2-3y/);
     await expect(page.locator('rp-availability-note [role="status"]')).not.toContainText('Choose a size');
   });
@@ -82,7 +82,7 @@ test.describe('a product page', () => {
 
   test('PDP-11 colour and size can be reached and chosen with the keyboard alone', async ({ page }) => {
     await page.goto(DEMO);
-    const sizeLink = page.getByRole('link', { name: /^1-2 Years/ });
+    const sizeLink = page.getByRole('link', { name: /^1-2Y/ });
     await sizeLink.focus();
     await expect(sizeLink).toBeFocused();
     await page.keyboard.press('Enter');

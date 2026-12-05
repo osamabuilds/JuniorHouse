@@ -32,7 +32,8 @@ test.describe('quick add on a desktop', () => {
 
   test('CRD-4 hovering the card slides the bar up with 44px size chips; a sold-out size is aria-disabled and says so', async ({ page }) => {
     await open(page);
-    await expect(page.locator('.rp-qa__plus')).toBeHidden();
+    // CRD-4: no visible + on a desktop. Counting visible ones replaces toBeHidden(), which throws in strict mode when a listing has many cards.
+    await expect(page.locator('.rp-qa__plus:visible')).toHaveCount(0);
     await card(page).locator('h3 a').hover();
     await expect(bar(page)).toBeVisible();
     await expect(bar(page)).toContainText('Choose a size');
@@ -41,9 +42,9 @@ test.describe('quick add on a desktop', () => {
     const host = (await bar(page).boundingBox())!;
     expect(host.y + host.height).toBeLessThanOrEqual(media.y + media.height + 1);
     expect(host.y).toBeGreaterThanOrEqual(media.y);
-    const available = chip(page, '1-2 Years');
+    const available = chip(page, '1-2Y');
     expect((await available.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    const sold = chip(page, '2-3 Years');
+    const sold = chip(page, '2-3Y');
     await expect(sold).toHaveAttribute('aria-disabled', 'true');
     await expect(sold).toContainText('sold out');
   });
@@ -51,8 +52,8 @@ test.describe('quick add on a desktop', () => {
   test('CRD-5 CRD-12 pressing a size adds it in one press: the bar confirms, the bag count changes, the drawer stays shut, View bag opens it', async ({ page }) => {
     await open(page);
     await card(page).locator('h3 a').hover();
-    await chip(page, '1-2 Years').click();
-    await expect(bar(page).getByRole('status')).toContainText('Added, size 1-2 Years');
+    await chip(page, '1-2Y').click();
+    await expect(bar(page).getByRole('status')).toContainText('Added, size 1-2Y');
     await expect(page.getByRole('button', { name: /^Bag, 1 item$/ })).toBeVisible();
     await expect(page.getByRole('dialog', { name: 'Your bag' })).toBeHidden();
     // The bar uses ink buttons, never the marigold action colour.
@@ -66,12 +67,12 @@ test.describe('quick add on a desktop', () => {
 
   test('CRD-11 focusing a size with the keyboard shows the bar, Enter adds, and Escape puts it away and returns focus to the card link', async ({ page }) => {
     await open(page);
-    await chip(page, '1-2 Years').focus();
+    await chip(page, '1-2Y').focus();
     await expect(bar(page)).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(card(page).locator('h3 a')).toBeFocused();
     await expect.poll(async () => (await bar(page).boundingBox())!.y).toBeGreaterThanOrEqual((await card(page).locator('.rp-media').boundingBox())!.y + (await card(page).locator('.rp-media').boundingBox())!.height - 1);
-    await chip(page, '1-2 Years').focus();
+    await chip(page, '1-2Y').focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('button', { name: /^Bag, 1 item$/ })).toBeVisible();
   });
@@ -95,8 +96,8 @@ test.describe('quick add on a phone', () => {
     await bar(page).getByRole('button', { name: 'Close quick add' }).click();
     await expect(bar(page)).toBeHidden();
     await plus.click();
-    await chip(page, '1-2 Years').click();
-    await expect(bar(page).getByRole('status')).toContainText('Added, size 1-2 Years');
+    await chip(page, '1-2Y').click();
+    await expect(bar(page).getByRole('status')).toContainText('Added, size 1-2Y');
     await expect(page.getByRole('dialog', { name: 'Your bag' })).toBeHidden();
   });
 });
