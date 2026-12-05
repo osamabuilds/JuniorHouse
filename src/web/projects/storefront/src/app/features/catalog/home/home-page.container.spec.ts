@@ -78,6 +78,13 @@ describe('HomePageContainer design v10.5 (step 5, HM-1..6)', () => {
     expect(ids).not.toContain('gift-h');
   });
 
+  it('CPY-1 the meta description is the Copy.md Home text and fits 155 characters', () => {
+    el();
+    const d = document.head.querySelector<HTMLMetaElement>('meta[name="description"]')!.content;
+    expect(d).toBe('Western clothes for kids aged 1 to 8: T-shirts, sweaters, jackets, jeans, shorts and dresses. Cash on delivery across Pakistan, easy 7-day exchange.');
+    expect(d.length).toBeLessThanOrEqual(155);
+  });
+
   it('HM-5 audience tiles use the short 3:2 split', () => {
     expect(el().querySelector('ul.rp-split')!.classList.contains('rp-split--short')).toBe(true);
   });
