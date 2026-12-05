@@ -57,3 +57,17 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Visual check against the design cards
+
+`e2e/visual/design-compare.e2e.spec.ts` screenshots the built storefront at 390, 768 and 1280 px next to the matching
+`docs/design-system/components/<Name>/preview.html` and writes one side-by-side image per route and width, plus an
+`index.html`, to `test-results/visual/<timestamp>/` (git-ignored). It is a review aid: it never compares pixels, and it
+only runs when you opt in. The route and card map is `e2e/visual/routes.ts`.
+
+```powershell
+docker compose up -d              # storefront on http://localhost:4000 (from the repo root)
+$env:VISUAL_CHECK = '1'; npx playwright test e2e/visual/design-compare
+```
+
+`STOREFRONT_BASE_URL` and `VISUAL_PRODUCT_PATH` override the address and the product page used.
