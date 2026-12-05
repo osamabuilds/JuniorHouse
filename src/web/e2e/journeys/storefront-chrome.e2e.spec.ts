@@ -54,20 +54,24 @@ for (const vp of VIEWPORTS) {
   test.describe(`chrome at ${vp.name} (${vp.width}px)`, () => {
     test.use({ baseURL: BASE, viewport: { width: vp.width, height: vp.height } });
 
-    test('CR-1 CR-2 header layout: desktop is wordmark, nav, search on one row; below 64rem it is menu button, search icon, then the centred wordmark', async ({ page }) => {
+    test('CR-2 header layout (CR-1 superseded by design-v10-foundation: desktop is nav, centred wordmark, search and tools on one row); below 64rem it is menu button, search icon, then the centred wordmark', async ({ page }) => {
       await page.goto(PAGE);
       const box = async (sel: string) => page.locator(`header ${sel}`).first().boundingBox();
       const wordmark = await box('a[aria-label], .rp-wordmark, a:has(.rp-wordmark)');
       if (vp.desktop) {
         const nav = await box('nav');
-        const search = await box('form[role="search"], form:has(input[type="search"])');
+        // From 64rem to 84rem the field is the search icon (design-v10-shell SH-3), which sits with the nav on the left.
+        const fieldShown = await page.locator('header .rp-search').isVisible();
+        const field = fieldShown ? await box('.rp-search') : null;
+        const search = field ?? (await box('.rp-search-btn'));
         expect(wordmark && nav && search).toBeTruthy();
         // One row: their vertical centres sit within a few pixels of each other, left to right.
         const mid = (b: { y: number; height: number }) => b.y + b.height / 2;
         expect(Math.abs(mid(wordmark!) - mid(nav!))).toBeLessThan(12);
         expect(Math.abs(mid(search!) - mid(nav!))).toBeLessThan(12);
-        expect(wordmark!.x).toBeLessThan(nav!.x);
-        expect(nav!.x).toBeLessThan(search!.x);
+        expect(nav!.x).toBeLessThan(wordmark!.x);
+        if (field) expect(wordmark!.x).toBeLessThan(search!.x);
+        else expect(search!.x).toBeLessThan(nav!.x);
       } else {
         const menu = await page.locator('header button[aria-label*="enu" i]').first().boundingBox();
         const searchIcon = await page.locator('header button[aria-label*="earch" i]').first().boundingBox();

@@ -18,8 +18,7 @@ const LIVE_ONLY_TOKENS: Record<string, string> = {
  */
 const DEFERRED: Record<string, string> = {
   // Step 2 shell
-  'rp-footer__big': 'step 2',
-  'rp-trust--top': 'step 2',
+  'rp-footer__big': 'step 2: not built, chrome-redesign CR-3 (owner) says no decorative wordmark; see Owner to confirm',
   // Step 3 card and listing
   'rp-qadd': 'step 3',
   'rp-qadd--text': 'step 3',
@@ -27,7 +26,6 @@ const DEFERRED: Record<string, string> = {
   'rp-qa__foot': 'step 3',
   'rp-qa__added': 'step 3',
   'rp-avail__more': 'step 3',
-  'is-sale': 'step 3',
   'rp-ages': 'step 3',
   'rp-age': 'step 3',
   'rp-agebar': 'step 3',
