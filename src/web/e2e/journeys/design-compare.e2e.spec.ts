@@ -2,13 +2,13 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-import { ROUTES, WIDTHS, cardFile } from './routes';
-import { wrapperHtml } from './wrapper';
+import { ROUTES, WIDTHS, cardFile } from '../visual/routes';
+import { wrapperHtml } from '../visual/wrapper';
 
 /**
  * Design v10.5 step 1: review aid, not a test of pixels. For each route and width it writes one image with the design
  * card on the left and the built page on the right, plus index.html. Opt in with VISUAL_CHECK=1; never runs in CI.
- *   $env:VISUAL_CHECK='1'; npx playwright test e2e/visual/design-compare
+ *   $env:VISUAL_CHECK='1'; npx playwright test e2e/journeys/design-compare
  */
 const BASE = process.env['STOREFRONT_BASE_URL'] ?? 'http://localhost:4000';
 const OUT = join(process.cwd(), 'test-results/visual', new Date().toISOString().replace(/[:.]/g, '-'));

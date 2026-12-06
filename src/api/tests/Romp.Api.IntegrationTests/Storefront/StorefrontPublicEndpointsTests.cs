@@ -25,7 +25,7 @@ public sealed class StorefrontPublicEndpointsTests(ProductionApiFixture api)
         var (status, body) = await GetAsync("/api/storefront/menu");
 
         Assert.Equal(HttpStatusCode.OK, status);
-        var menu = JsonDocument.Parse(body).RootElement;
+        var menu = JsonElement.Parse(body);
         Assert.Equal(JsonValueKind.Array, menu.GetProperty("audiences").ValueKind);
         Assert.Equal(JsonValueKind.Array, menu.GetProperty("collections").ValueKind);
         Assert.True(menu.TryGetProperty("hasNewIn", out _) && menu.TryGetProperty("hasSale", out _));
@@ -38,7 +38,7 @@ public sealed class StorefrontPublicEndpointsTests(ProductionApiFixture api)
         var (status, body) = await GetAsync("/api/storefront/home");
 
         Assert.Equal(HttpStatusCode.OK, status);
-        var home = JsonDocument.Parse(body).RootElement;
+        var home = JsonElement.Parse(body);
         Assert.Equal(JsonValueKind.Array, home.GetProperty("newArrivals").ValueKind);
         Assert.Equal(JsonValueKind.Array, home.GetProperty("audiences").ValueKind);
     }
@@ -125,7 +125,7 @@ public sealed class StorefrontPublicEndpointsTests(ProductionApiFixture api)
 
         Assert.Equal(HttpStatusCode.OK, status);
         Assert.DoesNotContain("quantity", body, StringComparison.OrdinalIgnoreCase);
-        Assert.Equal(JsonValueKind.Array, JsonDocument.Parse(body).RootElement.GetProperty("tiles").ValueKind);
+        Assert.Equal(JsonValueKind.Array, JsonElement.Parse(body).GetProperty("tiles").ValueKind);
     }
 
     [Fact]
@@ -146,7 +146,7 @@ public sealed class StorefrontPublicEndpointsTests(ProductionApiFixture api)
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal("public, max-age=60", response.Headers.CacheControl?.ToString());
-        var menu = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+        var menu = JsonElement.Parse(await response.Content.ReadAsStringAsync());
         Assert.Equal(JsonValueKind.Array, menu.GetProperty("audiences").ValueKind);
         Assert.Equal(JsonValueKind.Array, menu.GetProperty("collections").ValueKind);
         Assert.True(menu.TryGetProperty("hasNewIn", out _) && menu.TryGetProperty("hasSale", out _));
@@ -171,7 +171,7 @@ public sealed class StorefrontPublicEndpointsTests(ProductionApiFixture api)
         var (status, body) = await GetAsync(Collections);
 
         Assert.Equal(HttpStatusCode.OK, status);
-        var page = JsonDocument.Parse(body).RootElement;
+        var page = JsonElement.Parse(body);
         Assert.Equal(JsonValueKind.Array, page.GetProperty("items").ValueKind);
         Assert.True(page.GetProperty("total").GetInt32() >= 0);
         Assert.Equal(1, page.GetProperty("page").GetInt32());
@@ -233,7 +233,7 @@ public sealed class StorefrontPublicEndpointsTests(ProductionApiFixture api)
         var body = await response.Content.ReadAsStringAsync();
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var json = JsonDocument.Parse(body).RootElement;
+        var json = JsonElement.Parse(body);
         Assert.Equal("NotFound", json.GetProperty("outcome").GetString());
         Assert.Equal(JsonValueKind.Null, json.GetProperty("path").ValueKind);
         Assert.Equal(JsonValueKind.Null, json.GetProperty("page").ValueKind);

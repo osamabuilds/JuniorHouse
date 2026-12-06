@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { ROUTES, mapProblems } from './routes';
-import { tokensCss, wrapperHtml } from './wrapper';
+import { ROUTES, mapProblems } from '../visual/routes';
+import { tokensCss, wrapperHtml } from '../visual/wrapper';
 
 /** Design v10.5 step 1 (V1-5, V1-6): needs no browser page and no running storefront. */
 test.describe('visual check map', () => {

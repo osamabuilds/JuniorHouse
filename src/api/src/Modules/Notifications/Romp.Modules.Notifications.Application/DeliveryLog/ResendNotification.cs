@@ -79,7 +79,11 @@ public sealed partial class ResendNotification(INotificationsDbContext dbContext
 
         if (notification.Deliveries.Any(d => d.FallbackOfId == original.Id && d.Status == DeliveryStatus.Queued))
         {
-            return new ResendResult(ResendOutcome.AlreadyInProgress, null);
+            // A request with this very key may have queued that resend a moment after our first look: it is the same click, so replay it (DLG-8).
+            var raced = await FindByKeyAsync(key, cancellationToken);
+            return raced is not null && raced.FallbackOfId == deliveryId
+                ? new ResendResult(ResendOutcome.Replayed, raced.Id)
+                : new ResendResult(ResendOutcome.AlreadyInProgress, null);
         }
 
         if (DeliveryLogCodes.WarnsOfDuplicate(original.Status) && !acknowledgeDuplicate)

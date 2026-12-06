@@ -82,7 +82,7 @@ public sealed class CatalogEndpointsTests(ProductionApiFixture api)
         // Refused: every missing item at once, as a 422 with the failures.
         var refused = await api.PostAsync($"/api/catalog/products/{id}/publish", new { version = Version(product), actingPerson = Person });
         Assert.Equal(HttpStatusCode.UnprocessableEntity, refused.StatusCode);
-        var failures = JsonDocument.Parse(await refused.Content.ReadAsStringAsync()).RootElement.GetProperty("failures");
+        var failures = JsonElement.Parse(await refused.Content.ReadAsStringAsync()).GetProperty("failures");
         Assert.Equal(["NO_IMAGE", "COMPOSITION_TOTAL", "CARE_MISSING"], failures.EnumerateArray().Select(f => f.GetProperty("code").GetString()!).ToArray());
 
         // Image by multipart upload, then alt text.

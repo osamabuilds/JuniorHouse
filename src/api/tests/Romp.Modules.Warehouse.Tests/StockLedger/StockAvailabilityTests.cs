@@ -27,7 +27,7 @@ public sealed class StockAvailabilityTests(WarehousePostgres postgres)
     private static List<long> LevelEventVersions(WhseDbContext db, string sku) =>
         [.. db.Set<OutboxMessage>().Where(m => m.EventType == "StockLevelChangedEvent").AsEnumerable()
             .Where(m => m.Payload.Contains(sku, StringComparison.Ordinal))
-            .Select(m => JsonDocument.Parse(m.Payload).RootElement.GetProperty("Version").GetInt64())
+            .Select(m => JsonElement.Parse(m.Payload).GetProperty("Version").GetInt64())
             .Order()];
 
     [Fact]

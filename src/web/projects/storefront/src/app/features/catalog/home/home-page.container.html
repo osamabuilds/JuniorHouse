@@ -39,13 +39,39 @@
   </div>
 </section>
 
+@if (categoryTiles().length > 0) {
+  <section class="rp-section" aria-labelledby="cat-h">
+    <div class="rp-wrap">
+      <div class="rp-head">
+        <div><span class="rp-eyebrow">Browse</span><h2 id="cat-h" class="rp-display-md">Shop by category</h2></div>
+      </div>
+      <ul class="rp-cats rp-cats--tall">
+        @for (c of categoryTiles(); track c.code) {
+          <li>
+            <a class="rp-cat rp-zoomable" [routerLink]="c.path">
+              <div class="rp-zoom">
+                @if (c.image) {
+                  <rp-listing-picture [image]="c.image" />
+                } @else {
+                  <div class="rp-ph rp-ph--{{ $index % 2 === 0 ? 'oat' : 'sand' }}" aria-hidden="true"><rp-garment shape="shirt" /></div>
+                }
+              </div>
+              <span>{{ c.name }}<small><span class="sr-only">, </span>{{ pieces(c.count) }}</small></span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}
+
 @if (home(); as h) {
   @if (h.audiences.length > 0) {
     <section class="rp-section" aria-label="Shop by audience">
       <div class="rp-wrap">
         <ul class="rp-split rp-split--list rp-split--short" [class.rp-split--single]="h.audiences.length === 1">
           @for (a of h.audiences; track a.code) {
-            <li>
+            <li class="rp-splitcol">
               <a class="rp-tile rp-zoomable" [routerLink]="a.path">
                 <div class="rp-zoom"><div class="rp-ph rp-ph--{{ $index % 2 === 0 ? 'clay' : 'sage' }}" aria-hidden="true"><rp-garment [shape]="$index % 2 === 0 ? 'dress' : 'shirt'" /></div></div>
                 <div class="rp-tile__scrim"></div>
@@ -54,6 +80,15 @@
                   <span class="rp-link rp-link--light">Shop {{ a.name.toLowerCase() }} <rp-icon name="arrow" /></span>
                 </div>
               </a>
+              @if (shortcuts(a.code); as links) {
+                @if (links.length > 0) {
+                  <ul class="rp-quick" [attr.aria-label]="a.name + ' categories'">
+                    @for (link of links; track link.categoryCode) {
+                      <li><a [routerLink]="link.path">{{ link.categoryName }}</a></li>
+                    }
+                  </ul>
+                }
+              }
             </li>
           }
         </ul>
@@ -66,16 +101,40 @@
       <div class="rp-wrap">
         <div class="rp-head">
           <div><span class="rp-eyebrow">{{ h.isFallback ? 'The latest' : 'Just in' }}</span><h2 id="new-h" class="rp-display-md">New in</h2></div>
-          <a class="rp-link" routerLink="/new-in">View all <rp-icon name="arrow" /></a>
+          @if (h.audiences.length > 1) {
+            <div class="rp-seg" role="group" aria-label="Show new in for">
+              <button type="button" class="rp-chip" [attr.aria-pressed]="newInFor() === 'all'" (click)="chooseNewIn('all')">All</button>
+              @for (a of h.audiences; track a.code) {
+                <button type="button" class="rp-chip" [attr.aria-pressed]="newInFor() === a.code" (click)="chooseNewIn(a.code)">{{ a.name }}</button>
+              }
+            </div>
+          }
+          <a class="rp-link" [routerLink]="newInAll()">View all <rp-icon name="arrow" /></a>
         </div>
         <ul class="rp-grid">
-          @for (tile of h.newArrivals; track tile.path; let i = $index) {
+          @for (tile of newInTiles(); track tile.path; let i = $index) {
             <li><rp-product-tile [tile]="tile" [eager]="i < 4" /></li>
           }
         </ul>
       </div>
     </section>
   }
+}
+
+@if (sale().length > 0) {
+  <section class="rp-section rp-band" aria-labelledby="sale-h">
+    <div class="rp-wrap">
+      <div class="rp-head">
+        <div><span class="rp-eyebrow">Now on</span><h2 id="sale-h" class="rp-display-md">The sale edit</h2></div>
+        <a class="rp-link" routerLink="/sale">Shop the sale <rp-icon name="arrow" /></a>
+      </div>
+      <ul class="rp-grid">
+        @for (tile of sale(); track tile.path) {
+          <li><rp-product-tile [tile]="tile" /></li>
+        }
+      </ul>
+    </div>
+  </section>
 }
 
 <section class="rp-section rp-dark" aria-labelledby="story-h">

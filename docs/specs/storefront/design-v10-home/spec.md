@@ -17,13 +17,17 @@ Put the home page in the `Pages.md` order with the v10.5 look. Sections whose da
 | HM-4 | Order: hero, trust, Shop by age, Girls and Boys, New in, editorial band, fabric band, footer; the placeholder Gifts strip is gone (the design has none) | Pages.md |
 | HM-5 | The Girls/Boys tiles use the short split (3:2 from 40rem) | Pages.md item 6 |
 
+| HMS-3 | Shop by category (`rp-cats rp-cats--tall`) follows Shop by age and precedes the audiences: one tile per category with its total count ("8 pieces", "1 piece"), a real picture (placeholder only when none), linked to the audience with the most pieces. With no categories the section is left out. | Pages.md 5; category-counts |
+| HMS-5 | Under each audience tile a row of category shortcuts (`rp-quick`, labelled "Girls categories") built from that audience's categories only. | Pages.md 6 |
+| HMS-6 | New in has an All / Girls / Boys toggle (`rp-seg`, `aria-pressed`); All is the server-rendered list, an audience asks the existing listing endpoint (`scope=new-in&gender=…&pageSize=8`); View all follows. Hidden with fewer than two audiences. | Pages.md 7 |
+| HMS-8 | The sale edit (`aria-labelledby="sale-h"`) shows up to four sale cards that can be bought now, only while a sale is live. | Pages.md 8 |
+
 ## Not built (Owner to confirm)
-1. **Free delivery threshold** in the trust strip: no setting holds the amount (it only appears inside the announcement text), so the strip shows Cash on delivery and Exchange within 7 days. Add a setting to show "Free delivery over Rs. X".
-2. **Shop by category** tiles with piece counts: the home API returns no category counts or pictures. Needs an API change.
-3. **Shop the look** card on the hero: needs a setting for the featured product.
-4. **Category shortcuts** (`rp-quick`) under Girls/Boys and the **New in All/Girls/Boys toggle** (`rp-seg`): not built; the New in section is unchanged.
-5. **The sale edit** (four discounted cards, shown only while a sale is live): needs the home API to return sale items.
-6. Hero eyebrow "Winter 2026" is the Copy.md text, hard-coded in the template; it should become a setting when the season changes.
+1. **Free delivery threshold** in the trust strip: the per-city delivery rules hold a free-over amount, so it can be shown when every enabled city has the same amount (next PR). Until then the strip shows Cash on delivery and Exchange within 7 days.
+2. **Shop the look** card on the hero: needs a setting for the featured product.
+3. Hero eyebrow "Winter 2026" is the Copy.md text, hard-coded in the template; it should become a setting when the season changes.
+
+4. A category in both audiences is one tile linked to the audience with the most pieces (no cross-audience category page exists); see `category-counts`.
 
 ## As built
 `home-page.container.{ts,html,spec.ts}` (ages from `selectAges`; Gifts strip and bottom trust list removed), CSS `.rp-ages`, `.rp-age`, `.rp-find`, `.rp-hero--compact`, `.rp-split--short` and the strip focus ring in `_components.scss`; parity DEFERRED list. Unit suite 825 pass; axe on `/` passes at 390/768/1280; the visual check ran for home.

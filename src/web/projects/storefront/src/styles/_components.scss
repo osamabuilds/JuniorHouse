@@ -573,6 +573,27 @@ dialog.rp-lb-dialog::backdrop { background: var(--lightbox); }
 .rp-eta .rp-ico { width: 20px; height: 20px; grid-row: span 2; } .rp-eta b { font-weight: 600; } .rp-eta span { color: var(--ink-muted); font-size: 13px; }
 .rp-eta + .rp-eta { margin-top: -12px; }
 
+/* Home: Shop by category, category shortcuts and the New in toggle (design-v10 rp-cats, rp-quick, rp-seg). */
+.rp-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4) var(--grid-gap-mobile); list-style: none; margin: 0; padding: 0; }
+.rp-cat { display: grid; gap: var(--space-2); color: var(--ink); text-decoration: none; }
+.rp-cat .rp-zoom { overflow: hidden; border-radius: var(--radius-sm); }
+.rp-cat .rp-ph, .rp-cat .rp-tile-img { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: var(--radius-sm); object-fit: cover; }
+.rp-cats--tall .rp-cat .rp-ph, .rp-cats--tall .rp-cat .rp-tile-img { aspect-ratio: 4 / 5; }
+.rp-cat .rp-ph svg.rp-garment { width: 56%; bottom: 14%; }
+.rp-cat span { display: grid; gap: 0; font: 500 14px/20px var(--font-sans); text-align: left; }
+.rp-cat:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.rp-cat:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rp-cat small { font: 400 12px/16px var(--font-sans); color: var(--ink-muted); }
+@media (min-width: 40rem) { .rp-cats { grid-template-columns: repeat(6, 1fr); gap: var(--grid-gap-desktop); } }
+.rp-splitcol { display: grid; align-content: start; gap: var(--space-3); }
+.rp-quick { display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; list-style: none; margin: 0; padding: 0; }
+.rp-quick::-webkit-scrollbar { display: none; }
+.rp-quick a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: var(--border-line) solid var(--line); border-radius: 999px; font: 500 13px/1 var(--font-sans); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.rp-quick a:hover { border-color: var(--ink); }
+.rp-quick a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rp-seg { display: flex; gap: var(--space-2); order: 3; width: 100%; }
+@media (min-width: 40rem) { .rp-seg { order: 0; width: auto; margin-left: auto; margin-right: var(--space-6); } }
+
 .rp-swatches { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
 .rp-swatchbox { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); cursor: pointer; font: 400 14px/20px var(--font-sans); }
 .rp-swatchbox input { position: absolute; opacity: 0; width: 1px; height: 1px; }

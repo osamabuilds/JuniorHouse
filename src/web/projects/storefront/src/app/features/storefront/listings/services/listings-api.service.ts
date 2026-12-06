@@ -1,8 +1,8 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, forkJoin, map, of, switchMap } from 'rxjs';
-import { EmptyState, ListingOptions, ListingPage, ListingResult } from '../models/listing.model';
-import { ListingFilter, ListingScope, toApiQuery } from '../models/listing-query';
+import { EmptyState, ListingOptions, ListingPage, ListingResult, ListingTile } from '../models/listing.model';
+import { EMPTY_FILTER, ListingFilter, ListingScope, toApiQuery } from '../models/listing-query';
 
 const BASE = '/api/storefront/listings';
 
@@ -24,6 +24,15 @@ export class ListingsApi {
     return this.http.get<ListingPage>(BASE, { params: params(scope, { ...filter, page: 1 }).set('pageSize', '1') }).pipe(
       map((page) => page.total),
       catchError(() => of(null)),
+    );
+  }
+
+  /** Just the first tiles of a scope that can be bought now (the home page's New in toggle and sale edit). A failure is no tiles. */
+  tiles(scope: ListingScope, count: number): Observable<readonly ListingTile[]> {
+    const filter: ListingFilter = { ...EMPTY_FILTER, inStockOnly: true, page: 1 };
+    return this.http.get<ListingPage>(BASE, { params: params(scope, filter).set('pageSize', String(count)) }).pipe(
+      map((page) => page.tiles),
+      catchError(() => of([] as readonly ListingTile[])),
     );
   }
 

@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideStore } from '@ngrx/store';
@@ -5,19 +6,48 @@ import { of } from 'rxjs';
 import { provideNavigation } from '../../storefront/navigation';
 import { NavigationApi } from '../../storefront/navigation/services/navigation-api.service';
 import { provideSiteSettings } from '../../storefront/site-settings';
+import { CategoryCount } from '../../storefront/navigation/models/category.model';
 import { Home } from '../../storefront/navigation/models/home.model';
+import { ListingTile } from '../../storefront/listings/models/listing.model';
+import { ListingsApi } from '../../storefront/listings/services/listings-api.service';
 import { HomePageContainer } from './home-page.container';
 
-function render(audiences: Home['audiences']): HTMLElement {
-  const home: Home = { newArrivals: [], isFallback: false, audiences };
+interface Opts {
+  readonly audiences?: Home['audiences'];
+  readonly newArrivals?: Home['newArrivals'];
+  readonly categories?: readonly CategoryCount[];
+  readonly sale?: readonly ListingTile[];
+  readonly tilesFor?: Record<string, readonly ListingTile[]>;
+}
+
+const tile = (path: string, name = path): ListingTile =>
+  ({ productId: 1, path, name, price: 1000, compareAtPrice: null, savingPercent: 0, savingAmount: 0, colourCount: 1, hasSoldOutSizes: false, sizes: [], image: null, isNew: false, isLowStock: false, isSoldOut: false }) as unknown as ListingTile;
+const cat = (gender: string, code: string, count: number): CategoryCount => ({
+  genderCode: gender, genderName: gender[0].toUpperCase() + gender.slice(1), categoryCode: code, categoryName: code[0].toUpperCase() + code.slice(1), path: `/${gender}/${code}`, count, image: null,
+});
+
+function mount(o: Opts = {}) {
+  const home: Home = { newArrivals: o.newArrivals ?? [], isFallback: false, audiences: o.audiences ?? [] };
+  const tiles = vi.fn((scope: { kind: string; gender?: string }) => of(scope.kind === 'sale' ? (o.sale ?? []) : (o.tilesFor?.[scope.gender ?? ''] ?? [])));
   TestBed.configureTestingModule({
-    providers: [provideRouter([]), provideStore({}), provideSiteSettings(), provideNavigation(), { provide: NavigationApi, useValue: { getHome: () => of(home), getMenu: () => of({ audiences: [], collections: [] }) } }],
+    providers: [
+      provideRouter([]),
+      provideStore({}),
+      provideSiteSettings(),
+      provideNavigation(),
+      { provide: NavigationApi, useValue: { getHome: () => of(home), getMenu: () => of({ audiences: [], collections: [] }), getCategories: () => of({ items: o.categories ?? [] }) } },
+      { provide: ListingsApi, useValue: { tiles } },
+    ],
   });
   const fixture = TestBed.createComponent(HomePageContainer);
   fixture.detectChanges();
   TestBed.flushEffects?.();
   fixture.detectChanges();
-  return fixture.nativeElement as HTMLElement;
+  return { fixture, el: fixture.nativeElement as HTMLElement, tiles };
+}
+
+function render(audiences: Home['audiences']): HTMLElement {
+  return mount({ audiences }).el;
 }
 
 describe('HomePageContainer', () => {
@@ -87,5 +117,69 @@ describe('HomePageContainer design v10.5 (step 5, HM-1..6)', () => {
 
   it('HM-5 audience tiles use the short 3:2 split', () => {
     expect(el().querySelector('ul.rp-split')!.classList.contains('rp-split--short')).toBe(true);
+  });
+});
+
+describe('HomePageContainer sections that need the API (design-v10-home, HMS)', () => {
+  const both = [{ code: 'GIRLS', name: 'Girls', path: '/girls' }, { code: 'BOYS', name: 'Boys', path: '/boys' }];
+
+  it('HMS-3 Shop by category comes after Shop by age and before the audiences: one tile per category with its total, linked to the audience with most pieces', () => {
+    const { el } = mount({ audiences: both, categories: [cat('girls', 'tops', 3), cat('boys', 'tops', 5), cat('girls', 'dresses', 1)] });
+    const section = el.querySelector('section[aria-labelledby="cat-h"]')!;
+    expect(section.previousElementSibling!.getAttribute('aria-labelledby')).toBe('age-h');
+    expect(section.nextElementSibling!.getAttribute('aria-label')).toBe('Shop by audience');
+    const links = [...section.querySelectorAll<HTMLAnchorElement>('ul.rp-cats.rp-cats--tall a.rp-cat')];
+    expect(links.map((a) => [a.getAttribute('href'), a.textContent!.replace(/\s+/g, ' ').trim()])).toEqual([
+      ['/boys/tops', 'Tops, 8 pieces'],
+      ['/girls/dresses', 'Dresses, 1 piece'],
+    ]);
+  });
+
+  it('HMS-4 with no categories (none listable, or the request failed) the section is left out', () => {
+    expect(mount({ audiences: both }).el.querySelector('section[aria-labelledby="cat-h"]')).toBeNull();
+  });
+
+  it('HMS-5 each audience tile has a row of category shortcuts, built from that audience only', () => {
+    const { el } = mount({ audiences: both, categories: [cat('girls', 'dresses', 2), cat('girls', 'tops', 1), cat('boys', 'tops', 4)] });
+    const girls = el.querySelector('ul.rp-quick[aria-label="Girls categories"]')!;
+    expect([...girls.querySelectorAll('a')].map((a) => [a.getAttribute('href'), a.textContent!.trim()])).toEqual([['/girls/dresses', 'Dresses'], ['/girls/tops', 'Tops']]);
+    const boys = el.querySelector('ul.rp-quick[aria-label="Boys categories"]')!;
+    expect([...boys.querySelectorAll('a')].map((a) => a.textContent!.trim())).toEqual(['Tops']);
+  });
+
+  it('HMS-6 New in has an All / Girls / Boys toggle of pressed buttons; choosing an audience shows its eight, and View all follows it', () => {
+    const { fixture, el, tiles } = mount({ audiences: both, newArrivals: [tile('/girls/a', 'Alpha'), tile('/boys/b', 'Bravo')], tilesFor: { girls: [tile('/girls/g', 'Gamma')] } });
+    const group = el.querySelector('.rp-seg')!;
+    expect(group.getAttribute('aria-label')).toBe('Show new in for');
+    const buttons = [...group.querySelectorAll('button')];
+    expect(buttons.map((b) => [b.textContent!.trim(), b.getAttribute('aria-pressed')])).toEqual([['All', 'true'], ['Girls', 'false'], ['Boys', 'false']]);
+    expect(el.querySelectorAll('section[aria-labelledby="new-h"] rp-product-tile').length).toBe(2);
+    buttons[1].click();
+    fixture.detectChanges();
+    expect(tiles).toHaveBeenCalledWith({ kind: 'new-in', gender: 'girls' }, 8);
+    expect(buttons[1].getAttribute('aria-pressed')).toBe('true');
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
+    expect([...el.querySelectorAll('section[aria-labelledby="new-h"] h3')].map((h) => h.textContent!.trim())).toEqual(['Gamma']);
+    expect(el.querySelector('section[aria-labelledby="new-h"] .rp-head a.rp-link')!.getAttribute('href')).toBe('/girls/new-in');
+    buttons[0].click();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('section[aria-labelledby="new-h"] rp-product-tile').length).toBe(2);
+  });
+
+  it('HMS-7 with one audience there is no toggle', () => {
+    const { el } = mount({ audiences: [both[0]], newArrivals: [tile('/girls/a')] });
+    expect(el.querySelector('.rp-seg')).toBeNull();
+  });
+
+  it('HMS-8 the sale edit shows four discounted cards only while a sale is live', () => {
+    const live = mount({ audiences: both, sale: [tile('/girls/s1', 'S1'), tile('/girls/s2', 'S2')] }).el;
+    const section = live.querySelector('section[aria-labelledby="sale-h"]')!;
+    expect(section.querySelectorAll('rp-product-tile').length).toBe(2);
+    expect(section.querySelector('a[href="/sale"]')).not.toBeNull();
+  });
+
+  it('HMS-9 no sale, no sale section', () => {
+    TestBed.resetTestingModule();
+    expect(mount({ audiences: both }).el.querySelector('section[aria-labelledby="sale-h"]')).toBeNull();
   });
 });

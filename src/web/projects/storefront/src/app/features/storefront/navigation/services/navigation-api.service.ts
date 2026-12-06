@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { CategoriesPage } from '../models/category.model';
 import { Home } from '../models/home.model';
 import { Menu } from '../models/menu.model';
 
@@ -11,6 +12,11 @@ export class NavigationApi {
 
   getHome(): Observable<Home> {
     return this.http.get<Home>('/api/storefront/home');
+  }
+
+  /** Categories with their counts and pictures for the home page, one page of up to 100 (docs/specs/storefront/category-counts). */
+  getCategories(): Observable<CategoriesPage> {
+    return this.http.get<CategoriesPage>('/api/storefront/categories', { params: { pageSize: '100' } });
   }
 
   getMenu(): Observable<Menu> {
