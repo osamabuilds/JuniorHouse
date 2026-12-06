@@ -89,22 +89,6 @@ public sealed class PasswordHasherTests
         Assert.False(Hasher().Verify(new SecretString("correct horse battery"), stored));
     }
 
-    [Fact]
-    [Trait("Spec", "AC-3")]
-    public void Hash_TakesAboutTheConfiguredTime()
-    {
-        var hasher = Hasher(new Argon2Options());
-        var password = new SecretString("correct horse battery");
-        _ = hasher.Hash(password); // warm up the JIT
-
-        var watch = Stopwatch.StartNew();
-        _ = hasher.Hash(password);
-        watch.Stop();
-
-        // Tuned for about 250 ms on the VPS; the band is wide because CI runners vary.
-        Assert.InRange(watch.ElapsedMilliseconds, 40, 3000);
-    }
-
     [Theory]
     [Trait("Spec", "AC-3")]
     [InlineData(4096, 3, 1, "Production", false)]
@@ -131,5 +115,41 @@ public sealed class PasswordHasherTests
         public string ContentRootPath { get; set; } = "/";
 
         public Microsoft.Extensions.FileProviders.IFileProvider ContentRootFileProvider { get; set; } = null!;
+    }
+}
+
+/// <summary>
+/// Hash timing is measured alone: when other tests hash passwords at the same time, one run can take several seconds
+/// on a busy CI runner (4.8 s seen on 2026-12-06) although the hashing itself is unchanged.
+/// </summary>
+[CollectionDefinition(Name, DisableParallelization = true)]
+public sealed class PasswordHashTimingDefinition
+{
+    public const string Name = "Password hash timing";
+}
+
+[Collection(PasswordHashTimingDefinition.Name)]
+public sealed class PasswordHashTimingTests
+{
+    [Fact]
+    [Trait("Spec", "AC-3")]
+    public void Hash_TakesAboutTheConfiguredTime()
+    {
+        var hasher = new Argon2PasswordHasher(Options.Create(new Argon2Options()));
+        var password = new SecretString("correct horse battery");
+        _ = hasher.Hash(password); // warm up the JIT
+
+        // The quickest of three runs: background load only ever adds time, so the minimum is closest to the real cost.
+        var fastest = long.MaxValue;
+        for (var run = 0; run < 3; run++)
+        {
+            var watch = Stopwatch.StartNew();
+            _ = hasher.Hash(password);
+            watch.Stop();
+            fastest = Math.Min(fastest, watch.ElapsedMilliseconds);
+        }
+
+        // Tuned for about 250 ms on the VPS; the band is wide because CI runners vary.
+        Assert.InRange(fastest, 40, 3000);
     }
 }
