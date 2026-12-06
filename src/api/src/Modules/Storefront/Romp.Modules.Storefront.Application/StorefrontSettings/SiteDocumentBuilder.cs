@@ -147,7 +147,7 @@ public static class SiteDocumentBuilder
             searches.Add(term);
         }
 
-        return new JsonObject
+        var document = new JsonObject
         {
             ["version"] = versionNo,
             ["brand"] = brand,
@@ -160,6 +160,14 @@ public static class SiteDocumentBuilder
             ["pages"] = summaries,
             ["popularSearches"] = searches,
         };
+
+        // LST-S6: only when the owner set a value; otherwise the configured default applies (LST-S5).
+        if (int.TryParse(Value(SettingKey.LowStockThreshold), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var lowThreshold))
+        {
+            document["stock"] = new JsonObject { ["lowThreshold"] = lowThreshold };
+        }
+
+        return document;
     }
 
     private static JsonObject NavJson(NavItem item)

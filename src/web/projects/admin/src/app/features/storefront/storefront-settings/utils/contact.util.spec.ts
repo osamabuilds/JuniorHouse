@@ -9,6 +9,12 @@ describe('contact values (spec ST-4, S-3)', () => {
     expect(values.popularSearches).toEqual(['Dresses', 'Shorts']);
   });
 
+  it('LST-S1 sends the low-stock threshold as typed (trimmed), empty when unset', () => {
+    const values = toContactValues(draftSettings());
+    expect(values.lowStockThreshold).toBe('');
+    expect(toSettingItems({ ...values, lowStockThreshold: ' 4 ' }).find((i) => i.key === 'LowStockThreshold')?.value).toBe('4');
+  });
+
   it('starts empty before the draft has loaded', () => {
     expect(toContactValues(null)).toMatchObject({ brandName: '', popularSearches: [] });
   });
@@ -16,7 +22,7 @@ describe('contact values (spec ST-4, S-3)', () => {
   it('sends every setting, so clearing a field clears it on the shop', () => {
     const items = toSettingItems({ ...toContactValues(draftSettings()), email: '', announcementOn: true, whatsapp: '+92 331 5613217 ' });
 
-    expect(items.map((i) => i.key)).toEqual(['BrandName', 'Tagline', 'Whatsapp', 'Email', 'Hours', 'Announcement', 'AnnouncementOn']);
+    expect(items.map((i) => i.key)).toEqual(['BrandName', 'Tagline', 'Whatsapp', 'Email', 'Hours', 'Announcement', 'AnnouncementOn', 'LowStockThreshold']);
     expect(items.find((i) => i.key === 'Email')?.value).toBe('');
     expect(items.find((i) => i.key === 'AnnouncementOn')?.value).toBe('true');
     expect(items.find((i) => i.key === 'Whatsapp')?.value).toBe('+923315613217');

@@ -9,6 +9,8 @@ export interface ContactValues {
   readonly hours: string;
   readonly announcement: string;
   readonly announcementOn: boolean;
+  /** Whole units as typed; empty means the shop default (LST-S1). */
+  readonly lowStockThreshold: string;
   readonly popularSearches: readonly string[];
 }
 
@@ -24,6 +26,7 @@ export function toContactValues(draft: DraftSettings | null): ContactValues {
     hours: valueOf(items, 'Hours'),
     announcement: valueOf(items, 'Announcement'),
     announcementOn: valueOf(items, 'AnnouncementOn') === 'true',
+    lowStockThreshold: valueOf(items, 'LowStockThreshold'),
     popularSearches: draft?.popularSearches ?? [],
   };
 }
@@ -38,6 +41,7 @@ export function toSettingItems(values: ContactValues): SettingItem[] {
     { key: 'Hours', value: values.hours.trim() },
     { key: 'Announcement', value: values.announcement.trim() },
     { key: 'AnnouncementOn', value: values.announcementOn ? 'true' : 'false' },
+    { key: 'LowStockThreshold', value: values.lowStockThreshold.trim() },
   ];
 }
 

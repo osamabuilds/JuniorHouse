@@ -66,11 +66,11 @@ public sealed class PublishedDocumentCache(IMemoryCache cache) : IPublishedDocum
 }
 
 /// <summary>Drops the cached document once a new snapshot is durably committed (idempotent, so a redelivery is harmless).</summary>
-public sealed class SettingsPublishedCacheInvalidator(IPublishedDocumentCache cache) : IOutboxMessageHandler<StorefrontSettingsPublishedEvent>
+public sealed class SettingsPublishedCacheInvalidator(IPublishedDocumentCache cache, PublishedLowStock lowStock, ISender sender) : IOutboxMessageHandler<StorefrontSettingsPublishedEvent>
 {
-    public Task HandleAsync(StorefrontSettingsPublishedEvent domainEvent, CancellationToken cancellationToken)
+    public async Task HandleAsync(StorefrontSettingsPublishedEvent domainEvent, CancellationToken cancellationToken)
     {
         cache.Invalidate();
-        return Task.CompletedTask;
+        await lowStock.RefreshAsync(sender, cancellationToken);
     }
 }
