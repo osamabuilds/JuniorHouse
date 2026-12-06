@@ -9,3 +9,5 @@ export { selectMenu };
 export const selectMenuEntries = createSelector(selectMenu, (menu) => toNavItems(menu));
 
 export const selectHome = navigationFeature.selectHome;
+
+export const selectCategories = navigationFeature.selectCategories;

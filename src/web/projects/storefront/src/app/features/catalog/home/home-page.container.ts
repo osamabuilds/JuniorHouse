@@ -1,7 +1,10 @@
-import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { NavigationActions, selectHome } from '../../storefront/navigation';
+import { NavigationActions, selectCategories, selectHome, toCategoryTiles } from '../../storefront/navigation';
+import { ListingTile } from '../../storefront/listings/models/listing.model';
+import { ListingsApi } from '../../storefront/listings/services/listings-api.service';
+import { ListingPictureComponent } from '../../storefront/listings/components/listing-picture/listing-picture.component';
 import { ProductTileComponent } from '../../storefront/listings/components/product-tile/product-tile.component';
 import { GarmentComponent } from '../../../shared/garment/garment.component';
 import { SeoService } from '../../../shared/seo/seo.service';
@@ -18,7 +21,7 @@ const HOME_DESCRIPTION =
  */
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, GarmentComponent, IconComponent, ProductTileComponent],
+  imports: [RouterLink, GarmentComponent, IconComponent, ProductTileComponent, ListingPictureComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home-page.container.html',
 })
@@ -28,6 +31,34 @@ export class HomePageContainer {
   private readonly seo = inject(SeoService);
   private readonly brand = this.store.selectSignal(selectBrand);
   protected readonly ages = this.store.selectSignal(selectAges);
+  private readonly listings = inject(ListingsApi);
+
+  /** Shop by category: one tile per category, from the API (docs/specs/storefront/category-counts). Empty leaves the section out. */
+  private readonly categories = this.store.selectSignal(selectCategories);
+  protected readonly categoryTiles = computed(() => toCategoryTiles(this.categories()));
+  protected shortcuts(audienceCode: string) {
+    return this.categories().filter((c) => c.genderCode === audienceCode.toLowerCase());
+  }
+  protected pieces(count: number): string {
+    return `${count} ${count === 1 ? 'piece' : 'pieces'}`;
+  }
+
+  /** The sale edit: the first four sale cards that can be bought now; none means no section (an empty list while no sale is live). */
+  protected readonly sale = signal<readonly ListingTile[]>([]);
+
+  /** New in: "all" is the server-rendered list; choosing an audience asks the listing endpoint for that audience's eight. */
+  protected readonly newInFor = signal<string>('all');
+  private readonly audienceTiles = signal<readonly ListingTile[]>([]);
+  protected readonly newInTiles = computed(() => (this.newInFor() === 'all' ? (this.home()?.newArrivals ?? []).slice(0, 8) : this.audienceTiles()));
+  protected readonly newInAll = computed(() => (this.newInFor() === 'all' ? '/new-in' : `${this.home()?.audiences.find((a) => a.code === this.newInFor())?.path ?? ''}/new-in`));
+  protected chooseNewIn(code: string): void {
+    this.newInFor.set(code);
+    if (code === 'all') return;
+    this.listings.tiles({ kind: 'new-in', gender: code.toLowerCase() }, 8).subscribe((tiles) => {
+      if (this.newInFor() === code) this.audienceTiles.set(tiles);
+    });
+  }
+
   /** "4y" becomes "4": the circle shows the number and the label says year or years. */
   protected years(code: string): string {
     return String(parseInt(code, 10));
@@ -40,6 +71,8 @@ export class HomePageContainer {
 
   constructor() {
     this.store.dispatch(NavigationActions.loadHome());
+    this.store.dispatch(NavigationActions.loadCategories());
+    this.listings.tiles({ kind: 'sale' }, 4).subscribe((tiles) => this.sale.set(tiles));
     // Home meta and the site-wide structured data come from the brand setting, so a renamed brand changes them all (NAV-10, NAV-11).
     effect(() => {
       const brand = this.brand();
