@@ -17,6 +17,9 @@
 
 <section aria-label="Delivery and exchange">
   <ul class="rp-trust rp-trust--top" tabindex="0" aria-label="Delivery and exchange">
+    @if (freeOver(); as amount) {
+      <li><rp-icon name="truck" /><span><b>Free delivery over Rs. {{ amount | number }}</b> · <span>Across Pakistan</span></span></li>
+    }
     <li><rp-icon name="cash" /><span><b>Cash on delivery</b> · <span>Pay when it arrives</span></span></li>
     <li><rp-icon name="swap" /><span><b>Exchange within 7 days</b> · <span>Wrong size? We swap it</span></span></li>
   </ul>

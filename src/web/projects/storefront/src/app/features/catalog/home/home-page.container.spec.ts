@@ -5,7 +5,9 @@ import { provideStore } from '@ngrx/store';
 import { of } from 'rxjs';
 import { provideNavigation } from '../../storefront/navigation';
 import { NavigationApi } from '../../storefront/navigation/services/navigation-api.service';
-import { provideSiteSettings } from '../../storefront/site-settings';
+import { SiteSettingsActions, provideSiteSettings } from '../../storefront/site-settings';
+import { launchSettings } from '../../../shared/data/launch-settings';
+import { Store } from '@ngrx/store';
 import { CategoryCount } from '../../storefront/navigation/models/category.model';
 import { Home } from '../../storefront/navigation/models/home.model';
 import { ListingTile } from '../../storefront/listings/models/listing.model';
@@ -181,5 +183,25 @@ describe('HomePageContainer sections that need the API (design-v10-home, HMS)', 
   it('HMS-9 no sale, no sale section', () => {
     TestBed.resetTestingModule();
     expect(mount({ audiences: both }).el.querySelector('section[aria-labelledby="sale-h"]')).toBeNull();
+  });
+});
+
+describe('HomePageContainer trust strip free delivery (design-v10-home, FRD-4..5)', () => {
+  const rule = (city: string, freeOver?: number) => ({ city, minDays: 2, maxDays: 4, charge: 250, freeOver, courier: 'TCS', enabled: true });
+  const strip = (delivery: ReturnType<typeof rule>[]) => {
+    const { fixture, el } = mount({ audiences: [{ code: 'GIRLS', name: 'Girls', path: '/girls' }] });
+    TestBed.inject(Store).dispatch(SiteSettingsActions.loadSuccess({ settings: { ...launchSettings, delivery }, source: 'api' }));
+    fixture.detectChanges();
+    return [...el.querySelectorAll('ul.rp-trust--top li')].map((li) => li.textContent!.replace(/\s+/g, ' ').trim());
+  };
+
+  it('FRD-4 when every city shares one free-over amount the strip adds "Free delivery over Rs. X"', () => {
+    const items = strip([rule('Karachi', 8000), rule('Lahore', 8000)]);
+    expect(items).toHaveLength(3);
+    expect(items[0]).toContain('Free delivery over Rs. 8,000');
+  });
+
+  it('FRD-5 with different or missing amounts the strip stays at Cash on delivery and Exchange', () => {
+    expect(strip([rule('Karachi', 8000), rule('Lahore', 5000)])).toHaveLength(2);
   });
 });

@@ -21,9 +21,12 @@ Put the home page in the `Pages.md` order with the v10.5 look. Sections whose da
 | HMS-5 | Under each audience tile a row of category shortcuts (`rp-quick`, labelled "Girls categories") built from that audience's categories only. | Pages.md 6 |
 | HMS-6 | New in has an All / Girls / Boys toggle (`rp-seg`, `aria-pressed`); All is the server-rendered list, an audience asks the existing listing endpoint (`scope=new-in&gender=…&pageSize=8`); View all follows. Hidden with fewer than two audiences. | Pages.md 7 |
 | HMS-8 | The sale edit (`aria-labelledby="sale-h"`) shows up to four sale cards that can be bought now, only while a sale is live. | Pages.md 8 |
+| FRD-1..3 | `commonFreeOver(rules)`: the one free-over amount shared by every enabled city that has a delivery charge; null when amounts differ or one is missing; free cities (charge 0) need none; disabled cities are ignored. | Delivery rules (S-3) |
+| FRD-4 | When it is not null the trust strip adds "Free delivery over Rs. X" first. | Pages.md 3 |
+| FRD-5 | Otherwise the strip keeps Cash on delivery and Exchange within 7 days. | (new) |
 
 ## Not built (Owner to confirm)
-1. **Free delivery threshold** in the trust strip: the per-city delivery rules hold a free-over amount, so it can be shown when every enabled city has the same amount (next PR). Until then the strip shows Cash on delivery and Exchange within 7 days.
+1. **Free delivery threshold** in the trust strip: built from the per-city delivery rules, shown only when every charged city has the same amount. With different amounts per city no single figure is honest, so the line stays out; the owner can set one amount for all cities in "Delivery and exchange" to show it.
 2. **Shop the look** card on the hero: needs a setting for the featured product.
 3. Hero eyebrow "Winter 2026" is the Copy.md text, hard-coded in the template; it should become a setting when the season changes.
 

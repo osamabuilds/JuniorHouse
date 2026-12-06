@@ -1,3 +1,4 @@
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -8,7 +9,8 @@ import { ListingPictureComponent } from '../../storefront/listings/components/li
 import { ProductTileComponent } from '../../storefront/listings/components/product-tile/product-tile.component';
 import { GarmentComponent } from '../../../shared/garment/garment.component';
 import { SeoService } from '../../../shared/seo/seo.service';
-import { selectAges, selectBrand } from '../../storefront/site-settings';
+import { selectAges, selectBrand, selectFacts } from '../../storefront/site-settings';
+import { commonFreeOver } from '../../storefront/product-pages/utils/free-delivery.util';
 import { IconComponent } from '../../../shared/ui/icon/icon.component';
 
 /** Meta description from the v10.5 copy deck (Copy.md, Home), 148 characters. */
@@ -21,7 +23,7 @@ const HOME_DESCRIPTION =
  */
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, GarmentComponent, IconComponent, ProductTileComponent, ListingPictureComponent],
+  imports: [DecimalPipe, RouterLink, GarmentComponent, IconComponent, ProductTileComponent, ListingPictureComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home-page.container.html',
 })
@@ -31,6 +33,9 @@ export class HomePageContainer {
   private readonly seo = inject(SeoService);
   private readonly brand = this.store.selectSignal(selectBrand);
   protected readonly ages = this.store.selectSignal(selectAges);
+  /** One free-delivery amount true for every city, from the delivery rules; null hides the trust line. */
+  private readonly facts = this.store.selectSignal(selectFacts);
+  protected readonly freeOver = computed(() => commonFreeOver(this.facts().deliveryRules));
   private readonly listings = inject(ListingsApi);
 
   /** Shop by category: one tile per category, from the API (docs/specs/storefront/category-counts). Empty leaves the section out. */
