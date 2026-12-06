@@ -26,12 +26,9 @@ const DEFERRED: Record<string, string> = {
   'rp-qa__foot': 'step 3',
   'rp-qa__added': 'step 3',
   'rp-avail__more': 'step 3',
-  'rp-filterfab': 'step 3',
   // Step 4 product page
   'rp-gallery__swipe': 'step 4',
   'rp-gallery__grid': 'step 4',
-  'rp-size--low': 'step 4',
-  'rp-stock': 'step 4',
   'rp-eta': 'step 4',
   'rp-wa-wrap--inline': 'not built: preview-only inline variant of the floating button',
   'rp-quick': 'step 4',

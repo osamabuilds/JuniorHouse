@@ -14,12 +14,13 @@ Bring the card and listing to the v10.5 cards. The card (size line, struck-throu
 | AGE-2 | Each age link is the same listing with `?age=`; the current one has `aria-current="true"` and the ink fill; All is current when no age is chosen | ListingPage card (filter already supported `age`) |
 | AGE-3 | A listing without ages shows no age row | (new) |
 | CRD-A11Y | On touch, the two-picture strip is a named group (`role="group"`, `aria-label="Product pictures"`) and keyboard reachable (`tabindex="0"`); where it does not scroll it is not a tab stop. axe `scrollable-region-focusable` has no hits on home at 390 | NFR-19, found in step 2 |
+| FAB-1 | Below 64rem the phone disclosure is the floating "Filter and sort" button (`rp-filterfab`, `rp-btn`, 44px high, centred at the bottom), with the number of applied filters after a dot (`Filter and sort · 1`); it still opens the same sheet and works without scripting. From 64rem it is hidden. | `Pages.md`, `ListingPage` README |
 | VIS | Visual check at 390/768/1280 for `/girls` against `ListingPage` and `PagesPhone` | brief |
 
 ## Deliberate differences from the design
 - The age links use `aria-current` where the card uses `aria-pressed` (they are links, not toggle buttons); the same fill is applied.
 - Quick add keeps its built class names (`rp-qa__plus`, `rp-qa__host`) instead of the card's `rp-qadd`; no visual difference, and renaming would break approved tests. The matching `DEFERRED` entries stay in the parity list.
-- The phone "Filter and sort" button keeps its live form; the card's sticky `rp-filterfab` is not added.
+- The floating button is the `<details>` summary itself, positioned fixed (the design's sticky wrapper cannot float out of the sticky filter bar). The sheet, its Close button and focus return are unchanged.
 
 ## Not done in this step (Owner to confirm)
 1. `CollectionsPage` and `SearchPage` were not compared or restyled (`rp-find` on the search page stays deferred).

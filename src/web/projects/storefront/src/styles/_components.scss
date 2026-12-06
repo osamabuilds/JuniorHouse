@@ -560,7 +560,15 @@ dialog.rp-lb-dialog::backdrop { background: var(--lightbox); }
 .rp-filterbar summary { list-style: none; cursor: pointer; }
 .rp-filterbar summary::-webkit-details-marker { display: none; }
 .rp-chip.is-on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+/* Phones: "Filter and sort" floats at the bottom of the screen (design-v10 rp-filterfab). The details element still works without scripting. */
+.rp-filterfab { display: block; }
+.rp-filterfab > summary { position: fixed; left: 50%; bottom: var(--space-4); z-index: 15; transform: translateX(-50%); border-radius: var(--radius-pill); box-shadow: var(--shadow-float); white-space: nowrap; }
+@media (min-width: 64rem) { .rp-filterfab { display: none; } }
 .rp-chip__n { font-weight: 500; }
+/* Product page: a few left. The amber dot is never the only signal; the words are always there (design-v10 rp-stock). */
+.rp-size--low::after { content: ""; position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--action-deep); }
+.rp-stock { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); font: 600 13px/18px var(--font-sans); color: var(--ink); }
+.rp-stock::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--action-deep); }
 
 .rp-swatches { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
 .rp-swatchbox { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); cursor: pointer; font: 400 14px/20px var(--font-sans); }
