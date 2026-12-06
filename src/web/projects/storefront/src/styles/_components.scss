@@ -676,6 +676,7 @@ dialog.rp-lb-dialog::backdrop { background: var(--lightbox); }
 .rp-wa span { display: none; }
 /* It rides above the product page buy bar (the design uses a sibling selector; the bar lives in another component here). */
 body:has(.rp-buybar) .rp-wa-wrap { bottom: calc(var(--space-4) + 72px); }
+@media (max-width: 63.99rem) { body:has(.rp-bag-bar) .rp-wa-wrap { bottom: calc(var(--space-4) + 72px); } }
 @media (min-width: 40rem) { .rp-wa span { display: inline; } .rp-wa { width: auto; height: 48px; padding: 0 var(--space-5) 0 var(--space-4); } }
 
 /* ==== Design v10.5 step 5: home (compact hero, Shop by age, short audience tiles) ============================ */
@@ -746,3 +747,21 @@ body:has(.rp-buybar) .rp-wa-wrap { bottom: calc(var(--space-4) + 72px); }
 @media (min-width: 40rem) { .rp-cookie__acts .rp-btn { flex: none; } }
 .rp-footer__legal { justify-content: flex-start; column-gap: var(--space-4); }
 .rp-footer__cookies { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Bag: a bar with the total and Checkout stays at the bottom on a phone (CartPage); the summary box keeps its own button from 64rem. */
+.rp-bag-bar { display: none; }
+.rp-bag-also { display: block; margin-top: var(--space-12); }
+@media (max-width: 63.99rem) {
+  .rp-bag-bar { position: sticky; bottom: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-3) var(--space-4); background: var(--surface-raised); border-top: var(--border-line) solid var(--ink); }
+  .rp-bag-bar__total { display: grid; font: 400 13px/18px var(--font-sans); color: var(--ink-muted); }
+  .rp-bag-bar__total b { font: 700 16px/22px var(--font-sans); color: var(--ink); }
+  .rp-bag-summary .rp-btn--action { display: none; }
+}
+
+/* Checkout on a phone: the order summary starts collapsed above the form with the total beside it (CheckoutPage). */
+.rp-sumtoggle { margin: var(--space-4) 0 var(--space-6); border: var(--border-line) solid var(--ink); background: var(--surface-raised); }
+.rp-sumtoggle__bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: 44px; padding: var(--space-3) var(--space-4); cursor: pointer; font: 400 15px/22px var(--font-sans); }
+.rp-sumtoggle__list { list-style: none; margin: 0; padding: 0 var(--space-4) var(--space-4); display: grid; gap: var(--space-2); font: 400 14px/20px var(--font-sans); }
+.rp-sumtoggle__list li { display: flex; justify-content: space-between; gap: var(--space-4); }
+.rp-sumtoggle__total { font-weight: 700; border-top: var(--border-line) solid var(--line); padding-top: var(--space-2); }
+@media (min-width: 64rem) { .rp-sumtoggle { display: none; } }

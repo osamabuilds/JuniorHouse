@@ -42,6 +42,19 @@
         </div>
       }
 
+      <details class="rp-sumtoggle">
+        <summary class="rp-sumtoggle__bar"><span>Show order summary</span><b>Rs. {{ s.total | number }}</b></summary>
+        <ul class="rp-sumtoggle__list">
+          @for (line of s.lines; track line.variantId) {
+            <li><span>{{ line.name }} <small>({{ line.colour }}, {{ line.size }}) × {{ line.quantity }}</small></span><span>Rs. {{ line.lineTotal | number }}</span></li>
+          }
+          @if (s.discount > 0) {
+            <li><span>Discount</span><span>&minus; Rs. {{ s.discount | number }}</span></li>
+          }
+          <li><span>Delivery</span><span>{{ s.shipping === null ? 'Calculated when you choose a city' : s.shipping === 0 ? 'Free' : 'Rs. ' + (s.shipping | number) }}</span></li>
+          <li class="rp-sumtoggle__total"><span>Total</span><span>Rs. {{ s.total | number }}</span></li>
+        </ul>
+      </details>
       <form class="rp-split2" (submit)="place($event)" novalidate>
         <div>
           <section class="rp-step" aria-labelledby="co-contact">

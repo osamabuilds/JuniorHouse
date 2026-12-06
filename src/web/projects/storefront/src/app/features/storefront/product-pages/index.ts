@@ -6,3 +6,5 @@ export * from './models/product-selection';
 export * from './models/product-recommendations.model';
 export { ProductRecommendationsActions } from './store/product-recommendations.actions';
 export * from './store/product-recommendations.selectors';
+export { ProductRecommendationsApi } from './services/product-recommendations-api.service';
+export { ProductRecommendationsComponent } from './components/product-recommendations/product-recommendations.component';
