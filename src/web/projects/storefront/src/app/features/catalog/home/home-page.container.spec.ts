@@ -20,6 +20,7 @@ interface Opts {
   readonly categories?: readonly CategoryCount[];
   readonly sale?: readonly ListingTile[];
   readonly tilesFor?: Record<string, readonly ListingTile[]>;
+  readonly look?: ListingTile | null;
 }
 
 const tile = (path: string, name = path): ListingTile =>
@@ -38,7 +39,7 @@ function mount(o: Opts = {}) {
       provideSiteSettings(),
       provideNavigation(),
       { provide: NavigationApi, useValue: { getHome: () => of(home), getMenu: () => of({ audiences: [], collections: [] }), getCategories: () => of({ items: o.categories ?? [] }) } },
-      { provide: ListingsApi, useValue: { tiles } },
+      { provide: ListingsApi, useValue: { tiles, featuredLook: () => of(o.look ?? null) } },
     ],
   });
   const fixture = TestBed.createComponent(HomePageContainer);
@@ -203,5 +204,30 @@ describe('HomePageContainer trust strip free delivery (design-v10-home, FRD-4..5
 
   it('FRD-5 with different or missing amounts the strip stays at Cash on delivery and Exchange', () => {
     expect(strip([rule('Karachi', 8000), rule('Lahore', 5000)])).toHaveLength(2);
+  });
+});
+
+describe('HomePageContainer Shop the look (docs/specs/storefront/shop-the-look, LOOK-5, LOOK-6)', () => {
+  const look = { ...tile('/girls/dresses/floral-summer-dress', 'Floral Summer Dress'), price: 6990, sizes: [{ code: '2y', name: '2Y', soldOut: true }, { code: '4y', name: '4Y', soldOut: false }, { code: '8y', name: '8Y', soldOut: false }] } as ListingTile;
+
+  it('LOOK-5 the hero has a labelled aside with the product link, its price, the sizes in stock and a named go button', () => {
+    const { el } = mount({ look });
+    const card = el.querySelector('.rp-hero aside.rp-look')!;
+
+    expect(card.getAttribute('aria-labelledby')).toBe('look-h');
+    expect(card.querySelector('#look-h')!.textContent).toBe('In the picture');
+    expect(card.querySelector('a.rp-look__name')!.getAttribute('href')).toBe('/girls/dresses/floral-summer-dress');
+    expect(card.querySelector('.rp-price')!.textContent).toContain('6,990');
+    expect(card.querySelector('.rp-look__meta')!.textContent).toContain('4Y to 8Y in stock');
+    const go = card.querySelector('a.rp-look__go')!;
+    expect(go.getAttribute('aria-label')).toBe('Shop the floral summer dress');
+    expect(go.getAttribute('href')).toBe('/girls/dresses/floral-summer-dress');
+  });
+
+  it('LOOK-6 with nothing featured the hero is just as before: no card', () => {
+    const { el } = mount({});
+
+    expect(el.querySelector('.rp-look')).toBeNull();
+    expect(el.querySelectorAll('h1')).toHaveLength(1);
   });
 });

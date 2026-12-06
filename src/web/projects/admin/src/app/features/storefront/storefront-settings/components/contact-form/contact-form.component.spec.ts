@@ -44,6 +44,15 @@ describe('ContactFormComponent (spec S-3, ST-4, ST-15)', () => {
     expect(emitted[0]).toMatchObject({ lowStockThreshold: '3', brandName: 'Romp' });
   });
 
+  it('LOOK-1 offers a featured product field with its hint, and reports an edit', () => {
+    const { root, emitted } = create();
+
+    expect(textContent(root)).toContain('Leave empty to hide the card');
+    typeInto(root, '#cf-featured', '/girls/dresses/floral-summer-dress');
+
+    expect(emitted[0]).toMatchObject({ featuredProduct: '/girls/dresses/floral-summer-dress', brandName: 'Romp' });
+  });
+
   it('switches the announcement bar on with a checkbox', () => {
     const { root, emitted } = create();
 

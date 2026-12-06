@@ -148,6 +148,7 @@ internal sealed class StorefrontHost : IDisposable
         services.AddScoped<IOutboxMessageHandler<Romp.Modules.Warehouse.Contracts.StockPutawayConfirmedEvent>, StockPutawayConfirmedConsumer>();
         services.AddSingleton<IMemoryCache>(new MemoryCache(new MemoryCacheOptions()));
         services.AddSingleton<IPublishedDocumentCache, PublishedDocumentCache>();
+        services.AddScoped<Romp.Modules.Storefront.Application.Navigation.IFeaturedLookSettings, Romp.Modules.Storefront.Infrastructure.FeaturedLookSettings>();
         services.AddScoped<Romp.BuildingBlocks.Persistence.Outbox.IOutboxMessageHandler<Romp.Modules.Storefront.Contracts.StorefrontSettingsPublishedEvent>, Romp.Modules.Storefront.Infrastructure.StorefrontSettings.SettingsPublishedCacheInvalidator>();
         services.AddSingleton(new Romp.Modules.Storefront.Infrastructure.PublishedLowStock(Microsoft.Extensions.Options.Options.Create(new Romp.Modules.Storefront.Infrastructure.StorefrontOptions())));
         services.AddSingleton<Romp.Modules.Storefront.Application.Navigation.IMenuSettings, FakeMenuSettings>();

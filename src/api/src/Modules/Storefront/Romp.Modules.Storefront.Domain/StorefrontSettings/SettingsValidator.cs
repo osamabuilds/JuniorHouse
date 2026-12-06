@@ -66,6 +66,9 @@ public static partial class SettingsValidator
     [GeneratedRegex("^[a-z0-9-]{1,20}$")]
     private static partial Regex AgeCodePattern();
 
+    [GeneratedRegex("^/[a-z0-9-]{2,40}/[a-z0-9-]{2,40}/[a-z0-9-]{2,120}$")]
+    private static partial Regex ProductPathPattern();
+
     [GeneratedRegex(@"^\+[1-9][0-9]{7,14}$")]
     private static partial Regex E164Pattern();
 
@@ -261,6 +264,9 @@ public static partial class SettingsValidator
                     break;
                 case SettingKey.LowStockThreshold when item.Value.Length > 0 && !(int.TryParse(item.Value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var units) && units <= SettingsLimits.MaxLowStockUnits):
                     problems.Add(new SettingsProblem(field, $"Enter a whole number of units from 0 to {SettingsLimits.MaxLowStockUnits}, or leave it empty to use the shop default."));
+                    break;
+                case SettingKey.FeaturedProduct when item.Value.Length > 0 && !ProductPathPattern().IsMatch(item.Value):
+                    problems.Add(new SettingsProblem(field, "Enter the product address in lower case, for example /girls/dresses/floral-summer-dress, or leave it empty to hide the card."));
                     break;
                 case SettingKey.Tagline or SettingKey.Hours when item.Value.Length > 120:
                     problems.Add(new SettingsProblem(field, "Keep this to 120 characters or fewer."));

@@ -69,6 +69,16 @@ import { RowActionsComponent } from '../row-actions/row-actions.component';
       </div>
     </section>
 
+    <section class="card" aria-labelledby="cf-look">
+      <h2 id="cf-look">Shop the look</h2>
+      <div class="form-field form-field--wide">
+        <label for="cf-featured">Featured product</label>
+        <input id="cf-featured" type="text" maxlength="200" autocomplete="off" spellcheck="false" aria-describedby="cf-featured-hint" [value]="values().featuredProduct" (input)="edit({ featuredProduct: text($event) })" />
+        <small class="field-hint" id="cf-featured-hint">The address of the product shown on the home page hero, for example /girls/dresses/floral-summer-dress. Leave empty to hide the card. The card also stays hidden while the product is sold out or not on sale.</small>
+        <app-field-errors [messages]="errors()['settings.FeaturedProduct'] ?? []" />
+      </div>
+    </section>
+
     <section class="card" aria-labelledby="cf-searches">
       <h2 id="cf-searches">Popular searches</h2>
       <p class="field-hint">The suggestions shown when a shopper opens search. Up to {{ max }}.</p>

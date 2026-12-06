@@ -167,6 +167,12 @@ public static class SiteDocumentBuilder
             document["stock"] = new JsonObject { ["lowThreshold"] = lowThreshold };
         }
 
+        // LOOK-2: the product Shop the look features, only when set.
+        if (Value(SettingKey.FeaturedProduct) is { Length: > 0 } featured)
+        {
+            document["featured"] = new JsonObject { ["path"] = featured };
+        }
+
         return document;
     }
 

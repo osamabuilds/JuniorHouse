@@ -71,6 +71,7 @@ public sealed class StorefrontModule : IModule
         services.AddMemoryCache();
         services.AddSingleton<IPublishedDocumentCache, PublishedDocumentCache>();
         services.AddSingleton<PublishedLowStock>();
+        services.AddScoped<Application.Navigation.IFeaturedLookSettings, FeaturedLookSettings>();
         services.AddHostedService<LowStockLoader>();
         services.AddScoped<Contracts.IStorefrontPageQueries, Application.StorefrontSettings.PublishedPageSitemapSource>();
         services.AddScoped<Contracts.IShopSettingsQueries, Application.StorefrontSettings.PublishedShopSettingsSource>();

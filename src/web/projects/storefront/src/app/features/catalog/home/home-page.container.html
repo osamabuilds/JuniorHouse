@@ -12,6 +12,22 @@
         <a class="rp-link rp-link--light" routerLink="/sale">Shop the sale <rp-icon name="arrow" /></a>
       </div>
     </div>
+    @if (look(); as item) {
+      <aside class="rp-look" aria-labelledby="look-h">
+        <div class="rp-look__img"><rp-listing-picture [image]="item.image" sizes="72px" /></div>
+        <div class="rp-look__body">
+          <span class="rp-eyebrow" id="look-h">In the picture</span>
+          <a class="rp-look__name" [routerLink]="item.path">{{ item.name }}</a>
+          @if (item.price !== null) {
+            <span class="rp-price">Rs. {{ item.price | number }}</span>
+          }
+          @if (lookSizes(); as range) {
+            <span class="rp-look__meta">{{ range }} in stock</span>
+          }
+        </div>
+        <a class="rp-look__go" [routerLink]="item.path" [attr.aria-label]="'Shop the ' + item.name.toLowerCase()"><rp-icon name="arrow" /></a>
+      </aside>
+    }
   </div>
 </section>
 
