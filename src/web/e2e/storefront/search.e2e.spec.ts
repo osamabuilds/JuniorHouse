@@ -18,7 +18,7 @@ async function demoExists(request: import('@playwright/test').APIRequestContext)
 }
 
 test.describe('status codes and safety (no data needed)', () => {
-  test('SRC-2 gibberish is a normal 200 page with a message and a way onward, not indexed', async ({ page }) => {
+  test('SRC-2 gibberish is a normal 200 page with a message and a way onward, not indexed', async ({ page, request }) => {
     const response = await page.goto('/search?q=qzxjvkw');
     expect(response!.status()).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
@@ -27,7 +27,9 @@ test.describe('status codes and safety (no data needed)', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
     // design-v10-collections-search CS-4, CS-5: popular searches as chips and a New in row, so it is never a dead end.
     await expect(page.locator('.rp-empty__chips a.rp-chip').first()).toBeVisible();
-    await expect(page.locator('section[aria-labelledby="search-new-h"] .rp-grid li').first()).toBeVisible();
+    // The New in row needs buyable products inside the New in window, so it is checked only when the listing has some (CS-5).
+    const newIn = (await (await request.get('/api/storefront/listings?scope=new-in&inStockOnly=true&pageSize=1')).json()) as { total?: number };
+    if ((newIn.total ?? 0) > 0) await expect(page.locator('section[aria-labelledby="search-new-h"] .rp-grid li').first()).toBeVisible();
   });
 
   test('SRC-11 the canonical is the search itself, never paging or filters', async ({ page }) => {
