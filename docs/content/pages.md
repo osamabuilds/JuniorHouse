@@ -88,7 +88,7 @@ If something arrives damaged, faulty or not what you ordered, message us within 
 
 ## Kids size guide, 1Y to 8Y  ·  `/size-guide`
 
-*Search description (135):* How to measure your child and choose the right size from 1Y to 8Y, with typical heights by age and tips for jackets, jeans and dresses.
+*Search description (130):* Kids size guide from 1Y to 8Y: how to measure, typical height, chest and waist for each size, and how to choose between two sizes.
 
 *Status:* published
 
@@ -101,20 +101,24 @@ Our sizes run from 1Y to 8Y, named by age. Age is only a starting point: childre
 3. Chest: measure around the fullest part of the chest, just under the arms, keeping the tape level and snug but not tight.
 4. Waist: measure around the natural waist, just above the tummy button.
 
-### Typical height by age
+### Body measurements for each size
 
-As a rough guide, this is the usual height for each size. Every product page also has its own size chart; when the two differ, follow the product's chart.
+These are typical body measurements of a child who wears each size, so you can compare them with your own child. They are a guide made from Pakistani and international size charts; children vary, so measure first.
 
-| Size | Usual height |
-|---|---|
-| 1Y | about 76 to 80 cm |
-| 2Y | about 86 to 92 cm |
-| 3Y | about 92 to 98 cm |
-| 4Y | about 98 to 104 cm |
-| 5Y | about 104 to 110 cm |
-| 6Y | about 110 to 116 cm |
-| 7Y | about 116 to 122 cm |
-| 8Y | about 122 to 128 cm |
+| Size | Height | Chest | Waist |
+|---|---|---|---|
+| 1Y | 74 to 80 cm | 48 to 50 cm | 46 to 48 cm |
+| 2Y | 86 to 92 cm | 51 to 53 cm | 49 to 51 cm |
+| 3Y | 92 to 98 cm | 53 to 55 cm | 50 to 52 cm |
+| 4Y | 98 to 104 cm | 55 to 57 cm | 52 to 53 cm |
+| 5Y | 104 to 110 cm | 57 to 59 cm | 53 to 55 cm |
+| 6Y | 110 to 116 cm | 59 to 61 cm | 54 to 56 cm |
+| 7Y | 116 to 122 cm | 61 to 64 cm | 55 to 57 cm |
+| 8Y | 122 to 128 cm | 64 to 67 cm | 56 to 58 cm |
+
+### Body size and garment size are different
+
+The table above is your child's body. The size chart on each product page shows the garment itself, laid flat, which is always a little bigger so there is room to move. A relaxed T-shirt or a puffer jacket measures more than a fitted top in the same size. To choose, compare your child's measurements with the table above, then check the product's own chart for the fit of that piece.
 
 ### Between two sizes
 

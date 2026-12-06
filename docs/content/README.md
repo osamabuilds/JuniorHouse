@@ -17,7 +17,7 @@ Page-level wording for the rest of the shop (bag, checkout, errors, empty states
 |---|---|---|---|
 | Delivery across Pakistan | `/delivery` | publish | Rewritten: cash on delivery and how confirmation works, paying online, tracking, missed deliveries |
 | Exchanges and returns | `/exchanges` | publish | Rewritten: steps, sold-out sizes, faulty items |
-| Kids size guide, 1Y to 8Y | `/size-guide` | publish | Rewritten: how to measure, typical heights, tips per garment |
+| Kids size guide, 1Y to 8Y | `/size-guide` | publish | Rewritten: how to measure, typical height, chest and waist per size, body size vs garment size, tips per garment |
 | Our story | `/our-story` | publish | Rewritten for the western range |
 | Made in Pakistan | `/made-in-pakistan` | publish | Rewritten around the real process: maker → QC → labels → warehouse → packed by hand |
 | Contact us | `/contact` | publish | What to include so we can answer quickly |
@@ -43,14 +43,14 @@ Every page fits the admin's rules: a search description of 155 characters or few
 ## For the owner to fill or confirm
 - Storefront settings: delivery rules (cities, times, charges), exchange window and conditions, WhatsApp, email and hours.
 - Terms: legal business name, registered address, NTN or registration number; Privacy: response time for data requests; both: "last updated" date, then legal review.
-- Size guide: the typical-height table is a common industry guide (about 80 cm at 1Y to about 128 cm at 8Y). Check it against your own size charts and adjust if they differ.
+- Size guide: the body-measurement table (height, chest, waist for 1Y to 8Y) is Romp's own, built from the range of Pakistani and international charts, not copied from one brand. Product pages show garment measurements, which come from your own pieces (FR-08). Check the table against your patterns and adjust if your fit differs.
 - Products: the six example descriptions show the style; change every detail to match the real piece.
 
 ## Sources
 - Google Search Central: [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content); [Ecommerce best practices](https://developers.google.com/search/docs/specialty/ecommerce); [Changes to HowTo and FAQ rich results (2023)](https://developers.google.com/search/blog/2023/08/howto-faq-changes)
 - Category page content: [Search Engine Roundtable on Google and category-page blurbs](https://seroundtable.com/google-seo-content-ecommerce-category-page-36018.html); [Search Engine Journal: don't blindly stuff text into category pages](https://www.searchenginejournal.com/google-dont-blindly-stuff-text-into-ecommerce-category-pages/299003/)
 - Pakistani kidswear market and terms: [ProPakistani: kids fashion retail brands (2026)](https://propakistani.pk/2026/03/01/top-kids-fashion-retail-brands-in-pakistan-that-are-revolutionizing-the-market/); [Laam: Pakistani kids clothing brands](https://local.laam.pk/blogs/fashion-world/top-pakistani-kids-clothing-brands); [Reality: frock designs for girls](https://realityofficial.com/blogs/news/latest-trends-in-frock-design-for-girls-a-complete-guide); [AK Galleria: kids' winter style in Pakistan](https://akgalleria.com/blogs/news/kids-winter-style-in-pakistan-warm-clothing-made-for-play); [Zubaidas winter collection](https://zubaidas.com/collections/winter-collection)
-- Typical sizes: [BCF children's 2–7 measurements](https://www.bcf.com.au/size-charts/sizechart-licensed-kids.html); [Target kids sizes](https://www.target.com.au/size-chart/kidsboys1to6); [Reima size chart](https://www.evo.com/pages/kids-reima-clothing-size-chart)
+- Typical sizes: [Little Master: kids size chart for Pakistan](https://littlemasterclothing.pk/blog/kids-clothing-size-guide-pakistan); [Shopmodest kids size guide](https://www.shopmodest.pk/pages/size-chart); [Outfitters (garment charts per product)](https://outfitters.com.pk/pages/shopping-guide); [BCF children's 2–7 measurements](https://www.bcf.com.au/size-charts/sizechart-licensed-kids.html); [Target kids sizes](https://www.target.com.au/size-chart/kidsboys1to6); [Reima size chart](https://www.evo.com/pages/kids-reima-clothing-size-chart)
 - Law and policy: [Pakistan data privacy laws (2026)](https://www.recordinglaw.com/world-laws/world-data-privacy-laws/pakistan-data-privacy-laws/); [Data protection law in Pakistan: 2026 guide](https://pakcec.com/data-protection-law-pakistan/); [Pakistan's e-Commerce Policy 2.0 (2025–30)](https://dig.watch/resource/pakistans-e-commerce-policy-2-0-2025-30); [Dawn: refund/return policy must be displayed](https://dawn.com/news/1851007)
 
 Keyword volumes: no public source gives reliable Pakistani search volumes for these terms. Before launch, check the main phrases ("girls frocks", "kids winter jackets", "boys hoodies", "kids clothes online Pakistan") in Google Trends and Keyword Planner set to Pakistan, and adjust titles where one wording is clearly searched more.
