@@ -36,8 +36,9 @@
             <rp-empty-state
               [filtered]="chips().length > 0"
               [suggestions]="r.suggestions"
-              [heading]="chips().length > 0 ? null : 'Nothing found for “' + query() + '”'"
-              [message]="chips().length > 0 ? null : 'Check the spelling, try a shorter or more general word, or have a look around.'"
+              [heading]="chips().length > 0 ? null : 'No results for “' + query() + '”'"
+              [popular]="chips().length > 0 ? [] : popular()"
+              [message]="chips().length > 0 ? null : 'Check the spelling, or try a broader word such as “jacket”.'"
             />
           } @else {
             <h2 class="sr-only">Search results</h2>
@@ -55,6 +56,18 @@
             <rp-pagination [page]="r.page.page" [totalPages]="r.page.totalPages" [path]="path" [filter]="filter()" [extra]="extra()" />
           }
         </div>
+        @if (r.page.tiles.length === 0 && chips().length === 0 && newIn().length > 0) {
+          <section class="rp-section rp-band" aria-labelledby="search-new-h">
+            <div class="rp-wrap">
+              <div class="rp-head"><h2 id="search-new-h" class="rp-display-md">New in</h2></div>
+              <ul class="rp-grid">
+                @for (tile of newIn(); track tile.path) {
+                  <li><rp-product-tile [tile]="tile" (stale)="reload()" /></li>
+                }
+              </ul>
+            </div>
+          </section>
+        }
         <div style="height: 96px"></div>
       }
       @case ('redirect') {

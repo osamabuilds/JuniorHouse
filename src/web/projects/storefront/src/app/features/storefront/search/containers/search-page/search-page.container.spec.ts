@@ -7,9 +7,12 @@ import { of } from 'rxjs';
 import { ListingTile } from '../../../listings';
 import { provideSiteSettings } from '../../../site-settings';
 import { SearchPageData, SearchResult } from '../../models/search.model';
+import { ListingsApi } from '../../../listings/services/listings-api.service';
 import { SearchApi } from '../../services/search-api.service';
 import { provideSearch } from '../../search.providers';
 import { SearchPageContainer } from './search-page.container';
+
+let newInTiles: ListingTile[] = [];
 
 const tile = (n: number): ListingTile => ({
   productId: n,
@@ -52,6 +55,7 @@ function render(result: SearchResult | null, query: Record<string, string | stri
       provideState(wishlistFeature),
       provideSiteSettings(),
       provideSearch(),
+      { provide: ListingsApi, useValue: { tiles: () => of(newInTiles) } },
       { provide: SearchApi, useValue: { find, suggest: () => of({ query: '', items: [] }) } },
       ...(responseInit ? [{ provide: RESPONSE_INIT, useValue: responseInit }] : []),
       { provide: ActivatedRoute, useValue: { queryParamMap: of(convertToParamMap(query)), snapshot: {} } },
@@ -83,6 +87,16 @@ describe('SearchPageContainer', () => {
     expect(find).toHaveBeenCalledTimes(1);
   });
 
+  it('SRC-2 a search with no results ends with a New in row so it is never a dead end, and a search with results has none', () => {
+    newInTiles = [tile(7), tile(8)];
+    const empty = render(ok([])).el.querySelector('section[aria-labelledby="search-new-h"]')!;
+    expect(empty.querySelector('h2')!.textContent).toBe('New in');
+    expect(empty.querySelectorAll('.rp-grid li')).toHaveLength(2);
+    TestBed.resetTestingModule();
+    expect(render(ok([tile(1)])).el.querySelector('section[aria-labelledby="search-new-h"]')).toBeNull();
+    newInTiles = [];
+  });
+
   it('SRC-3 typed markup is shown as text and never becomes elements', () => {
     const { el } = render(ok([]), { q: '<img src=x onerror=alert(1)>' });
 
@@ -93,8 +107,13 @@ describe('SearchPageContainer', () => {
   it('SRC-2 no results is a normal page with a message, the text and links onward', () => {
     const { el } = render(ok([]));
 
-    expect(el.querySelector('.rp-empty h2')!.textContent).toContain('Nothing found for “frock”');
-    expect([...el.querySelectorAll('.rp-empty a')].map((a) => a.getAttribute('href'))).toEqual(['/new-in']);
+    expect(el.querySelector('.rp-empty h2')!.textContent).toContain('No results for “frock”');
+    expect([...el.querySelectorAll('.rp-empty__links a')].map((a) => a.getAttribute('href'))).toEqual(['/new-in']);
+    // Popular searches from the settings are chips that search again (design SearchPage); the launch settings carry some.
+    const chips = [...el.querySelectorAll('.rp-empty__chips a.rp-chip')];
+    expect(chips.length).toBeGreaterThan(0);
+    expect(chips[0].getAttribute('href')).toBe('/search?q=' + encodeURIComponent(chips[0].textContent!.trim()));
+    expect(el.querySelector('.rp-empty h3.rp-eyebrow')!.textContent).toBe('Popular searches');
     expect(el.querySelector('rp-filter-bar')).toBeNull();
   });
 

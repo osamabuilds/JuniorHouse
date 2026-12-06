@@ -72,8 +72,9 @@ export class CollectionsPageContainer {
 
       if (this.responseInit) this.responseInit.status = 200;
       this.seo.set({
-        title: 'Collections',
-        description: `Browse the ${siteName} collections: seasonal edits and favourites, each with the pieces in it.`,
+        // Copy.md, Collections (title 48 and description 133 characters before the site name).
+        title: 'Collections: Winter, Summer and more',
+        description: 'Browse Romp Kids collections by season and edit, each with the pieces in it. Western wear for ages 1 to 8, delivered across Pakistan.',
         path: data.page > 1 ? `${PATH}?page=${data.page}` : PATH,
         siteName,
         crumbs: [{ name: 'Collections', path: PATH }],

@@ -25,9 +25,9 @@
   <div class="rp-tile__scrim"></div>
   <div class="rp-tile__cap">
     <div>
-      <span class="rp-eyebrow">Collection · {{ item().pieces }} {{ item().pieces === 1 ? 'piece' : 'pieces' }}</span>
+      <span class="rp-eyebrow">Collection</span>
       <h2 class="rp-display-md">{{ item().name }}</h2>
     </div>
-    <span class="rp-link rp-link--light" aria-hidden="true">View all</span>
+    <span class="rp-link rp-link--light">{{ item().pieces }} {{ item().pieces === 1 ? 'piece' : 'pieces' }} <rp-icon name="arrow" /></span>
   </div>
 </a>

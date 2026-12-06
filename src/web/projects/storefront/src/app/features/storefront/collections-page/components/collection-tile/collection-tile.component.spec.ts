@@ -30,6 +30,7 @@ describe('CollectionTileComponent', () => {
     expect(links[0].getAttribute('href')).toBe('/collections/summer');
     expect(el.querySelector('h2')!.textContent).toContain('Summer');
     expect(el.textContent).toContain('5 pieces');
+    expect(el.querySelector('.rp-eyebrow')!.textContent!.trim()).toBe('Collection');
   });
 
   it('COL-1 one piece is singular', () => {
