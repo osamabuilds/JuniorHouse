@@ -1,4 +1,3 @@
-using System.Net;
 using Microsoft.Extensions.Options;
 using Romp.BuildingBlocks.Email;
 using Romp.Modules.Customers.Application;
@@ -20,6 +19,7 @@ public sealed class EmailCustomerMailer(IEmailSender sender, IOptions<CustomersO
         return Send(
             toEmail,
             "Confirm your email address",
+            $"Hello {firstName}, please confirm your email",
             firstName,
             "Please confirm your email address so we can reach you about your orders.",
             "Confirm my email",
@@ -34,6 +34,7 @@ public sealed class EmailCustomerMailer(IEmailSender sender, IOptions<CustomersO
         return Send(
             toEmail,
             "Set a new password",
+            "Set a new password",
             firstName,
             "We received a request to set a new password for your account.",
             "Set a new password",
@@ -45,14 +46,14 @@ public sealed class EmailCustomerMailer(IEmailSender sender, IOptions<CustomersO
     private string Link(string path, SecretString token) =>
         $"{options.Value.PublicBaseUrl.TrimEnd('/')}/{path}?token={Uri.EscapeDataString(token.Reveal())}";
 
-    private Task Send(string to, string subject, string firstName, string intro, string action, string link, string footer, CancellationToken cancellationToken)
+    private Task Send(string to, string subject, string heading, string firstName, string intro, string action, string link, string footer, CancellationToken cancellationToken)
     {
-        var name = WebUtility.HtmlEncode(firstName);
         var text = $"Hello {firstName},\n\n{intro}\n\n{action}: {link}\n\n{footer}\n";
-        var html =
-            $"<p>Hello {name},</p><p>{WebUtility.HtmlEncode(intro)}</p>"
-            + $"<p><a href=\"{WebUtility.HtmlEncode(link)}\">{WebUtility.HtmlEncode(action)}</a></p>"
-            + $"<p>{WebUtility.HtmlEncode(footer)}</p>";
+        // The brand shell from the shared building blocks (handoff/email): the heading, the sentence, the one marigold button, the small print.
+        var html = BrandedEmail.Document(
+            subject,
+            footer,
+            BrandedEmail.Heading(heading) + BrandedEmail.Paragraph(intro) + BrandedEmail.Button(action, link) + BrandedEmail.Paragraph(footer));
         return sender.SendAsync(new EmailMessage(to, subject, text, html), cancellationToken);
     }
 }

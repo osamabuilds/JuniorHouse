@@ -11,6 +11,7 @@ Guaranteed customer messages (Sprint 13, "Confirm"): the order confirmation by e
 | [delivery](delivery/spec.md) | Outbox to channel handlers with retry (5+ attempts, backoff), dead-letter and alert, idempotent consumers, never blocks the business transaction | FR-61, FR-62, FR-65, NFR-FT-01..05, NFR-FT-08, TC-NOTIF-01..04, 07 | Draft |
 | [channels](channels/spec.md) | Email and WhatsApp behind ports, opt-in, multi-channel fallback | FR-64, NFR-FT-06, FR-31, TC-NOTIF-05 | Draft |
 | [order-confirmation](order-confirmation/spec.md) | The order confirmation (and COD-cancelled notice) message content and triggers | FR-31, FR-61, TC-NOTIF-01 | Draft |
+| [design-v10-emails](design-v10-emails/spec.md) | Order, account and back-in-stock emails in the Romp brand (design v10.5 step 9) | owner request | after order-confirmation | Implemented |
 | [delivery-log](delivery-log/spec.md) | Admin view of every notification's status (Queued/Sent/Delivered/Failed) and manual resend | FR-63, NFR-FT-07, FR-59, TC-NOTIF-06 | Draft |
 
 Order of work: delivery → channels (email first, WhatsApp behind a fake) → order-confirmation → delivery-log.

@@ -497,3 +497,11 @@ Reused as they are: `RTRN` (return, also the case), `KIND`, `STS`, `DCSN`, `RCVD
 | Word | Abbr. | | Word | Abbr. |
 |---|---|---|---|---|
 | seal | SEAL | | intact | INTC |
+
+### Added with order-line pictures (design v10.5, step D)
+
+Reused as they are: `ORDR`, `LINE`, `IMG`, `URL`, `ALT`
+
+| Word | Abbr. | | Word | Abbr. |
+|---|---|---|---|---|
+| WebP (image format) | WEBP | | JPEG (image format) | JPEG |

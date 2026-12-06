@@ -43,7 +43,10 @@ public sealed record OrderAddress(
     string? PostalCode, string? Note);
 
 /// <summary>A line as priced by the server at placement.</summary>
-public sealed record OrderLineData(long VariantId, long ProductId, string? Sku, string Name, string Colour, string Size, decimal UnitPrice, int Quantity);
+/// <summary>A line as priced by the server at placement. The picture fields are what the bag showed for the line, kept so a later email shows the same picture (OLI-1, OLI-2).</summary>
+public sealed record OrderLineData(
+    long VariantId, long ProductId, string? Sku, string Name, string Colour, string Size, decimal UnitPrice, int Quantity,
+    string? ImageWebpUrl = null, string? ImageJpegUrl = null, string? ImageAlt = null);
 
 /// <summary>One placed line (ORDR.ORDR_LINE): a snapshot of what was bought and at what price.</summary>
 public sealed class OrderLine : Entity<long>, IAuditable
@@ -66,8 +69,20 @@ public sealed class OrderLine : Entity<long>, IAuditable
         Size = data.Size;
         UnitPrice = data.UnitPrice;
         Quantity = data.Quantity;
+        // A picture must never stop an order (OLI-8): an address that does not fit its column is dropped, alt text is trimmed to fit.
+        ImageWebpUrl = KeepAddress(data.ImageWebpUrl);
+        ImageJpegUrl = KeepAddress(data.ImageJpegUrl);
+        ImageAlt = string.IsNullOrWhiteSpace(data.ImageAlt) ? null : data.ImageAlt.Length <= MaxAltLength ? data.ImageAlt : data.ImageAlt[..MaxAltLength];
         InsrBy = string.Empty;
     }
+
+    /// <summary>Longest picture address and alt text the line keeps (the column sizes).</summary>
+    public const int MaxAddressLength = 500;
+
+    public const int MaxAltLength = 300;
+
+    private static string? KeepAddress(string? value) =>
+        string.IsNullOrWhiteSpace(value) || value.Length > MaxAddressLength ? null : value;
 
     public long OrderId { get; private set; }
 
@@ -76,6 +91,13 @@ public sealed class OrderLine : Entity<long>, IAuditable
     public long ProductId { get; private set; }
 
     public string? Sku { get; private set; }
+
+    /// <summary>The picture the bag showed for this line when the order was placed (WebP and JPEG addresses and alt text); null when it had none (OLI-1, OLI-7).</summary>
+    public string? ImageWebpUrl { get; private set; }
+
+    public string? ImageJpegUrl { get; private set; }
+
+    public string? ImageAlt { get; private set; }
 
     public string Name { get; private set; }
 

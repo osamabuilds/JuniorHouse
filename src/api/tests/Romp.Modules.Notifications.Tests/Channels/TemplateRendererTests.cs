@@ -25,7 +25,9 @@ public sealed class TemplateRendererTests(NotificationsPostgres postgres) : ICla
         Assert.Contains("Hi Ayesha", rendered.Text, StringComparison.Ordinal);
         Assert.Contains("PKR 1,500.00", rendered.Text, StringComparison.Ordinal);
         Assert.Contains("2 x Red Dress (Red, 4-5Y)", rendered.Text, StringComparison.Ordinal);
-        Assert.Contains("<li>2 x Red Dress", rendered.Html, StringComparison.Ordinal);
+        // The order lines are the design's item table (handoff/email): name, then colour, size and quantity, then the line total.
+        Assert.Contains("Red Dress<br>", rendered.Html, StringComparison.Ordinal);
+        Assert.Contains("Red · 4-5Y · Qty 2", rendered.Html, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -92,7 +94,7 @@ public sealed class TemplateRendererTests(NotificationsPostgres postgres) : ICla
         var renderer = new TemplateMessageRenderer(db);
         await using var transaction = await db.Database.BeginTransactionAsync(); // rolled back: the seeded rows stay for the other tests
 
-        db.Templates.Add(new MessageTemplate(NotificationKind.OrderConfirmation, NotificationChannel.Email, "EN", 4, "v4 {{OrderNumber}}", "body", null, null));
+        db.Templates.Add(new MessageTemplate(NotificationKind.OrderConfirmation, NotificationChannel.Email, "EN", 99, "v4 {{OrderNumber}}", "body", null, null)); // newer than every seeded version
         await db.SaveChangesAsync();
         var newest = await renderer.RenderAsync(NotificationKind.OrderConfirmation, NotificationChannel.Email, Order(), CancellationToken.None);
         await db.Database.ExecuteSqlRawAsync("DELETE FROM \"NTFY\".\"NTFY_TMPL\" WHERE \"NTFY_KIND_ID\" = 1 AND \"CHNL_ID\" = 1");

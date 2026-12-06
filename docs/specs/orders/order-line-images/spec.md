@@ -1,6 +1,6 @@
 # Order line pictures
 
-- **Status:** Draft (awaiting owner approval)
+- **Status:** Approved by the owner (2026-11-05 decisions; built 2026-12-06 under the standing instruction)
 - **Jira:** SCRUM-217 follow-up (new key to be created on approval; owner request 2026-11-05)
 - **BRD sections:** none. This is an owner request, not a BRD requirement, so it carries no `FR-`/`NFR-` ID. It extends the order-confirmation email and the order line snapshot ([orders](../orders/spec.md), [order-confirmation](../../notifications/order-confirmation/spec.md)).
 - **Requirement IDs:** none from the BRD. NFR-19 (alt text) and SEC-25 (no personal data in logs) still apply. Criterion IDs are prefixed `OLI-`.
@@ -44,9 +44,14 @@ A customer reading the order email should recognise what they bought at a glance
 - Back-filling pictures onto orders placed before this change.
 
 ## Open questions
-- [ ] **Q-OLI-1 Test pictures.** The owner asked for test pictures downloaded from the web for the relevant collections. **Recommendation:** download a few freely licensed kidswear photos (Unsplash or Pexels licences allow this) into the local demo data only, so each demo product shows a real picture, and record each source and licence next to the seed. They are never used in a live catalogue. Needs the owner's yes that this is demo data only.
-- [ ] **Q-OLI-2 Which emails?** The `{{Lines}}` block is shared by the confirmation, cancellation and COD-confirmation emails. **Recommendation:** show pictures in all three (one block, consistent). Alternative: confirmation only.
-- [ ] **Q-OLI-3 Picture size.** **Recommendation:** the bag's 320 px thumbnail, displayed at 80 px (sharp on high-density screens). Larger files make the email heavier.
+- [x] **Q-OLI-1 Test pictures.** The owner asked for test pictures downloaded from the web for the relevant collections. **Recommendation:** download a few freely licensed kidswear photos (Unsplash or Pexels licences allow this) into the local demo data only, so each demo product shows a real picture, and record each source and licence next to the seed. They are never used in a live catalogue. Needs the owner's yes that this is demo data only.
+- [x] **Q-OLI-2 Which emails?** The `{{Lines}}` block is shared by the confirmation, cancellation and COD-confirmation emails. **Recommendation:** show pictures in all three (one block, consistent). Alternative: confirmation only.
+- [x] **Q-OLI-3 Picture size.** **Recommendation:** the bag's 320 px thumbnail, displayed at 80 px (sharp on high-density screens). Larger files make the email heavier.
 
-## As built
-(filled in when implemented)
+## As built (2026-12-06)
+- **Saved on the line (OLI-1):** `ORDR_LINE` gets `IMG_WEBP_URL` and `IMG_JPEG_URL` (varchar 500) and `IMG_ALT` (varchar 300), all nullable (migration `AddOrderLinePictures`, so older orders stay valid, OLI-7). The cart's priced line already carried the thumbnail addresses and alt text; `CheckoutLine` passes them to Orders and the order copies them when it is placed. Nothing is looked up at order time, so a picture cannot slow or fail an order; an address longer than its column is dropped and alt text is trimmed (OLI-8).
+- **Sent in the email (OLI-2, OLI-3):** the notification view reads the saved JPEG (never the WebP) and makes it absolute with the public site address (`Site:PublicBaseUrl`); a relative path with no site address, a non-http address or an empty one gives no picture (OLI-4, OLI-6). The item table shows it 80px wide with alt text (the product name and colour when the catalogue alt text is empty).
+- **Q-OLI-1:** no photographs were downloaded for this step: the local demo products already carry the sample photos of `tools/sample-media`, which is what the order email showed. Owner to confirm if more are wanted.
+- **Q-OLI-2:** the shared item block shows the picture in the confirmation, cancellation and COD request emails (one block); shipping notices use the fallback renderer, which shows it too.
+- **Q-OLI-3:** the bag's 320px JPEG, shown at 80px.
+- **Verified:** Orders tests (placement stores the picture, the view shows the saved JPEG as an absolute address, no picture for a line without one or without a site address, a non-http address is never offered, an over-long picture never stops an order); Notifications tests (encoding, no `<img` in the text twin or WhatsApp, only an absolute http address becomes a source); and OLI-9 by hand on the secure stack: an order placed through the UI produced an email in Mailpit whose `<img src>` (`http://localhost:4000/media/…-320.jpg`) returns `image/jpeg`.
