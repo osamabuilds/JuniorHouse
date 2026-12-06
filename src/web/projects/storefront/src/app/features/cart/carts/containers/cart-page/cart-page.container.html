@@ -73,5 +73,18 @@
         <p class="rp-help">Check out as a guest or sign in. Delivery is worked out when you choose a city.</p>
       </aside>
     </div>
+
+    @if (suggestions().length > 0) {
+      <rp-product-recommendations class="rp-bag-also" heading="You may also like" headingId="bag-also-h" [tiles]="suggestions()" />
+    }
+
+    <div class="rp-bag-bar">
+      <span class="rp-bag-bar__total">Estimated total <b>Rs. {{ cart().total | number }}</b></span>
+      @if (cart().hasProblems) {
+        <button rpBtn="action" type="button" disabled reasonId="bag-fix">Checkout</button>
+      } @else {
+        <a rpBtn="action" routerLink="/checkout">Checkout</a>
+      }
+    </div>
   }
 </div>
