@@ -37,7 +37,7 @@ jobs:
         group: [0, 1, 2]
     name: build-test (${{ matrix.group }})
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
@@ -172,7 +172,7 @@ jobs:
     runs-on: ubuntu-latest
     # Independent of the tests, so it runs in parallel with them instead of after them.
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build image
         run: docker build -f src/Romp.Api/Dockerfile -t romp-api:${{ github.sha }} .
       # SEC-24: scan the container image before it can be deployed.
