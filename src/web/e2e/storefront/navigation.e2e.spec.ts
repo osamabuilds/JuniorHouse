@@ -78,7 +78,8 @@ test.describe('the home page', () => {
     const home = (await (await request.get('/api/storefront/home')).json()) as { newArrivals: { name: string }[] };
     await page.goto('/');
     const names = await page.locator('#new-h').locator('xpath=ancestor::section').locator('.rp-card__name').allTextContents();
-    expect(names.map((n) => n.trim())).toEqual(home.newArrivals.map((t) => t.name));
+    // design-v10-home HMS-6: the home page shows the first eight of the API's twelve (the toggle fetches an audience's eight).
+    expect(names.map((n) => n.trim())).toEqual(home.newArrivals.slice(0, 8).map((t) => t.name));
   });
 
   for (const width of [390, 1280]) {

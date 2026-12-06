@@ -38,7 +38,7 @@ File: `src/web/projects/storefront/src/styles/design-v10-parity.spec.ts` (same p
 Class extraction is a small pure helper in the same folder (`scss-classes.util.ts`) so step 2 onward can reuse it. It strips comments and strings, and ignores `@media` wrappers (the handoff file is already the media-query twin).
 
 ### B. Visual-check script (V1-5, V1-6)
-- **File:** `src/web/e2e/visual/design-compare.e2e.spec.ts`, tagged `@visual` and skipped unless `VISUAL_CHECK=1` is set, so it never runs in CI or in the normal `npm run e2e`. Run: `$env:VISUAL_CHECK='1'; npx playwright test e2e/visual`.
+- **File:** `src/web/e2e/journeys/design-compare.e2e.spec.ts`, tagged `@visual` and skipped unless `VISUAL_CHECK=1` is set, so it never runs in CI or in the normal `npm run e2e`. Run: `$env:VISUAL_CHECK='1'; npx playwright test e2e/visual`.
 - **Route map:** `src/web/e2e/visual/routes.ts`, one array (shape below):
 
   Card map (owner facts, 2026-12-05). A "frame" is `<p class="cap">LABEL</p>` immediately followed by `<div class="rp-vp fr" style="width:NNNpx;…">`. Full-page cards have no frames: the whole card is one 1280 px page.
