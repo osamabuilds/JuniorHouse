@@ -187,6 +187,31 @@ describe('HomePageContainer sections that need the API (design-v10-home, HMS)', 
   });
 });
 
+describe('HomePageContainer hero eyebrow (hero-eyebrow, HERO-3)', () => {
+  const eyebrow = (settings: typeof launchSettings) => {
+    const { fixture, el } = mount({ audiences: [{ code: 'GIRLS', name: 'Girls', path: '/girls' }] });
+    TestBed.inject(Store).dispatch(SiteSettingsActions.loadSuccess({ settings, source: 'api' }));
+    fixture.detectChanges();
+    return el.querySelector('.rp-hero__copy .rp-eyebrow');
+  };
+
+  it('HERO-3 shows the line from the settings above the heading', () => {
+    expect(eyebrow({ ...launchSettings, hero: { eyebrow: 'Eid collection' } })!.textContent).toBe('Eid collection');
+  });
+
+  it('HERO-3 with the line empty the hero has no eyebrow at all', () => {
+    expect(eyebrow({ ...launchSettings, hero: { eyebrow: '  ' } })).toBeNull();
+  });
+
+  it('HERO-3 with no hero setting at all the hero has no eyebrow either', () => {
+    expect(eyebrow({ ...launchSettings, hero: undefined })).toBeNull();
+  });
+
+  it('HERO-4 the built-in launch set keeps the words the hero always had', () => {
+    expect(launchSettings.hero?.eyebrow).toBe('Winter 2026 · Ages 1 to 8');
+  });
+});
+
 describe('HomePageContainer trust strip free delivery (design-v10-home, FRD-4..5)', () => {
   const rule = (city: string, freeOver?: number) => ({ city, minDays: 2, maxDays: 4, charge: 250, freeOver, courier: 'TCS', enabled: true });
   const strip = (delivery: ReturnType<typeof rule>[]) => {

@@ -5,7 +5,9 @@
   <div class="rp-hero__scrim"></div>
   <div class="rp-wrap">
     <div class="rp-hero__copy">
-      <span class="rp-eyebrow">Winter 2026 · Ages 1 to 8</span>
+      @if (eyebrow(); as line) {
+        <span class="rp-eyebrow">{{ line }}</span>
+      }
       <h1 id="hero-h" class="rp-display-xl">Dressed for the day</h1>
       <div class="rp-hero__ctas">
         <a class="rp-btn rp-btn--action" routerLink="/new-in">Shop new in</a>

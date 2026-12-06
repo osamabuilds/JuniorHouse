@@ -47,6 +47,7 @@ export const launchSettings: SiteSettings = {
   version: 0,
   brand: { name: 'Romp', tagline: 'Children’s clothing', whatsapp: '923315613217' },
   announcement: { text: '', enabled: false },
+  hero: { eyebrow: 'Winter 2026 · Ages 1 to 8' },
   navigation: [
     winter,
     summer,

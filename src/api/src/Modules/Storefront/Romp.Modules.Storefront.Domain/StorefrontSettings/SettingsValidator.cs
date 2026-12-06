@@ -268,6 +268,9 @@ public static partial class SettingsValidator
                 case SettingKey.FeaturedProduct when item.Value.Length > 0 && !ProductPathPattern().IsMatch(item.Value):
                     problems.Add(new SettingsProblem(field, "Enter the product address in lower case, for example /girls/dresses/floral-summer-dress, or leave it empty to hide the card."));
                     break;
+                case SettingKey.HeroEyebrow when item.Value.Length > SettingsLimits.MaxHeroEyebrowLength:
+                    problems.Add(new SettingsProblem(field, $"Keep the hero line to {SettingsLimits.MaxHeroEyebrowLength} characters or fewer, or leave it empty to hide it."));
+                    break;
                 case SettingKey.Tagline or SettingKey.Hours when item.Value.Length > 120:
                     problems.Add(new SettingsProblem(field, "Keep this to 120 characters or fewer."));
                     break;

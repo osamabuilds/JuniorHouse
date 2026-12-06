@@ -173,6 +173,12 @@ public static class SiteDocumentBuilder
             document["featured"] = new JsonObject { ["path"] = featured };
         }
 
+        // HERO-2: the small line above the home hero heading, only when set (an empty setting hides the line).
+        if (Value(SettingKey.HeroEyebrow) is { Length: > 0 } eyebrow)
+        {
+            document["hero"] = new JsonObject { ["eyebrow"] = eyebrow };
+        }
+
         return document;
     }
 

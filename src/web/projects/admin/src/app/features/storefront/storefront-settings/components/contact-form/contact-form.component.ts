@@ -69,6 +69,16 @@ import { RowActionsComponent } from '../row-actions/row-actions.component';
       </div>
     </section>
 
+    <section class="card" aria-labelledby="cf-hero">
+      <h2 id="cf-hero">Home hero</h2>
+      <div class="form-field form-field--wide">
+        <label for="cf-eyebrow">Line above the heading</label>
+        <input id="cf-eyebrow" type="text" maxlength="60" autocomplete="off" aria-describedby="cf-eyebrow-hint" [value]="values().heroEyebrow" (input)="edit({ heroEyebrow: text($event) })" />
+        <small class="field-hint" id="cf-eyebrow-hint">The small line above "Dressed for the day" on the home page, for example Winter 2026 · Ages 1 to 8. Up to 60 characters. Leave empty to hide the line.</small>
+        <app-field-errors [messages]="errors()['settings.HeroEyebrow'] ?? []" />
+      </div>
+    </section>
+
     <section class="card" aria-labelledby="cf-look">
       <h2 id="cf-look">Shop the look</h2>
       <div class="form-field form-field--wide">

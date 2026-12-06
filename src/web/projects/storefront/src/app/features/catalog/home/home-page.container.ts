@@ -9,7 +9,7 @@ import { ListingPictureComponent } from '../../storefront/listings/components/li
 import { ProductTileComponent } from '../../storefront/listings/components/product-tile/product-tile.component';
 import { GarmentComponent } from '../../../shared/garment/garment.component';
 import { SeoService } from '../../../shared/seo/seo.service';
-import { selectAges, selectBrand, selectFacts } from '../../storefront/site-settings';
+import { selectAges, selectBrand, selectFacts, selectHeroEyebrow } from '../../storefront/site-settings';
 import { stockedSizes } from '../../storefront/listings/utils/stocked-sizes.util';
 import { commonFreeOver } from '../../storefront/product-pages/utils/free-delivery.util';
 import { IconComponent } from '../../../shared/ui/icon/icon.component';
@@ -34,6 +34,8 @@ export class HomePageContainer {
   private readonly seo = inject(SeoService);
   private readonly brand = this.store.selectSignal(selectBrand);
   protected readonly ages = this.store.selectSignal(selectAges);
+  /** The small line above the hero heading, from the settings (hero-eyebrow); null hides it. */
+  protected readonly eyebrow = this.store.selectSignal(selectHeroEyebrow);
   /** One free-delivery amount true for every city, from the delivery rules; null hides the trust line. */
   private readonly facts = this.store.selectSignal(selectFacts);
   protected readonly freeOver = computed(() => commonFreeOver(this.facts().deliveryRules));

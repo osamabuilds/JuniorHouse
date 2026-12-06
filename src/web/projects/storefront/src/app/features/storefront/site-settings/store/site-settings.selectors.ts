@@ -33,6 +33,9 @@ export const selectFooter = createSelector(selectSettings, (s): readonly FooterC
     .filter((col) => col.links.length > 0);
 });
 
+/** The line above the home hero heading, or null when the owner left it empty (hero-eyebrow HERO-3). */
+export const selectHeroEyebrow = createSelector(selectSettings, (s) => s.hero?.eyebrow?.trim() || null);
+
 export const selectPopularSearches = createSelector(selectSettings, (s) => s.popularSearches);
 
 export interface FactsView {
