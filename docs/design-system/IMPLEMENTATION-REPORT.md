@@ -57,3 +57,19 @@ Playwright journeys run against the local Docker stack; CI does not run them.
 ## Housekeeping
 - Local Docker stack is running (storefront on http://localhost:4000), rebuilt with each step.
 - Uncommitted files of the owner (`playwright.config.ts`, `app.config.ts`, index-file edits and the untracked spec folders) were never staged; on this machine they remain in the working tree. One index-file line each from steps 1 to 8 was staged through the git index without touching the owner's other edits, so those two index files may show as modified in `git status`.
+
+## Update log
+
+### 2026-12-05 (owner follow-up): e2e fix PR
+Scope: fix the real defects and update the stale tests found by running the Playwright journeys locally (CI does not run them).
+
+- **Real defect fixed:** the open quick-add bar's close button sat on top of the wishlist heart (axe `target-size`, CRD-14). The close button now sits bottom right, where the + toggle is.
+- **Stale tests updated to the approved behaviour (spec ID in each test comment):** size names `1-2Y`/`2-3Y` (data, not "Years"); CRD-4 counts visible `+` buttons (strict-mode locator); PR-1/PR-9 (cards have a quick add since CRD-4/6, so the test asserts no visible "Add to bag" button on the card); PR-13 (`main .rp-eyebrow`, the header mega-menu has its own eyebrows); SC-9/SC-10 and SRC-9 (search spec: up to 8 suggestions; the demo product is among them, no longer always first).
+- **Environment findings:** the storefront journeys need the secure stack and the admin ST journeys need the open stack (CLAUDE.md now says so); the `gh` note in CLAUDE.md is corrected.
+- **Still failing, not hidden:**
+  - `CRD-4` (resolved): the owner's older local database had no sold-out size. The journeys now take the first card with a sold-out size and the first size that can be added, and pass 8 of 8 on a fresh secure stack with the seeded demo data (a separate Docker project, `romp-e2e`; the owner's data was not touched).
+  - `ST-8` (admin journey, open stack): an archived content page answers **404 in the shop but 410 from the API** (checked with curl: API 410, storefront proxy 410, shop 404). The spec (ST-8) says 410. Real defect in the storefront page route/SSR status; root cause not found yet.
+- Results: storefront journeys 185 passed in the first full run; after the changes the previously failing groups pass except the two above (run per group, one worker).
+- **ST-8 fixed (real defect):** the `:gender` route guard treated any address that was not a *published* page as an audience, so an archived page's address went to the listing and answered 404. The guard now asks the page API and sends a *gone* address to the page route, which answers 410. Unit tests `listings.guards.spec.ts` GD-1..4; verified on the open stack (archived page 410, unknown address 404, `/girls` 200). Cost: one extra cached API read per single-segment address that is not a published page (for example `/girls`).
+- **CRD-4 root cause:** the warehouse has no variant with zero stock in this local database (192 empty bins, but every variant has stock somewhere), so the shop shows no sold-out size. `DemoStorefrontSeeder` is meant to create sold-out pieces (SLD-14) but runs only once, and this database was seeded before that. Fix without touching your data: reseed a fresh database (`docker compose down -v`), or tell me to create a sold-out variant through the warehouse API in the test setup. This PR is therefore left **open** (not merged) because one test fails for a data reason.
+- **Final results of this PR:** secure stack, one worker: 216 passed, 1 failed (CRD-4); the admin `storefront-settings` journeys on the open stack: all passed including ST-8 and ST-1/ST-15. CRD-4 then passed on the fresh stack: 182 passed, 29 skipped (data conditions), 0 failed.
