@@ -10,6 +10,7 @@ import { ButtonDirective } from '../../../../../shared/ui/button/button.directiv
 import { FieldComponent } from '../../../../../shared/ui/field/field.component';
 import { IconComponent } from '../../../../../shared/ui/icon/icon.component';
 import { TurnstileComponent } from '../../../../customers/sign-in/components/turnstile/turnstile.component';
+import { BreadcrumbsComponent, Crumb } from '../../../../storefront/navigation/components/breadcrumbs/breadcrumbs.component';
 import { selectBrand } from '../../../../storefront/site-settings';
 import { ShipmentTrackingComponent } from '../../components/shipment-tracking/shipment-tracking.component';
 import { ParcelResult, ShipmentTracking } from '../../models/shipment-tracking.model';
@@ -21,13 +22,13 @@ import { ParcelTrackingApi } from '../../services/parcel-tracking-api.service';
  */
 @Component({
   selector: 'rp-track-parcel-page',
-  imports: [ReactiveFormsModule, RouterLink, ButtonDirective, FieldComponent, IconComponent, TurnstileComponent, ShipmentTrackingComponent],
+  imports: [ReactiveFormsModule, RouterLink, BreadcrumbsComponent, ButtonDirective, FieldComponent, IconComponent, TurnstileComponent, ShipmentTrackingComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="rp-wrap">
       <section class="rp-placed" aria-labelledby="parcel-track-heading">
         <div>
-          <p class="rp-eyebrow">Parcel status</p>
+          <rp-breadcrumbs [crumbs]="crumbs" />
           <h1 class="rp-display-lg" id="parcel-track-heading">Track your parcel</h1>
         </div>
 
@@ -61,7 +62,7 @@ import { ParcelTrackingApi } from '../../services/parcel-tracking-api.service';
             </div>
           }
 
-          <form [formGroup]="form" (ngSubmit)="submit()" novalidate aria-label="Track your parcel">
+          <form class="rp-lookup-form" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-label="Track your parcel">
             <rp-field #number label="Tracking number" [error]="numberError()">
               <input class="rp-input" type="text" name="waybill" formControlName="waybill" autocomplete="off" autocapitalize="characters" spellcheck="false" required
                 [id]="number.controlId" [attr.aria-describedby]="number.describedBy()" [attr.aria-invalid]="number.invalid()" />
@@ -89,6 +90,7 @@ export class TrackParcelPageContainer {
   private readonly brand = inject(Store).selectSignal(selectBrand);
 
   protected readonly siteKey = toSignal(inject(CustomerAuthApi).config().pipe(map((c): string | null => c.turnstileSiteKey)), { initialValue: null });
+  protected readonly crumbs: readonly Crumb[] = [{ label: 'Home', path: '/' }, { label: 'Track your parcel', path: null }];
   protected readonly form = new FormGroup({ waybill: new FormControl('', { nonNullable: true, validators: [Validators.required] }) });
   protected readonly found = signal<ShipmentTracking | null>(null);
   protected readonly problem = signal<Exclude<ParcelResult['kind'], 'found'> | null>(null);
@@ -111,7 +113,7 @@ export class TrackParcelPageContainer {
         description: 'Check where your Romp parcel is with the tracking number from your delivery message.',
         path: '/track-parcel',
         siteName: this.brand().name,
-        crumbs: [],
+        crumbs: [{ name: 'Track your parcel', path: '/track-parcel' }],
         noindex: true,
       }),
     );

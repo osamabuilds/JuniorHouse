@@ -13,6 +13,7 @@
 
   @if (signedIn() === false) {
     <p class="rp-notice rp-wishlist-notice" role="status">
+      <rp-icon name="heart" />
       <span>
         Saved on this device. <a class="rp-link" routerLink="/account/sign-in" [queryParams]="{ returnUrl: here() }">Sign in</a> to keep your wishlist everywhere.
       </span>
@@ -26,7 +27,7 @@
     }
     @case ('ready') {
       @if (items().length === 0) {
-        <p class="rp-wishlist-note">Nothing saved yet. <a class="rp-link" routerLink="/new-in">See what is new in</a>.</p>
+        <p class="rp-wishlist-note">Nothing saved yet. Tap the heart on any piece to keep it here. <a class="rp-link" routerLink="/new-in">See what is new in</a>.</p>
       } @else {
         <ul class="rp-grid">
           @for (item of items(); track item.productId) {

@@ -47,6 +47,16 @@ describe('SignInPageContainer', () => {
     return { store, fixture, el };
   }
 
+  it('B-5 offers Create an account as a link under the heading, once, and no second button for it', () => {
+    const { el } = render();
+
+    const links = [...el.querySelectorAll('a')].filter((a) => a.textContent?.trim() === 'Create an account');
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute('href')).toContain('/account/register');
+    expect(links[0].classList).not.toContain('rp-btn');
+    expect(el.querySelector('h1')!.compareDocumentPosition(links[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('ACT-16 has one h1, labels every control, sets autocomplete, and is noindex and never cached', () => {
     const responseInit: ResponseInit = {};
     const { el, fixture } = render({}, responseInit);
@@ -111,6 +121,14 @@ describe('RegisterPageContainer', () => {
     fixture.detectChanges();
     return { fixture, el: fixture.nativeElement as HTMLElement };
   }
+
+  it('B-6 offers Sign in as a link under the heading', () => {
+    const { el } = render();
+
+    const link = [...el.querySelectorAll('a')].find((a) => a.textContent?.trim() === 'Sign in')!;
+    expect(link.getAttribute('href')).toBe('/account/sign-in');
+    expect(link.classList).not.toContain('rp-btn');
+  });
 
   it('ACT-2 shows each password rule as met or not met while typing', () => {
     const { el, fixture } = render();
