@@ -3,6 +3,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { map } from 'rxjs';
+import { ButtonDirective } from '../../../../../shared/ui/button/button.directive';
+import { StateComponent } from '../../../../../shared/ui/state/state.component';
 import { SeoService } from '../../../../../shared/seo/seo.service';
 import { selectBrand } from '../../../../storefront/site-settings';
 import { ResultKind, ResultStatus } from '../../models/newsletter.model';
@@ -27,7 +29,7 @@ const COPY: Record<ResultKind, Record<ResultStatus, { title: string; body: strin
  */
 @Component({
   selector: 'rp-newsletter-result-page',
-  imports: [RouterLink],
+  imports: [RouterLink, ButtonDirective, StateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './newsletter-result-page.container.html',
 })
@@ -45,6 +47,7 @@ export class NewsletterResultPageContainer {
   );
   protected readonly copy = computed(() => COPY[this.kind][this.status()]);
   protected readonly ok = computed(() => this.status() === 'ok');
+  protected readonly tone = computed((): 'ok' | 'warn' | 'bad' => (this.ok() ? 'ok' : this.status() === 'invalid' ? 'warn' : 'bad'));
 
   constructor() {
     this.noCache();

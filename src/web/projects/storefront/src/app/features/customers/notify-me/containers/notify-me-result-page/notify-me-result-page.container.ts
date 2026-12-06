@@ -3,6 +3,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { map } from 'rxjs';
+import { ButtonDirective } from '../../../../../shared/ui/button/button.directive';
+import { StateComponent } from '../../../../../shared/ui/state/state.component';
 import { SeoService } from '../../../../../shared/seo/seo.service';
 import { selectBrand } from '../../../../storefront/site-settings';
 import { NotifyResultStatus } from '../../models/notify-me.model';
@@ -19,7 +21,7 @@ const COPY: Record<NotifyResultStatus, { title: string; body: string }> = {
  */
 @Component({
   selector: 'rp-notify-me-result-page',
-  imports: [RouterLink],
+  imports: [RouterLink, ButtonDirective, StateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './notify-me-result-page.container.html',
 })

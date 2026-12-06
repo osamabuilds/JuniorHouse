@@ -13,7 +13,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       <div class="rp-auth__media" aria-hidden="true">
         <div class="rp-ph rp-ph--dusk"><span class="rp-arch"></span><span class="rp-floor"></span></div>
         <div class="rp-hero__scrim"></div>
-        <p class="rp-auth__quote rp-display-sm">Clothes for children, made with care in Pakistan.</p>
+        <p class="rp-auth__quote rp-display-sm">Western wear for children, made with care in Pakistan.</p>
       </div>
       <div class="rp-auth__main">
         <div class="rp-auth__box"><ng-content /></div>

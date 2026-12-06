@@ -60,6 +60,13 @@ describe('TrackOrderPageContainer', () => {
     }
   });
 
+  it('B-7 shows the Home / Track your order breadcrumb and a form that keeps its fields apart', () => {
+    const { el } = render();
+
+    expect(el.querySelector('nav[aria-label="Breadcrumb"], nav.rp-crumbs, nav')?.textContent).toContain('Track your order');
+    expect(el.querySelector('form.rp-lookup-form')).not.toBeNull();
+  });
+
   it('OLK-9 the page is noindex and its response is never cached', () => {
     const init: ResponseInit = {};
     const { fixture } = render(undefined, init);

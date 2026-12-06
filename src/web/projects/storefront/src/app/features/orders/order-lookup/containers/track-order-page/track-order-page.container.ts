@@ -11,6 +11,7 @@ import { ButtonDirective } from '../../../../../shared/ui/button/button.directiv
 import { FieldComponent } from '../../../../../shared/ui/field/field.component';
 import { IconComponent } from '../../../../../shared/ui/icon/icon.component';
 import { TurnstileComponent } from '../../../../customers/sign-in/components/turnstile/turnstile.component';
+import { BreadcrumbsComponent, Crumb } from '../../../../storefront/navigation/components/breadcrumbs/breadcrumbs.component';
 import { selectBrand } from '../../../../storefront/site-settings';
 import { TrackedOrderComponent } from '../../components/tracked-order/tracked-order.component';
 import { OrderLookupActions } from '../../store/order-lookup.actions';
@@ -23,13 +24,13 @@ import { selectLookupCaptchaRequired, selectLookupLinkFailed, selectLookupOrder,
  */
 @Component({
   selector: 'rp-track-order-page',
-  imports: [ReactiveFormsModule, RouterLink, ButtonDirective, FieldComponent, IconComponent, TurnstileComponent, TrackedOrderComponent],
+  imports: [ReactiveFormsModule, RouterLink, BreadcrumbsComponent, ButtonDirective, FieldComponent, IconComponent, TurnstileComponent, TrackedOrderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="rp-wrap">
       <section class="rp-placed" aria-labelledby="track-heading">
         <div>
-          <p class="rp-eyebrow">Order status</p>
+          <rp-breadcrumbs [crumbs]="crumbs" />
           <h1 class="rp-display-lg" id="track-heading">Track your order</h1>
         </div>
 
@@ -72,7 +73,7 @@ import { selectLookupCaptchaRequired, selectLookupLinkFailed, selectLookupOrder,
             </div>
           }
 
-          <form [formGroup]="form" (ngSubmit)="submit()" novalidate aria-label="Track your order">
+          <form class="rp-lookup-form" [formGroup]="form" (ngSubmit)="submit()" novalidate aria-label="Track your order">
             <rp-field #number label="Order number" hint="For example RMP-2026-00123-4" [error]="numberError()">
               <input class="rp-input" type="text" name="orderNumber" formControlName="orderNumber" autocomplete="off" autocapitalize="characters" spellcheck="false" required
                 [id]="number.controlId" [attr.aria-describedby]="number.describedBy()" [attr.aria-invalid]="number.invalid()" />
@@ -108,6 +109,7 @@ export class TrackOrderPageContainer {
   /** The `token` query parameter of the address: the emailed link (OLK-5). */
   private readonly token = inject(ActivatedRoute).snapshot.queryParamMap.get('token') ?? '';
 
+  protected readonly crumbs: readonly Crumb[] = [{ label: 'Home', path: '/' }, { label: 'Track your order', path: null }];
   protected readonly status = this.store.selectSignal(selectLookupStatus);
   protected readonly order = this.store.selectSignal(selectLookupOrder);
   protected readonly captchaRequired = this.store.selectSignal(selectLookupCaptchaRequired);
@@ -136,7 +138,7 @@ export class TrackOrderPageContainer {
         description: 'Check where your Romp order is with your order number and mobile number.',
         path: '/track-order',
         siteName: this.brand().name,
-        crumbs: [],
+        crumbs: [{ name: 'Track your order', path: '/track-order' }],
         noindex: true,
       }),
     );

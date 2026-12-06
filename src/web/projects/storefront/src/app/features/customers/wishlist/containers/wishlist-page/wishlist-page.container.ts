@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, RESPONSE_INIT, computed, effect, in
 import { Router, RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { SeoService } from '../../../../../shared/seo/seo.service';
+import { IconComponent } from '../../../../../shared/ui/icon/icon.component';
 import { ButtonDirective } from '../../../../../shared/ui/button/button.directive';
 import { BreadcrumbsComponent, Crumb } from '../../../../storefront/navigation/components/breadcrumbs/breadcrumbs.component';
 import { selectBrand } from '../../../../storefront/site-settings';
@@ -28,7 +29,7 @@ const PATH = '/wishlist';
  */
 @Component({
   selector: 'rp-wishlist-page',
-  imports: [BreadcrumbsComponent, ButtonDirective, DecimalPipe, RouterLink, WishlistHeartComponent],
+  imports: [BreadcrumbsComponent, ButtonDirective, DecimalPipe, IconComponent, RouterLink, WishlistHeartComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './wishlist-page.container.html',
   styleUrl: './wishlist-page.container.scss',

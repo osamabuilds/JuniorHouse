@@ -33,6 +33,23 @@ describe('NotFoundComponent', () => {
     expect(el.querySelector('a[href="/new-in"]')).not.toBeNull();
   });
 
+  it('B-3 only the 404 has a search form that asks /search, and the home button is the one marigold action', () => {
+    const el = render('page-missing');
+
+    const form = el.querySelector('form[role=search]')!;
+    expect(form.getAttribute('action')).toBe('/search');
+    expect(form.querySelector('label[for=nf-q]')).not.toBeNull();
+    expect(form.querySelector('input[name=q]')).not.toBeNull();
+    expect(el.querySelector('a[href="/"]')?.classList).toContain('rp-btn--action');
+  });
+
+  it('B-4 a removed product reads as Copy.md says', () => {
+    const el = render('product-gone');
+
+    expect(el.textContent).toContain('Here are a few pieces you might like instead.');
+    expect(el.querySelector('form')).toBeNull();
+  });
+
   it('a removed page says so', () => {
     expect(render('page-gone').querySelector('h1')?.textContent).toContain('This page has been removed');
   });
