@@ -19,3 +19,6 @@ docker-compose.override.yml
 Thumbs.db
 .DS_Store
 ~$*
+
+# Local e2e run logs
+/.logs/
