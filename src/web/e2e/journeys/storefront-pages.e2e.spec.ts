@@ -4,7 +4,8 @@ import { APIRequestContext, expect, test } from '@playwright/test';
 /** SCRUM-205 content pages: real status codes, SEO tags in the server HTML, links that resolve, axe. */
 const BASE = process.env['STOREFRONT_BASE_URL'] ?? 'http://localhost:4000';
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
-const PUBLISHED = ['delivery', 'exchanges', 'size-guide', 'our-story', 'made-in-pakistan', 'contact'];
+// content-pages-v2 (CPV-6): the approved set adds the faq and care-guide pages (live once the owner publishes the settings).
+const PUBLISHED = ['delivery', 'exchanges', 'size-guide', 'our-story', 'made-in-pakistan', 'contact', 'faq', 'care-guide'];
 
 /**
  * What the shop is serving: the published settings when something has been published (the API document through the storefront's own

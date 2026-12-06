@@ -380,7 +380,8 @@ public static partial class SettingsValidator
             problems.Add(new SettingsProblem(field, $"A page can have at most {SettingsLimits.MaxBlocksPerPage} blocks."));
         }
 
-        var firstHeading = page.Blocks.FirstOrDefault(b => b.Type == BlockType.Heading);
+        // By position on the page, not by the order the rows came back from the database: that order is not guaranteed after an edit.
+        var firstHeading = page.Blocks.OrderBy(b => b.SortSeq).FirstOrDefault(b => b.Type == BlockType.Heading);
         if (firstHeading is { Level: not 2 })
         {
             problems.Add(new SettingsProblem(field, "The first heading must be a level 2 heading."));

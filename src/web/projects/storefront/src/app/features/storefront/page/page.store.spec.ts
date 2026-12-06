@@ -33,7 +33,8 @@ describe('page store (launch mode, no settings API)', () => {
     store.dispatch(PageActions.load({ slug: 'delivery' }));
     const r = results()['delivery'];
     expect(r.status).toBe('ok');
-    expect(r.status === 'ok' && r.page.title).toBe('Delivery');
+    // content-pages-v2 (CPV-1): the approved title.
+    expect(r.status === 'ok' && r.page.title).toBe('Delivery across Pakistan');
   });
 
   it('ST-8 an unknown slug is not found and a draft page is not served', () => {

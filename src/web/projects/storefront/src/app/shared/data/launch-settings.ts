@@ -28,14 +28,16 @@ const girls: NavItem = { showAges: true, ...under('girls', 'Girls', '/girls', 3)
 const boys: NavItem = { showAges: true, ...under('boys', 'Boys', '/boys', 4, ['dresses']) };
 
 const pageSlugs: readonly [string, string][] = [
-  ['delivery', 'Delivery'],
-  ['exchanges', 'Exchanges'],
-  ['size-guide', 'Size guide'],
+  ['delivery', 'Delivery across Pakistan'],
+  ['exchanges', 'Exchanges and returns'],
+  ['size-guide', 'Kids size guide, 1Y to 8Y'],
   ['our-story', 'Our story'],
   ['made-in-pakistan', 'Made in Pakistan'],
-  ['contact', 'Contact'],
+  ['contact', 'Contact us'],
+  ['faq', 'Questions and answers'],
+  ['care-guide', 'Caring for kids clothes'],
   ['privacy', 'Privacy'],
-  ['terms', 'Terms'],
+  ['terms', 'Terms of sale'],
 ];
 /** Privacy and terms are legal text the owner supplies: they stay drafts (not linked, not served) until published in the admin app. */
 const drafts = new Set(['privacy', 'terms']);
@@ -60,7 +62,7 @@ export const launchSettings: SiteSettings = {
     { title: 'Shop', sort: 1, links: [path('New in', '/new-in'), path('Girls', '/girls'), path('Boys', '/boys'), path('Collections', '/collections'), path('Sale', '/sale')] },
     {
       title: 'Help', sort: 2,
-      links: [page('Delivery', 'delivery'), page('Exchanges', 'exchanges'), page('Size guide', 'size-guide'), page('Contact', 'contact'), path('Track order', '/track-order'),
+      links: [page('Delivery', 'delivery'), page('Exchanges', 'exchanges'), page('Size guide', 'size-guide'), page('Questions and answers', 'faq'), page('Caring for kids clothes', 'care-guide'), page('Contact', 'contact'), path('Track order', '/track-order'),
         { label: 'WhatsApp', target: { kind: 'external', url: 'https://wa.me/923315613217' }, enabled: true }],
     },
     { title: 'Romp', sort: 3, links: [page('Our story', 'our-story'), page('Made in Pakistan', 'made-in-pakistan'), page('Privacy', 'privacy'), page('Terms', 'terms')] },
