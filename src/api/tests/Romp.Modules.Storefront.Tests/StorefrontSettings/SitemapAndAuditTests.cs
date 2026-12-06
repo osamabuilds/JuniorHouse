@@ -24,14 +24,15 @@ public sealed class SitemapAndAuditTests(StorefrontPostgres postgres)
         host.Cache.Invalidate();
 
         var pages = await host.ListSitemapPagesAsync();
-        Assert.Equal(9, pages.Count);
+        // The ten seeded pages (content-pages-v2) plus the gift guide.
+        Assert.Equal(11, pages.Count);
         Assert.Contains(pages, p => p is { Slug: "gift-guide", Title: "Gift guide" });
         var snapshot = await host.QueryAsync(c => c.Snapshots.SingleAsync(s => s.IsCurrent));
         Assert.All(pages, p => Assert.Equal(snapshot.InsrDte, p.LastModified));
 
         await host.SendAsync(new ChangePageStatusCommand(guide.Id, live.RowVersion, PageStatus.Archived));
         host.Cache.Invalidate();
-        Assert.Equal(9, (await host.ListSitemapPagesAsync()).Count); // the archive is not visible until it is published
+        Assert.Equal(11, (await host.ListSitemapPagesAsync()).Count); // the archive is not visible until it is published
 
         await host.SendAsync(new PublishSettingsCommand(await host.DraftVersionAsync(), "archive gift guide"));
         host.Cache.Invalidate();

@@ -96,7 +96,8 @@ public sealed class PublishTests(StorefrontPostgres postgres)
         var ex = await Assert.ThrowsAsync<ValidationException>(async () =>
             await host.SendAsync(new PublishSettingsCommand(await host.DraftVersionAsync(), null)));
 
-        Assert.Equal(8, ex.Errors.Count);
+        // Ten footer links go to pages that are still drafts: the eight original pages and, since content-pages-v2, faq and care-guide.
+        Assert.Equal(10, ex.Errors.Count);
         Assert.All(ex.Errors.Values, v => Assert.Contains("not published", v.Single()));
     }
 
@@ -143,7 +144,7 @@ public sealed class PublishTests(StorefrontPostgres postgres)
         Assert.Equal(8, settings["ages"]!.AsArray().Count);
         Assert.Equal(7, settings["exchange"]!["windowDays"]!.GetValue<int>());
         Assert.Equal(("Islamabad", 300m), (settings["delivery"]![0]!["city"]!.GetValue<string>(), settings["delivery"]![0]!["charge"]!.GetValue<decimal>()));
-        Assert.Equal(8, settings["pages"]!.AsArray().Count);
+        Assert.Equal(10, settings["pages"]!.AsArray().Count); // content-pages-v2: ten pages
         Assert.Equal(["Dresses", "T-shirts", "Shorts"], settings["popularSearches"]!.AsArray().Select(s => s!.GetValue<string>()).ToArray());
     }
 
@@ -276,7 +277,7 @@ public sealed class PublishTests(StorefrontPostgres postgres)
 
         var json = JsonNode.Parse(await host.SendAsync(new PreviewSettingsQuery()))!;
 
-        Assert.Equal(8, json["settings"]!["pages"]!.AsArray().Count);
+        Assert.Equal(10, json["settings"]!["pages"]!.AsArray().Count); // content-pages-v2: ten pages
         Assert.NotNull(json["pages"]!["delivery"]);
         Assert.Empty(await host.QueryAsync(c => c.Snapshots.ToListAsync()));
     }

@@ -17,7 +17,7 @@ public sealed class PageCommandTests(StorefrontPostgres postgres)
     {
         using var host = await StorefrontHost.CreateAsync(postgres);
 
-        var page = await host.SendAsync(new CreatePageCommand("care-guide", "Care guide", "How to care for your clothes.",
+        var page = await host.SendAsync(new CreatePageCommand("shipping-notes", "Shipping notes", "How we ship.",
             [Heading("<b>Washing</b>"), Paragraph("<script>alert(1)</script>"), Fact(SettingsFacts.ContactEmail, "Email")]));
 
         var again = (await host.SendAsync(new GetPageQuery(page.Id)))!;
@@ -42,7 +42,7 @@ public sealed class PageCommandTests(StorefrontPostgres postgres)
         var ex = await Assert.ThrowsAsync<ValidationException>(() => host.SendAsync(new CreatePageCommand(slug, "T", "D", [])));
 
         Assert.NotEmpty(ex.Errors);
-        Assert.Equal(8, (await host.SendAsync(new ListPagesQuery())).TotalCount);
+        Assert.Equal(10, (await host.SendAsync(new ListPagesQuery())).TotalCount); // content-pages-v2: ten seeded pages
     }
 
     [Fact]
@@ -130,16 +130,16 @@ public sealed class PageCommandTests(StorefrontPostgres postgres)
 
         var first = await host.SendAsync(new ListPagesQuery(Page: 1, PageSize: 3));
         var second = await host.SendAsync(new ListPagesQuery(Page: 2, PageSize: 3));
-        Assert.Equal(8, first.TotalCount);
-        Assert.Equal(3, first.TotalPages);
-        Assert.Equal(["contact", "delivery", "exchanges"], first.Items.Select(p => p.Slug).ToArray());
-        Assert.Equal(["made-in-pakistan", "our-story", "privacy"], second.Items.Select(p => p.Slug).ToArray());
+        Assert.Equal(10, first.TotalCount);
+        Assert.Equal(4, first.TotalPages);
+        Assert.Equal(["care-guide", "contact", "delivery"], first.Items.Select(p => p.Slug).ToArray());
+        Assert.Equal(["exchanges", "faq", "made-in-pakistan"], second.Items.Select(p => p.Slug).ToArray());
 
         var clamped = await host.SendAsync(new ListPagesQuery(Page: -4, PageSize: 5000));
         Assert.Equal((1, 100), (clamped.Page, clamped.PageSize));
 
         Assert.Equal(0, (await host.SendAsync(new ListPagesQuery(PageStatus.Published))).TotalCount);
-        Assert.Equal(5, (await host.SendAsync(new GetDraftSettingsQuery())).Pages.Single(p => p.Slug == "delivery").BlockCount);
+        Assert.Equal(18, (await host.SendAsync(new GetDraftSettingsQuery())).Pages.Single(p => p.Slug == "delivery").BlockCount); // the approved delivery page has 18 blocks
     }
 
     [Fact]
@@ -158,6 +158,6 @@ public sealed class PageCommandTests(StorefrontPostgres postgres)
         Assert.Equal(2, smallCount);
         Assert.Equal(smallCount, counter.Count);
         Assert.Equal(2, small.Items.Count);
-        Assert.Equal(8, large.Items.Count);
+        Assert.Equal(10, large.Items.Count);
     }
 }

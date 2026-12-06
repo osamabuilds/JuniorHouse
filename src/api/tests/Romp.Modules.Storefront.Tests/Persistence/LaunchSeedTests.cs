@@ -48,7 +48,7 @@ public sealed partial class LaunchSeedTests : IAsyncLifetime
     [GeneratedRegex(@"\['([a-z-]+)', '([A-Z][^']*)'\]")]
     private static partial Regex PageSlugs();
 
-    [GeneratedRegex(@"(?:text|label|title|description): '((?:[^'\\]|\\.)*)'")]
+    [GeneratedRegex(@"(?:text|label|title|description|caption): '((?:[^'\\]|\\.)*)'")]
     private static partial Regex Strings();
 
     [GeneratedRegex(@"^\s+'((?:[^'\\]|\\.)*)',\r?$", RegexOptions.Multiline)]
@@ -94,13 +94,13 @@ public sealed partial class LaunchSeedTests : IAsyncLifetime
 
     [Fact]
     [Trait("Spec", "ST-17")]
-    public async Task Seed_Pages_AreEightDraftsAndEveryQuotedFactIsFilled()
+    public async Task Seed_Pages_AreTenDraftsAndEveryQuotedFactIsFilled()
     {
         await using var context = await MigratedAsync();
 
         var pages = await context.Pages.OrderBy(p => p.Id).ToListAsync();
         Assert.Equal(
-            ["delivery", "exchanges", "size-guide", "our-story", "made-in-pakistan", "contact", "privacy", "terms"],
+            ["delivery", "exchanges", "size-guide", "our-story", "made-in-pakistan", "contact", "privacy", "terms", "faq", "care-guide"],
             pages.Select(p => p.Slug).ToArray());
         Assert.All(pages, p => Assert.Equal(PageStatus.Draft, p.Status));
 
@@ -134,7 +134,8 @@ public sealed partial class LaunchSeedTests : IAsyncLifetime
 
         var problems = SettingsValidator.Validate(content);
 
-        Assert.Equal(8, problems.Count);
+        // Ten footer links go to pages (the eight original ones and, since content-pages-v2, faq and care-guide), none of them published yet.
+        Assert.True(problems.Count == 10, string.Join(" | ", problems.Select(p => p.Message)));
         Assert.All(problems, p => Assert.Contains("does not exist or is not published", p.Message));
     }
 
@@ -166,7 +167,7 @@ public sealed partial class LaunchSeedTests : IAsyncLifetime
         var tsTexts = Strings().Matches(pagesTs).Select(m => Unescape(m.Groups[1].Value))
             .Concat(ListItems().Matches(pagesTs).Select(m => Unescape(m.Groups[1].Value)))
             .Where(t => t.Length > 0).ToHashSet();
-        var pages = await context.Pages.Include(p => p.Blocks).ThenInclude(b => b.Items).Where(p => p.Slug != "privacy" && p.Slug != "terms").ToListAsync();
+        var pages = await context.Pages.Include(p => p.Blocks).ThenInclude(b => b.Items).ToListAsync(); // privacy and terms carry the approved draft wording since content-pages-v2
         var seededTexts = pages.SelectMany(p => new[] { p.Title, p.MetaDescription })
             .Concat(pages.SelectMany(p => p.Blocks).SelectMany(b => new[] { b.Text, b.Label ?? string.Empty }))
             .Concat(pages.SelectMany(p => p.Blocks).SelectMany(b => b.Items).Select(i => i.Text))
@@ -196,7 +197,7 @@ public sealed partial class LaunchSeedTests : IAsyncLifetime
             await context.PopularSearches.Select(p => p.Text).ToListAsync(),
             ["wa.me"]);
 
-        // The preview shows drafts as live, so the document carries all eight pages (the seeded ones are drafts, tasks.md).
+        // The preview shows drafts as live, so the document carries all ten pages (the seeded ones are drafts, tasks.md).
         var generated = JsonNode.Parse(SiteDocumentBuilder.Build(content, 0, [], includeDraftPages: true))!;
         var fixturePath = Path.Combine(WebRoot(), "projects", "storefront", "src", "app", "shared", "data", "contract", "api-launch-document.json");
 
@@ -234,6 +235,7 @@ public sealed partial class LaunchSeedTests : IAsyncLifetime
         context.Pages.Add(page);
         await context.SaveChangesAsync();
 
-        Assert.Equal(9, page.Id);
+        // Ten pages are seeded (the eight original ones, then faq and care-guide from content-pages-v2), so the next one is the eleventh.
+        Assert.Equal(11, page.Id);
     }
 }

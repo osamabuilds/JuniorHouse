@@ -34,14 +34,15 @@ describe('PageContainer', () => {
   it('SC-13 renders one h1, a breadcrumb whose last item is not a link, and the page blocks', () => {
     const { el } = render({ slug: 'size-guide' });
     expect(el.querySelectorAll('h1').length).toBe(1);
-    expect(el.querySelector('h1')!.textContent).toBe('Size guide');
+    expect(el.querySelector('h1')!.textContent).toBe('Kids size guide, 1Y to 8Y'); // content-pages-v2 (CPV-1)
     const crumbs = el.querySelectorAll('nav[aria-label="Breadcrumb"] ol li');
     expect(crumbs.length).toBe(2);
     expect(crumbs[0].querySelector('a')!.getAttribute('href')).toBe('/');
     expect(crumbs[1].querySelector('a')).toBeNull();
     expect(crumbs[1].querySelector('[aria-current="page"]')).not.toBeNull();
     expect(el.querySelectorAll('ol li').length).toBeGreaterThan(2);
-    expect(el.querySelector('table')).toBeNull();
+    // The approved size guide carries the body-measurement table (content-pages-v2, CPV-1).
+    expect(el.querySelector('table')).not.toBeNull();
   });
 
   it('PR-13 a content page has the Help eyebrow, a Help menu beside the article with the current page marked, and a prose article', () => {
@@ -65,10 +66,10 @@ describe('PageContainer', () => {
   it('SC-13 sets the unique title, description, canonical path and the breadcrumb trail through the SEO service', () => {
     const { seo } = render({ slug: 'delivery' });
     expect(seo.set).toHaveBeenCalledWith(expect.objectContaining({
-      title: 'Delivery',
+      title: 'Delivery across Pakistan',
       path: '/delivery',
       siteName: 'Romp',
-      crumbs: [{ name: 'Home', path: '/' }, { name: 'Delivery', path: '/delivery' }],
+      crumbs: [{ name: 'Home', path: '/' }, { name: 'Delivery across Pakistan', path: '/delivery' }],
     }));
     expect((seo.set.mock.calls[0][0] as { noindex?: boolean }).noindex).toBeFalsy();
   });
@@ -159,6 +160,48 @@ describe('PageContainer', () => {
     const { init, el } = render({ notFoundRoute: true });
     expect(init.status).toBe(404);
     expect(el.querySelector('h1')).not.toBeNull();
+  });
+
+  describe('the approved faq and care-guide pages (content-pages-v2, CPV-6)', () => {
+    for (const [slug, title] of [['faq', 'Questions and answers'], ['care-guide', 'Caring for kids clothes']] as const) {
+      it(`${slug} renders one h1, no skipped heading level and a breadcrumb whose last item is not a link`, () => {
+        const { el } = render({ slug });
+
+        expect(el.querySelectorAll('h1').length).toBe(1);
+        expect(el.querySelector('h1')!.textContent).toBe(title);
+        const levels = [...el.querySelectorAll('h1,h2,h3')].map((h) => Number(h.tagName[1]));
+        levels.reduce((prev, cur) => { expect(cur - prev).toBeLessThanOrEqual(1); return cur; }, 0);
+        const crumbs = el.querySelectorAll('nav[aria-label="Breadcrumb"] ol li');
+        expect(crumbs.length).toBe(2);
+        expect(crumbs[1].querySelector('a')).toBeNull();
+      });
+
+      it(`${slug} sets its own title, description, canonical path and breadcrumb trail, and is indexable`, () => {
+        const { seo } = render({ slug });
+        const call = seo.set.mock.calls[0][0] as { title: string; description: string; path: string; crumbs: unknown; noindex?: boolean };
+
+        expect(call.title).toBe(title);
+        expect(call.description.length).toBeGreaterThan(0);
+        expect(call.description.length).toBeLessThanOrEqual(155);
+        expect(call.path).toBe('/' + slug);
+        expect(call.crumbs).toEqual([{ name: 'Home', path: '/' }, { name: title, path: '/' + slug }]);
+        expect(call.noindex).toBeFalsy();
+      });
+
+      it(`${slug} is in the Help menu beside the article`, () => {
+        const { el } = render({ slug });
+
+        expect(el.querySelector('nav.rp-sidenav[aria-label="Help"] a[aria-current="page"]')!.getAttribute('href')).toBe('/' + slug);
+      });
+    }
+
+    it('the two pages have different descriptions, so search results can tell them apart', () => {
+      const first = render({ slug: 'faq' }).seo.set.mock.calls[0][0] as { description: string };
+      TestBed.resetTestingModule();
+      const second = render({ slug: 'care-guide' }).seo.set.mock.calls[0][0] as { description: string };
+
+      expect(first.description).not.toBe(second.description);
+    });
   });
 
   describe('legal pages the business has not supplied yet (orders H5, NFR-16)', () => {

@@ -60,8 +60,10 @@ describe('siteSettings selectors', () => {
 
   it('PR-13 the help menu lists the published pages in order and leaves out drafts', () => {
     const links = selectHelpPages(state() as never);
-    expect(links.map((l) => l.label)).toContain('Delivery');
-    expect(links.find((l) => l.label === 'Delivery')?.href).toBe('/delivery');
+    // The menu shows each page's own title (content-pages-v2, CPV-1), and the two new pages sit in it.
+    expect(links.map((l) => l.label)).toContain('Delivery across Pakistan');
+    expect(links.find((l) => l.label === 'Delivery across Pakistan')?.href).toBe('/delivery');
+    expect(links.map((l) => l.label)).toEqual(expect.arrayContaining(['Questions and answers', 'Caring for kids clothes']));
     expect(links.map((l) => l.label)).not.toContain('Privacy');
   });
 
