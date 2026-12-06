@@ -44,6 +44,16 @@ describe('ContactFormComponent (spec S-3, ST-4, ST-15)', () => {
     expect(emitted[0]).toMatchObject({ lowStockThreshold: '3', brandName: 'Romp' });
   });
 
+  it('HERO-1 offers a line above the home hero heading with its hint, and reports an edit', () => {
+    const { root, emitted } = create();
+
+    expect(textContent(root)).toContain('Leave empty to hide the line');
+    expect(root.querySelector<HTMLInputElement>('#cf-eyebrow')!.maxLength).toBe(60);
+    typeInto(root, '#cf-eyebrow', 'Eid collection');
+
+    expect(emitted[0]).toMatchObject({ heroEyebrow: 'Eid collection', brandName: 'Romp' });
+  });
+
   it('LOOK-1 offers a featured product field with its hint, and reports an edit', () => {
     const { root, emitted } = create();
 

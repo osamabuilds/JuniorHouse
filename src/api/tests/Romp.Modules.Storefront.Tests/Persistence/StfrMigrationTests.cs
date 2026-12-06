@@ -45,7 +45,7 @@ public sealed class StfrMigrationTests : IAsyncLifetime
         Assert.Equal(["DRAFT", "PUBLISHED", "ARCHIVED"], await context.Set<PageStatusLookup>().OrderBy(l => l.Id).Select(l => l.Code).ToListAsync());
         Assert.Equal(["HEADING", "PARAGRAPH", "LIST", "TABLE", "CALLOUT", "FACT"], await context.Set<BlockTypeLookup>().OrderBy(l => l.Id).Select(l => l.Code).ToListAsync());
         Assert.Equal(
-            ["BRAND_NAME", "TAGLINE", "WHATSAPP", "EMAIL", "HOURS", "ANNOUNCEMENT", "ANNOUNCEMENT_ON", "LOW_STOCK_THRESHOLD", "FEATURED_PRODUCT"],
+            ["BRAND_NAME", "TAGLINE", "WHATSAPP", "EMAIL", "HOURS", "ANNOUNCEMENT", "ANNOUNCEMENT_ON", "LOW_STOCK_THRESHOLD", "FEATURED_PRODUCT", "HERO_EYEBROW"],
             await context.Set<SettingKeyLookup>().OrderBy(l => l.Id).Select(l => l.Code).ToListAsync());
         Assert.Equal(SettingsFacts.Keys, await context.Set<FactLookup>().OrderBy(l => l.Id).Select(l => l.Code).ToListAsync());
     }

@@ -20,6 +20,7 @@ The public, server-rendered shop window (Sprint 9, "Sell: browse"): navigation, 
 | [category-counts](category-counts/spec.md) | Public, paged, cached categories endpoint (counts and pictures) for the home page | NFR-01, SEO-01 | Implemented |
 | [low-stock-threshold](low-stock-threshold/spec.md) | Low-stock threshold as an admin setting, published with the other settings | NFR-01 | Implemented |
 | [shop-the-look](shop-the-look/spec.md) | Featured-product setting, a small public endpoint and the Shop the look card on the home hero | NFR-01, SEO-01 | Implemented |
+| [hero-eyebrow](hero-eyebrow/spec.md) | The small line above the home hero heading is a setting (empty hides it) | owner request | Implemented |
 | [design-v10-collections-search](design-v10-collections-search/spec.md) | Collections and Search pages brought in line with the v10.5 cards | NFR-01 | Implemented |
 | [design-v10-account-and-pages](design-v10-account-and-pages/spec.md) | Sign-in, result, track, 404 and wishlist pages brought in line with the v10.5 cards (step 7) | NFR-01 | Implemented |
 | [design-v10-bag-checkout](design-v10-bag-checkout/spec.md) | Bag and checkout: secure header, summary box, Place order wording (step 6) | NFR-01 | Implemented |

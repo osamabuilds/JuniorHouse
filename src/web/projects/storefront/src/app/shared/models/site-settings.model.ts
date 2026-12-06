@@ -93,6 +93,8 @@ export interface SiteSettings {
   readonly version: number;
   readonly brand: BrandSettings;
   readonly announcement: { readonly text: string; readonly enabled: boolean };
+  /** The small line above the home hero heading (hero-eyebrow); absent or empty hides it. */
+  readonly hero?: { readonly eyebrow: string };
   readonly navigation: readonly NavItem[];
   readonly ages: readonly AgeStep[];
   readonly footer: readonly FooterColumn[];

@@ -4,7 +4,7 @@ export type NavKind = 'Link' | 'Group' | 'CollectionList';
 export type LinkTargetKind = 'Path' | 'Page' | 'Collection' | 'Category' | 'External';
 export type PageStatus = 'Draft' | 'Published' | 'Archived';
 export type BlockType = 'Heading' | 'Paragraph' | 'List' | 'Table' | 'Callout' | 'Fact';
-export type SettingKey = 'BrandName' | 'Tagline' | 'Whatsapp' | 'Email' | 'Hours' | 'Announcement' | 'AnnouncementOn' | 'LowStockThreshold' | 'FeaturedProduct';
+export type SettingKey = 'BrandName' | 'Tagline' | 'Whatsapp' | 'Email' | 'Hours' | 'Announcement' | 'AnnouncementOn' | 'LowStockThreshold' | 'FeaturedProduct' | 'HeroEyebrow';
 
 export interface Target {
   readonly kind: LinkTargetKind;

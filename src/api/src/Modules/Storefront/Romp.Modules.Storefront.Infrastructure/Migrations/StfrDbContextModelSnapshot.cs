@@ -3243,6 +3243,15 @@ namespace Romp.Modules.Storefront.Infrastructure.Migrations
                             IsActive = true,
                             Name = "Featured product",
                             SortSeq = (short)9
+                        },
+                        new
+                        {
+                            Id = (short)10,
+                            Code = "HERO_EYEBROW",
+                            Description = "The small line above the home hero heading, for example Winter 2026 · Ages 1 to 8; empty hides it",
+                            IsActive = true,
+                            Name = "Hero eyebrow",
+                            SortSeq = (short)10
                         });
                 });
 

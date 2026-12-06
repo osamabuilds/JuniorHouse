@@ -7,6 +7,7 @@ public static class SettingsLimits
 {
     /// <summary>The most units the low-stock threshold setting accepts (LST-S2).</summary>
     public const int MaxLowStockUnits = 100;
+    public const int MaxHeroEyebrowLength = 60;
 
     public const int MaxNavDepth = 3;
     public const int MaxNavItems = 100;
@@ -75,6 +76,7 @@ public enum SettingKey : short
     AnnouncementOn = 7,
     LowStockThreshold = 8,
     FeaturedProduct = 9,
+    HeroEyebrow = 10,
 }
 
 /// <summary>One problem found while validating the draft: the field it belongs to and what to do about it (ST-4).</summary>

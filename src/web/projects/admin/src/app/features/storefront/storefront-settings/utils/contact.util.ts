@@ -13,6 +13,8 @@ export interface ContactValues {
   readonly lowStockThreshold: string;
   /** The product address Shop the look features, for example /girls/dresses/floral-summer-dress; empty hides the card (LOOK-1). */
   readonly featuredProduct: string;
+  /** The small line above the home hero heading, for example Winter 2026 · Ages 1 to 8; empty hides it (HERO-1). */
+  readonly heroEyebrow: string;
   readonly popularSearches: readonly string[];
 }
 
@@ -30,6 +32,7 @@ export function toContactValues(draft: DraftSettings | null): ContactValues {
     announcementOn: valueOf(items, 'AnnouncementOn') === 'true',
     lowStockThreshold: valueOf(items, 'LowStockThreshold'),
     featuredProduct: valueOf(items, 'FeaturedProduct'),
+    heroEyebrow: valueOf(items, 'HeroEyebrow'),
     popularSearches: draft?.popularSearches ?? [],
   };
 }
@@ -46,6 +49,7 @@ export function toSettingItems(values: ContactValues): SettingItem[] {
     { key: 'AnnouncementOn', value: values.announcementOn ? 'true' : 'false' },
     { key: 'LowStockThreshold', value: values.lowStockThreshold.trim() },
     { key: 'FeaturedProduct', value: values.featuredProduct.trim() },
+    { key: 'HeroEyebrow', value: values.heroEyebrow.trim() },
   ];
 }
 
