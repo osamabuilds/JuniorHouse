@@ -3,7 +3,10 @@
     <div class="rp-wrap">
       <div class="rp-lhead">
         <rp-breadcrumbs [crumbs]="crumbs()" />
-        <h1 class="rp-display-lg">{{ r.page.title }}</h1>
+        <h1 class="rp-display-lg">{{ copy()?.heading ?? r.page.title }}</h1>
+        @if (copy(); as c) {
+          <p class="rp-lead">{{ c.lead }}</p>
+        }
         <p class="rp-count-note">{{ r.page.total }} {{ r.page.total === 1 ? 'piece' : 'pieces' }}</p>
       </div>
     </div>

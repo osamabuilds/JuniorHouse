@@ -48,6 +48,17 @@ describe('CollectionsPageContainer', () => {
     levels.forEach((l, i) => i > 0 && expect(l - levels[i - 1]).toBeLessThanOrEqual(1));
   });
 
+  it('LC-1 shows the approved heading and lead, and the approved title and description (docs/content/listings.md)', () => {
+    const { el, doc } = render(ok(2));
+
+    expect(el.querySelector('h1')!.textContent).toBe('Collections');
+    expect(el.querySelector('.rp-lhead .rp-lead')!.textContent).toBe('Western wear by season, plus edits of pieces that belong together.');
+    expect(doc.title).toBe('Collections: Winter, Summer and more | Romp Kids');
+    expect(doc.head.querySelector('meta[name="description"]')!.getAttribute('content')).toBe(
+      'Shop Romp Kids collections by season and edit: winter layers, summer cotton and more western wear for ages 1 to 8, delivered across Pakistan.',
+    );
+  });
+
   it('COL-5 sets a unique title and description, a self-referencing canonical, and is indexable', () => {
     const { doc } = render(ok(2));
     expect(doc.title).toContain('Collections');

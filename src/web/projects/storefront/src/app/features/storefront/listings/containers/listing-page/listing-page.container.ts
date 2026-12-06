@@ -8,6 +8,7 @@ import { SeoService } from '../../../../../shared/seo/seo.service';
 import { BreadcrumbsComponent, Crumb } from '../../../navigation/components/breadcrumbs/breadcrumbs.component';
 import { selectBrand, selectTopLinks } from '../../../site-settings';
 import { ListingResult } from '../../models/listing.model';
+import { listingCopyFor, pagedTitle } from '../../utils/listing-copy';
 import { ListingFilter, ListingScope, ListingScopeKind, listingKey, parseFilter, scopePath, toCanonicalQuery, toQueryString } from '../../models/listing-query';
 import { ActiveFiltersComponent, FilterChip } from '../../components/active-filters/active-filters.component';
 import { EmptyStateComponent } from '../../components/empty-state/empty-state.component';
@@ -67,6 +68,8 @@ export class ListingPageContainer {
 
   protected readonly filter = computed(() => parseFilter(this.raw()));
   protected readonly path = computed(() => scopePath(this.scope()));
+  /** The approved title, description, heading and lead line of this page (listing-copy), or null to keep the generic wording. */
+  protected readonly copy = computed(() => listingCopyFor(this.path()));
   private readonly currentKey = computed(() => listingKey(this.scope(), this.filter()));
 
   /** The result for the request now on screen, or null while it loads. */
@@ -162,9 +165,11 @@ export class ListingPageContainer {
       // Paginated pages are self-canonical (Q-SEO-2); filter and sort variants point at the base listing (SEO-06). Empty results are not indexed (LST-5).
       const path = page.page > 1 ? `${this.path()}?page=${page.page}` : this.path();
       const saving = page.maxSavingPercent > 0 ? ` Up to ${page.maxSavingPercent}% off.` : '';
+      const copy = this.copy();
       this.seo.set({
-        title: page.page > 1 ? `${page.title}, page ${page.page}` : page.title,
-        description: `Shop ${page.title.toLowerCase()} at ${siteName}: ${page.total} ${page.total === 1 ? 'piece' : 'pieces'}.${saving}`,
+        title: copy ? pagedTitle(copy.title, page.page) : page.page > 1 ? `${page.title}, page ${page.page}` : page.title,
+        description: copy ? copy.description : `Shop ${page.title.toLowerCase()} at ${siteName}: ${page.total} ${page.total === 1 ? 'piece' : 'pieces'}.${saving}`,
+        fullTitle: copy !== null,
         path,
         siteName,
         crumbs: page.breadcrumbs.map((c, i, all) => ({ name: c.label, path: c.path ?? (i === all.length - 1 ? this.path() : '/') })),

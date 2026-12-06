@@ -13,6 +13,8 @@ export interface SeoInput {
   /** Path of the page, for example /delivery. The canonical is always the page itself. */
   readonly path: string;
   readonly siteName: string;
+  /** The title already ends with the site name (approved listing copy ends "| Romp Kids"): use it as it is. */
+  readonly fullTitle?: boolean;
   readonly crumbs: readonly Crumb[];
   readonly noindex?: boolean;
   /** With noindex: still let crawlers follow the links (search results, SRC-11). */
@@ -32,7 +34,7 @@ export class SeoService {
   private readonly site = inject(SITE_URL);
 
   set(input: SeoInput): void {
-    const title = `${input.title} | ${input.siteName}`;
+    const title = input.fullTitle ? input.title : `${input.title} | ${input.siteName}`;
     const url = this.absolute(input.path);
     this.titleService.setTitle(title);
     this.tag('name', 'description', input.description);
