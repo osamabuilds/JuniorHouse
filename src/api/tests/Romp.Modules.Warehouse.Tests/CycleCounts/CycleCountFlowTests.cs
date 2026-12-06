@@ -370,14 +370,29 @@ public sealed class CycleCountFlowTests(WarehousePostgres postgres)
         counter.Reset();
         var page = await host.SendAsync(new SearchCycleCountsQuery(Page: 1, PageSize: 100));
         var open = await host.SendAsync(new SearchCycleCountsQuery(CountStatuses.Open));
-        var ages = await host.SendAsync(new BinAgeQuery(PageSize: 100));
+        var ages = await AllBinAgesAsync(host);
 
         Assert.True(page.Items[0].Id > page.Items[^1].Id);
         Assert.All(open.Items, c => Assert.Equal("OPEN", c.StatusCode));
-        var counted = ages.Items.Single(a => a.BinId == bin.Id);
+        var counted = ages.Single(a => a.BinId == bin.Id);
         Assert.NotNull(counted.DaysSinceCounted);
-        Assert.True(ages.Items.Select(a => a.LastCountedAt is null ? 0 : 1).SequenceEqual(ages.Items.Select(a => a.LastCountedAt is null ? 0 : 1).OrderBy(x => x)), "never-counted bins come first");
-        Assert.True(ages.Items.Single(a => a.BinId == binTwo.Id).InOpenCount);
+        Assert.True(ages.Select(a => a.LastCountedAt is null ? 0 : 1).SequenceEqual(ages.Select(a => a.LastCountedAt is null ? 0 : 1).OrderBy(x => x)), "never-counted bins come first");
+        Assert.True(ages.Single(a => a.BinId == binTwo.Id).InOpenCount);
         await Assert.ThrowsAsync<ValidationException>(() => host.SendAsync(new SearchCycleCountsQuery(StatusId: 9)));
+    }
+
+    /// <summary>Every page of the bin-age list. The database is shared by every test of the run, so the bins this test made can sit past the first page; the order checks need the whole list.</summary>
+    private static async Task<IReadOnlyList<BinAgeDto>> AllBinAgesAsync(WarehouseHost host)
+    {
+        var all = new List<BinAgeDto>();
+        for (var page = 1; ; page++)
+        {
+            var result = await host.SendAsync(new BinAgeQuery(Page: page, PageSize: 100));
+            all.AddRange(result.Items);
+            if (result.Items.Count == 0 || all.Count >= result.TotalCount)
+            {
+                return all;
+            }
+        }
     }
 }
