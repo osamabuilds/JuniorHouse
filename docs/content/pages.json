@@ -1,0 +1,800 @@
+[
+  {
+    "slug": "delivery",
+    "title": "Delivery across Pakistan",
+    "description": "Where we deliver in Pakistan, how long it takes and what it costs. Cash on delivery on every order, with tracking from the day it ships.",
+    "status": "published",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "We deliver children's clothes across Pakistan. Every order is checked, folded and packed by hand before it leaves us, and you can pay in cash when it arrives."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Where we deliver, how long it takes and what it costs"
+      },
+      {
+        "type": "fact",
+        "key": "delivery.rules",
+        "label": "Delivery by city"
+      },
+      {
+        "type": "paragraph",
+        "text": "Times are counted in working days from the day your order is confirmed. Big cities are usually quickest; smaller towns can take a day or two longer, especially around Eid and public holidays."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Cash on delivery"
+      },
+      {
+        "type": "paragraph",
+        "text": "You can pay in cash on every order. After you order, we ask you to confirm it, so the parcel only travels when you really want it:"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Tap Confirm my order on the order page or in your confirmation email, or reply on WhatsApp if you chose WhatsApp updates.",
+          "If we have not heard from you, our team calls you to confirm.",
+          "Once confirmed, your order is packed and handed to the courier."
+        ]
+      },
+      {
+        "type": "callout",
+        "text": "Please keep the exact amount ready for the rider, and keep your phone on so they can reach you on the day."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Paying online"
+      },
+      {
+        "type": "paragraph",
+        "text": "Where they are shown at checkout, you can also pay online with JazzCash, Easypaisa or a debit or credit card. You complete the payment on the provider's secure page; we never see or store your card details."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Tracking your parcel"
+      },
+      {
+        "type": "paragraph",
+        "text": "When the courier collects your parcel, we send you its tracking number. You can follow it any time on Track your order, using your order number and the mobile number you ordered with, without signing in."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "If a delivery is missed"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the rider cannot reach you, the courier tries again, usually on the next working day. If a parcel cannot be delivered after a few tries, it comes back to us and the order is cancelled. Nothing is charged for a cash on delivery order that was not delivered."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Questions about a delivery"
+      },
+      {
+        "type": "paragraph",
+        "text": "Message us with your order number and we will find out for you."
+      },
+      {
+        "type": "fact",
+        "key": "contact.whatsapp",
+        "label": "WhatsApp"
+      },
+      {
+        "type": "fact",
+        "key": "contact.hours",
+        "label": "When we reply"
+      }
+    ]
+  },
+  {
+    "slug": "exchanges",
+    "title": "Exchanges and returns",
+    "description": "Wrong size? Exchange it easily. How Romp Kids exchanges work, how long you have, what we accept and how to start, step by step.",
+    "status": "published",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Children grow quickly, and a size that looked right online does not always fit on the day. If something is not right, we will help you put it right."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "How long you have"
+      },
+      {
+        "type": "fact",
+        "key": "exchange.window",
+        "label": "Exchange window"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "What we can accept"
+      },
+      {
+        "type": "fact",
+        "key": "exchange.conditions",
+        "label": "Conditions"
+      },
+      {
+        "type": "paragraph",
+        "text": "Please keep the tags on and the item unworn and unwashed while you try it, so it can be exchanged without question."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "How to exchange, step by step"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Message us on WhatsApp with your order number, the item and the size you would like instead.",
+          "We check the new size is in stock and tell you how to send the item back.",
+          "When we receive it, we check it and send out the new size."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "If the size you want is sold out"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the size you need is not in stock, we will tell you straight away and agree with you what to do next. You can also tap Notify me on the product page and we will email you once when that size is back."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Faulty or wrong item"
+      },
+      {
+        "type": "paragraph",
+        "text": "If something arrives damaged, faulty or not what you ordered, message us within the exchange window with a photo and your order number, and we will put it right first."
+      },
+      {
+        "type": "callout",
+        "text": "Not sure which size to choose next time? Our size guide explains how to measure in two minutes."
+      },
+      {
+        "type": "fact",
+        "key": "contact.whatsapp",
+        "label": "Start an exchange on WhatsApp"
+      }
+    ]
+  },
+  {
+    "slug": "size-guide",
+    "title": "Kids size guide, 1Y to 8Y",
+    "description": "How to measure your child and choose the right size from 1Y to 8Y, with typical heights by age and tips for jackets, jeans and dresses.",
+    "status": "published",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Our sizes run from 1Y to 8Y, named by age. Age is only a starting point: children of the same age can be very different sizes, so measuring takes the guesswork out."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "How to measure"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "Ask your child to stand straight and relaxed, in light clothing and without shoes.",
+          "Height: stand them against a wall and measure from the floor to the top of the head.",
+          "Chest: measure around the fullest part of the chest, just under the arms, keeping the tape level and snug but not tight.",
+          "Waist: measure around the natural waist, just above the tummy button."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Typical height by age"
+      },
+      {
+        "type": "paragraph",
+        "text": "As a rough guide, this is the usual height for each size. Every product page also has its own size chart; when the two differ, follow the product's chart."
+      },
+      {
+        "type": "table",
+        "caption": "Typical height for each size",
+        "headers": [
+          "Size",
+          "Usual height"
+        ],
+        "rows": [
+          [
+            "1Y",
+            "about 76 to 80 cm"
+          ],
+          [
+            "2Y",
+            "about 86 to 92 cm"
+          ],
+          [
+            "3Y",
+            "about 92 to 98 cm"
+          ],
+          [
+            "4Y",
+            "about 98 to 104 cm"
+          ],
+          [
+            "5Y",
+            "about 104 to 110 cm"
+          ],
+          [
+            "6Y",
+            "about 110 to 116 cm"
+          ],
+          [
+            "7Y",
+            "about 116 to 122 cm"
+          ],
+          [
+            "8Y",
+            "about 122 to 128 cm"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Between two sizes"
+      },
+      {
+        "type": "paragraph",
+        "text": "Choose the larger size. There is room to grow, and sleeves and hems are easy to turn up for a season."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Tips for each kind of piece"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "T-shirts and polos: choose their usual size for a neat fit, one up for a relaxed, oversized look.",
+          "Sweaters and hoodies: one size up leaves room for a T-shirt underneath in winter.",
+          "Jackets and puffers: go one size up if they will wear a sweater underneath on cold days.",
+          "Jeans, joggers and trousers: check the waist first, then length; legs can be rolled up.",
+          "Shorts: check the waist; most of ours have an elasticated or adjustable waist.",
+          "Dresses and frocks: check the chest; length changes little between sizes."
+        ]
+      },
+      {
+        "type": "callout",
+        "text": "Still unsure? Send us your child's height and chest measurement on WhatsApp and we will suggest a size."
+      },
+      {
+        "type": "fact",
+        "key": "contact.whatsapp",
+        "label": "Ask us about sizes"
+      }
+    ]
+  },
+  {
+    "slug": "our-story",
+    "title": "Our story",
+    "description": "Romp Kids makes western clothes for children aged 1 to 8 in Pakistan: comfortable, honest pieces built for play and made to be handed down.",
+    "status": "published",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Romp makes western clothes for children aged 1 to 8: T-shirts, sweaters, jackets, jeans, shorts and dresses for the way children really live. They run, climb, spin and sit on the floor, so their clothes should let them."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Comfortable first"
+      },
+      {
+        "type": "paragraph",
+        "text": "We start with soft cotton, fleece and denim, cut with room to move. Seams are finished so they do not rub, and waistbands are kind to growing tummies. If a piece is not comfortable, it does not make the collection."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Made to last, and to be handed down"
+      },
+      {
+        "type": "paragraph",
+        "text": "We keep our collections small and our colours calm, so pieces mix with each other and last beyond one season. Good clothes for children should be passed on to a younger brother, sister or cousin."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Honest and easy to shop"
+      },
+      {
+        "type": "paragraph",
+        "text": "Clear sizes by age, real measurements on every product, prices that include any discount, cash on delivery on every order and a real person to talk to on WhatsApp. That is how we would want to shop for our own children."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Made in Pakistan"
+      },
+      {
+        "type": "paragraph",
+        "text": "Our clothes are made in Pakistan and checked by our own team before they reach you. Read how on our Made in Pakistan page."
+      }
+    ]
+  },
+  {
+    "slug": "made-in-pakistan",
+    "title": "Made in Pakistan",
+    "description": "How Romp Kids clothes are made in Pakistan and checked before they reach you: from the factory floor to quality checks, labels and your door.",
+    "status": "published",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Every Romp piece is made in Pakistan, by makers who know cloth, and checked by our own team before it is offered to you."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "From the factory to your door"
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "items": [
+          "We design each piece and agree its fabric, sizes and colours with a maker we know.",
+          "When the clothes arrive, our quality team inspects them against the design, including checks made for children's safety.",
+          "Only pieces that pass are labelled with their size and barcode and put on our shelves.",
+          "When you order, your pieces are picked, checked again and packed by hand."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Fabric and care you can see"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every product page shows what the piece is made of and how to wash it, so you know exactly what your child will be wearing."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Small batches"
+      },
+      {
+        "type": "paragraph",
+        "text": "We make in small batches and add new pieces through the season. It means less waste, and that a favourite size may sell out; tap Notify me and we will tell you when it is back."
+      }
+    ]
+  },
+  {
+    "slug": "contact",
+    "title": "Contact us",
+    "description": "Talk to Romp Kids about an order, a size or an exchange. WhatsApp is quickest; email works too. Our hours and how to reach us.",
+    "status": "published",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "We are glad to help with an order, a size, an exchange or anything else. The quickest way to reach us is WhatsApp."
+      },
+      {
+        "type": "fact",
+        "key": "contact.whatsapp",
+        "label": "WhatsApp"
+      },
+      {
+        "type": "fact",
+        "key": "contact.email",
+        "label": "Email"
+      },
+      {
+        "type": "fact",
+        "key": "contact.hours",
+        "label": "When we reply"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "To help us answer quickly"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Your order number, if it is about an order (it starts with RM).",
+          "The mobile number you ordered with.",
+          "For sizes: your child's age, height and chest measurement.",
+          "For a faulty item: a photo."
+        ]
+      },
+      {
+        "type": "callout",
+        "text": "You can check where your order is at any time on Track your order, without signing in."
+      }
+    ]
+  },
+  {
+    "slug": "faq",
+    "title": "Questions and answers",
+    "description": "Answers about ordering kids clothes from Romp: cash on delivery, confirming your order, delivery times, tracking, sizes, exchanges and payments.",
+    "status": "published",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "The questions parents ask us most. If yours is not here, message us and we will answer."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Ordering"
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Do I need an account to order?"
+      },
+      {
+        "type": "paragraph",
+        "text": "No. You can check out as a guest with your name, mobile number and address. An account lets you see your orders and save addresses."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Why do I need to confirm a cash on delivery order?"
+      },
+      {
+        "type": "paragraph",
+        "text": "So the parcel only travels when you really want it. Tap Confirm my order on the order page or in your email, or reply on WhatsApp. If we have not heard from you, we call you. If we cannot reach you after two calls, the order is cancelled a day later and nothing is charged."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Can I change my order after placing it?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Message us as soon as possible with your order number. Before your order is packed we will tell you what we can change; if a change is not possible, we can cancel it so you can order again."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Payment"
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "How can I pay?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Cash on delivery is available on every order. Where shown at checkout, you can also pay online with JazzCash, Easypaisa or a debit or credit card, on the provider's secure page."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Do prices include discounts?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Yes. Sale prices already include the discount, and the amount you save is shown next to the price."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Delivery"
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "How long does delivery take, and what does it cost?"
+      },
+      {
+        "type": "paragraph",
+        "text": "It depends on your city; our Delivery page shows the times and charges for each one."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "How do I track my parcel?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Use Track your order with your order number and mobile number, or Track your parcel with the tracking number we send you."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "What if I miss the rider?"
+      },
+      {
+        "type": "paragraph",
+        "text": "The courier tries again, usually the next working day. Keep your phone on so they can reach you."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Sizes and exchanges"
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Which size should I choose?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Our sizes go from 1Y to 8Y. Measure your child's height and chest and compare with the size chart on the product page. Between two sizes, choose the larger one."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "Can I exchange a size?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Yes. Our Exchanges page explains how long you have and how to start; it takes one WhatsApp message."
+      },
+      {
+        "type": "heading",
+        "level": 3,
+        "text": "A size I want is sold out. Will it come back?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Often, yes. Tap Notify me under the sizes and we will email you once when it is back."
+      }
+    ]
+  },
+  {
+    "slug": "care-guide",
+    "title": "Caring for kids clothes",
+    "description": "How to wash and look after children's cotton T-shirts, sweaters, jeans and puffer jackets so they stay soft, keep their colour and last longer.",
+    "status": "published",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A little care keeps children's clothes soft, bright and ready to hand down. Always follow the care label first; these tips help in between."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Everyday washing"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Turn clothes inside out, especially prints and denim, to protect colours and graphics.",
+          "Wash in cool or lukewarm water with similar colours.",
+          "Close zips and fasten buttons so they do not catch other pieces.",
+          "Dry in the shade: strong sun fades colours quickly."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Piece by piece"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Cotton T-shirts and dresses: gentle wash, reshape while damp, iron on the reverse.",
+          "Sweaters and knits: wash cool on a gentle cycle and dry flat so they keep their shape.",
+          "Fleece and hoodies: avoid fabric softener, which flattens the fluff.",
+          "Jeans and denim: wash less often and inside out; the colour lasts longer.",
+          "Puffer jackets: spot clean small marks; when you wash, use a gentle cycle and dry fully before storing."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Stains"
+      },
+      {
+        "type": "paragraph",
+        "text": "Treat stains as soon as you can with cold water: hot water can set food and grass stains. Dab, do not rub, then wash as usual."
+      },
+      {
+        "type": "callout",
+        "text": "Every product page lists the fabric and how to wash that piece."
+      }
+    ]
+  },
+  {
+    "slug": "privacy",
+    "title": "Privacy",
+    "description": "How Romp Kids collects, uses and protects your personal information when you shop with us, and how to see or delete it.",
+    "status": "draft",
+    "blocks": [
+      {
+        "type": "callout",
+        "text": "Draft for legal review. Do not publish until a lawyer has checked it against current Pakistani law (including PECA 2016) and the bracketed details are filled in."
+      },
+      {
+        "type": "paragraph",
+        "text": "This page explains what personal information [Business legal name] (\"Romp\", \"we\") collects when you use romp.pk, why, and how you can see, change or delete it."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "What we collect"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "Order details: your name, mobile number, delivery address and email if you give it, and what you ordered.",
+          "Account details, if you create an account: your email and a password, which we store only in scrambled (hashed) form.",
+          "Messages: what you send us on WhatsApp or by email, and order updates we send you.",
+          "Payments: if you pay online, the payment provider handles your card or wallet details; we never see or store them.",
+          "How the site is used: basic technical information such as pages visited, kept to make the site work and improve it."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Why we use it"
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "items": [
+          "To deliver your order, confirm cash on delivery orders and keep you updated.",
+          "To handle exchanges, questions and complaints.",
+          "To send our newsletter, only if you ask for it; every newsletter has an unsubscribe link.",
+          "To keep the shop safe, for example to stop fraud and misuse."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Who we share it with"
+      },
+      {
+        "type": "paragraph",
+        "text": "Only with the people who help us run the shop: couriers (to deliver), payment providers (to take online payments) and messaging and email services (to send updates). We do not sell your information."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Children's information"
+      },
+      {
+        "type": "paragraph",
+        "text": "Our clothes are for children, but our customers are parents and adults. We do not knowingly collect information from children."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Your choices"
+      },
+      {
+        "type": "paragraph",
+        "text": "You can ask us to see, correct or delete your information at any time. Message us or email us, and we will reply within [number] working days."
+      },
+      {
+        "type": "fact",
+        "key": "contact.email",
+        "label": "Email"
+      },
+      {
+        "type": "fact",
+        "key": "contact.whatsapp",
+        "label": "WhatsApp"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Changes"
+      },
+      {
+        "type": "paragraph",
+        "text": "If we change this page, we will update the date below. Last updated: [date]."
+      }
+    ]
+  },
+  {
+    "slug": "terms",
+    "title": "Terms of sale",
+    "description": "The terms that apply when you buy from Romp Kids: orders, prices, payment, cash on delivery confirmation, delivery, exchanges and contact.",
+    "status": "draft",
+    "blocks": [
+      {
+        "type": "callout",
+        "text": "Draft for legal review. Do not publish until a lawyer has checked it and the bracketed details are filled in."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Who we are"
+      },
+      {
+        "type": "paragraph",
+        "text": "romp.pk is run by [Business legal name], [registered address], [registration or NTN number]."
+      },
+      {
+        "type": "fact",
+        "key": "contact.email",
+        "label": "Email"
+      },
+      {
+        "type": "fact",
+        "key": "contact.whatsapp",
+        "label": "WhatsApp"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Your order"
+      },
+      {
+        "type": "paragraph",
+        "text": "When you place an order you make an offer to buy. A cash on delivery order is accepted when it is confirmed (by you, or by us on a call); an online order is accepted when your payment is confirmed. We may cancel an order we cannot confirm, and tell you if we do."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Prices"
+      },
+      {
+        "type": "paragraph",
+        "text": "Prices are in Pakistani rupees (Rs.) and include any discount shown. Delivery charges are shown at checkout before you pay. The price you pay is the price shown when you place the order."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Payment"
+      },
+      {
+        "type": "paragraph",
+        "text": "You can pay in cash on delivery, or online where shown at checkout. Online payments are processed by our payment provider."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Delivery"
+      },
+      {
+        "type": "paragraph",
+        "text": "Delivery areas, times and charges are shown on our Delivery page. Times are estimates; we will tell you if there is a delay."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Exchanges and returns"
+      },
+      {
+        "type": "paragraph",
+        "text": "Our exchange policy, including how long you have and the conditions, is on our Exchanges page and applies to every order."
+      },
+      {
+        "type": "fact",
+        "key": "exchange.window",
+        "label": "Exchange window"
+      },
+      {
+        "type": "fact",
+        "key": "exchange.conditions",
+        "label": "Conditions"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "text": "Contact and complaints"
+      },
+      {
+        "type": "paragraph",
+        "text": "If something goes wrong, message us first and we will do our best to put it right. These terms are governed by the laws of Pakistan. Last updated: [date]."
+      }
+    ]
+  }
+]
