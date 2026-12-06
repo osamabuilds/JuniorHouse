@@ -148,6 +148,8 @@ internal sealed class StorefrontHost : IDisposable
         services.AddScoped<IOutboxMessageHandler<Romp.Modules.Warehouse.Contracts.StockPutawayConfirmedEvent>, StockPutawayConfirmedConsumer>();
         services.AddSingleton<IMemoryCache>(new MemoryCache(new MemoryCacheOptions()));
         services.AddSingleton<IPublishedDocumentCache, PublishedDocumentCache>();
+        services.AddScoped<Romp.BuildingBlocks.Persistence.Outbox.IOutboxMessageHandler<Romp.Modules.Storefront.Contracts.StorefrontSettingsPublishedEvent>, Romp.Modules.Storefront.Infrastructure.StorefrontSettings.SettingsPublishedCacheInvalidator>();
+        services.AddSingleton(new Romp.Modules.Storefront.Infrastructure.PublishedLowStock(Microsoft.Extensions.Options.Options.Create(new Romp.Modules.Storefront.Infrastructure.StorefrontOptions())));
         services.AddSingleton<Romp.Modules.Storefront.Application.Navigation.IMenuSettings, FakeMenuSettings>();
         services.AddSingleton<Romp.Modules.Storefront.Application.Listings.IListingSettings, FakeListingSettings>();
         services.AddSingleton<Romp.Modules.Storefront.Application.Search.ISearchSettings, FakeSearchSettings>();
@@ -190,6 +192,8 @@ internal sealed class StorefrontHost : IDisposable
     public IServiceProvider Services => _root;
 
     public IPublishedDocumentCache Cache => _root.GetRequiredService<IPublishedDocumentCache>();
+
+    public Romp.Modules.Storefront.Infrastructure.PublishedLowStock LowStock => _root.GetRequiredService<Romp.Modules.Storefront.Infrastructure.PublishedLowStock>();
 
     /// <summary>The operator verb <c>rebuild-storefront</c>, run against this host; returns its exit code and what it printed.</summary>
     public async Task<(int ExitCode, string Output)> RunOperatorRebuildAsync()

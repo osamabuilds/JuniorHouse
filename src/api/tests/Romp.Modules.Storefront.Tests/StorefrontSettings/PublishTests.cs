@@ -212,11 +212,30 @@ public sealed class PublishTests(StorefrontPostgres postgres)
         await host.SendAsync(new PublishSettingsCommand(await host.DraftVersionAsync(), "two"));
         Assert.Equal(1, (await host.SendAsync(new GetPublishedSettingsQuery()))!.VersionNo); // still the cached copy
 
-        await new SettingsPublishedCacheInvalidator(host.Cache).HandleAsync(new Romp.Modules.Storefront.Contracts.StorefrontSettingsPublishedEvent(2, "x"), default);
+        await host.DeliverAsync(1, new Romp.Modules.Storefront.Contracts.StorefrontSettingsPublishedEvent(2, "x"));
 
         var fresh = await host.SendAsync(new GetPublishedSettingsQuery());
         Assert.Equal(2, fresh!.VersionNo);
         Assert.Equal($"\"{(await host.QueryAsync(c => c.Snapshots.SingleAsync(s => s.IsCurrent))).DocumentHash}\"", fresh.ETag);
+    }
+
+    [Fact]
+    [Trait("Spec", "LST-S3")]
+    [Trait("Spec", "LST-S4")]
+    [Trait("Spec", "LST-S7")]
+    public async Task LowStockThreshold_GoesLiveOnPublish_NotOnSave()
+    {
+        using var host = await PublishableAsync(postgres);
+        Assert.Equal(5, host.LowStock.Threshold);
+
+        var draft = await host.SendAsync(new GetDraftSettingsQuery());
+        await host.SendAsync(new SaveContactSettingsCommand(draft.Version, [.. draft.Items.Where(i => i.Key != SettingKey.LowStockThreshold), new SettingItemDto(SettingKey.LowStockThreshold, "2")], draft.PopularSearches));
+        await host.DeliverAsync(1, new Romp.Modules.Storefront.Contracts.StorefrontSettingsPublishedEvent(0, "x"));
+        Assert.Equal(5, host.LowStock.Threshold); // saved, not published
+
+        await host.SendAsync(new PublishSettingsCommand(await host.DraftVersionAsync(), "low stock"));
+        await host.DeliverAsync(2, new Romp.Modules.Storefront.Contracts.StorefrontSettingsPublishedEvent(1, "x"));
+        Assert.Equal(2, host.LowStock.Threshold);
     }
 
     [Fact]

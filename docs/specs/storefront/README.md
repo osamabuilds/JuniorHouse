@@ -18,6 +18,7 @@ The public, server-rendered shop window (Sprint 9, "Sell: browse"): navigation, 
 | [design-v10-product-page](design-v10-product-page/spec.md) | Design v10.5 step 4: floating WhatsApp size help (low-stock dot and delivery estimate wait for settings) | NFR-01, NFR-17, NFR-19 | Partly implemented |
 | [design-v10-home](design-v10-home/spec.md) | Design v10.5 step 5: compact hero, trust strip, Shop by age, Shop by category, category shortcuts, New in toggle, sale edit, short audience tiles | NFR-01, NFR-17, NFR-19, SEO-01 | Partly implemented |
 | [category-counts](category-counts/spec.md) | Public, paged, cached categories endpoint (counts and pictures) for the home page | NFR-01, SEO-01 | Implemented |
+| [low-stock-threshold](low-stock-threshold/spec.md) | Low-stock threshold as an admin setting, published with the other settings | NFR-01 | Implemented |
 | [design-v10-copy-seo](design-v10-copy-seo/spec.md) | Design v10.5 step 8: Copy.md titles and descriptions where the app owns them (API and content-page copy wait) | SEO-04, NFR-19 | Partly implemented |
 | [chrome-redesign](chrome-redesign/spec.md) | Header and footer re-laid out to the 2026-10-24 design references (account, bag and newsletter stay deferred) | FR-01, NFR-17, NFR-19 | Implemented |
 | [pages-redesign](pages-redesign/spec.md) | Discount treatment, card size line, 404/410 pages and help-page layout to the PR #52 design system (cart, accounts, wishlist stay out) | FR-01, FR-02, FR-03, NFR-17, NFR-19, SEC-09, SEO-04 | Implemented (Lighthouse CI pending) |

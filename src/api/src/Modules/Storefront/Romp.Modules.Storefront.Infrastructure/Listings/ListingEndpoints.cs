@@ -13,11 +13,11 @@ using Romp.Modules.Storefront.Infrastructure.StorefrontSettings;
 
 namespace Romp.Modules.Storefront.Infrastructure.Listings;
 
-public sealed class ListingSettings(IOptions<StorefrontOptions> options) : IListingSettings
+public sealed class ListingSettings(IOptions<StorefrontOptions> options, PublishedLowStock lowStock) : IListingSettings
 {
     public int NewArrivalsDays => options.Value.NewArrivalsDays;
 
-    public int LowStockThreshold => options.Value.LowStockThreshold;
+    public int LowStockThreshold => lowStock.Threshold;
 }
 
 /// <summary>

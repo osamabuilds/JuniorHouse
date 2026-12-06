@@ -59,6 +59,16 @@ import { RowActionsComponent } from '../row-actions/row-actions.component';
       </label>
     </section>
 
+    <section class="card" aria-labelledby="cf-stock">
+      <h2 id="cf-stock">Stock wording</h2>
+      <div class="form-field">
+        <label for="cf-lowstock">Low-stock threshold</label>
+        <input id="cf-lowstock" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="cf-lowstock-hint" [value]="values().lowStockThreshold" (input)="edit({ lowStockThreshold: text($event) })" />
+        <small class="field-hint" id="cf-lowstock-hint">A size with this many units or fewer reads "Only a few left". Whole number, 0 to 100. Leave empty to use the shop default. It changes the wording only, never what can be bought.</small>
+        <app-field-errors [messages]="errors()['settings.LowStockThreshold'] ?? []" />
+      </div>
+    </section>
+
     <section class="card" aria-labelledby="cf-searches">
       <h2 id="cf-searches">Popular searches</h2>
       <p class="field-hint">The suggestions shown when a shopper opens search. Up to {{ max }}.</p>

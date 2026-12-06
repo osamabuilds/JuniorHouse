@@ -34,7 +34,8 @@ internal static class StorefrontLookupConfiguration
             (SettingKey.Email, "EMAIL", "Email address", null),
             (SettingKey.Hours, "HOURS", "Opening hours", null),
             (SettingKey.Announcement, "ANNOUNCEMENT", "Announcement text", "Shown in the bar above the header"),
-            (SettingKey.AnnouncementOn, "ANNOUNCEMENT_ON", "Announcement shown", "true or false"));
+            (SettingKey.AnnouncementOn, "ANNOUNCEMENT_ON", "Announcement shown", "true or false"),
+            (SettingKey.LowStockThreshold, "LOW_STOCK_THRESHOLD", "Low-stock threshold", "Whole units, 0 to 100; empty uses the shop default"));
 
         Configure<PageStatusLookup, PageStatus>(modelBuilder, "PAGE_STS_LKP",
             (PageStatus.Draft, "DRAFT", "Draft", "Being written; not on the shop"),

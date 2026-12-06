@@ -259,6 +259,9 @@ public static partial class SettingsValidator
                 case SettingKey.Announcement when item.Value.Length > 200:
                     problems.Add(new SettingsProblem(field, "Keep the announcement to 200 characters or fewer."));
                     break;
+                case SettingKey.LowStockThreshold when item.Value.Length > 0 && !(int.TryParse(item.Value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var units) && units <= SettingsLimits.MaxLowStockUnits):
+                    problems.Add(new SettingsProblem(field, $"Enter a whole number of units from 0 to {SettingsLimits.MaxLowStockUnits}, or leave it empty to use the shop default."));
+                    break;
                 case SettingKey.Tagline or SettingKey.Hours when item.Value.Length > 120:
                     problems.Add(new SettingsProblem(field, "Keep this to 120 characters or fewer."));
                     break;

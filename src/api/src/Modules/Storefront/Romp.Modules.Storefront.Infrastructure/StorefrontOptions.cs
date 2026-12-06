@@ -99,9 +99,9 @@ public sealed class StorefrontOptions
     public TimeSpan RecommendationGroupMaxAge { get; set; } = TimeSpan.FromDays(1);
 }
 
-public sealed class ReadModelSettings(IOptions<StorefrontOptions> options) : Application.PublishedCatalog.IReadModelSettings
+public sealed class ReadModelSettings(IOptions<StorefrontOptions> options, PublishedLowStock lowStock) : Application.PublishedCatalog.IReadModelSettings
 {
-    public int LowStockThreshold => options.Value.LowStockThreshold;
+    public int LowStockThreshold => lowStock.Threshold;
 
     public IReadOnlyList<int> ImageWidths => options.Value.ImageWidths;
 

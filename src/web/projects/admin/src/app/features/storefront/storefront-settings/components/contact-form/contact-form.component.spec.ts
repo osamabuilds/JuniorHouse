@@ -35,6 +35,15 @@ describe('ContactFormComponent (spec S-3, ST-4, ST-15)', () => {
     expect(emitted[0]).toMatchObject({ email: 'hello@example.com', brandName: 'Romp' });
   });
 
+  it('LST-S1 offers a low-stock threshold field, explains it, and reports an edit', () => {
+    const { root, emitted } = create();
+
+    expect(textContent(root)).toContain('Leave empty to use the shop default');
+    typeInto(root, '#cf-lowstock', '3');
+
+    expect(emitted[0]).toMatchObject({ lowStockThreshold: '3', brandName: 'Romp' });
+  });
+
   it('switches the announcement bar on with a checkbox', () => {
     const { root, emitted } = create();
 

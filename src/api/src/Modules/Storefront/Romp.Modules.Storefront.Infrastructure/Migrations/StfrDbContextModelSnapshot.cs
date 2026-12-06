@@ -3225,6 +3225,15 @@ namespace Romp.Modules.Storefront.Infrastructure.Migrations
                             IsActive = true,
                             Name = "Announcement shown",
                             SortSeq = (short)7
+                        },
+                        new
+                        {
+                            Id = (short)8,
+                            Code = "LOW_STOCK_THRESHOLD",
+                            Description = "Whole units, 0 to 100; empty uses the shop default",
+                            IsActive = true,
+                            Name = "Low-stock threshold",
+                            SortSeq = (short)8
                         });
                 });
 

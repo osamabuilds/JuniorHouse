@@ -5,6 +5,9 @@ namespace Romp.Modules.Storefront.Domain.StorefrontSettings;
 /// <summary>The caps from the plan's "Size limits" (one constant each, Q-ST-9).</summary>
 public static class SettingsLimits
 {
+    /// <summary>The most units the low-stock threshold setting accepts (LST-S2).</summary>
+    public const int MaxLowStockUnits = 100;
+
     public const int MaxNavDepth = 3;
     public const int MaxNavItems = 100;
     public const int MaxLabelLength = 40;
@@ -70,6 +73,7 @@ public enum SettingKey : short
     Hours = 5,
     Announcement = 6,
     AnnouncementOn = 7,
+    LowStockThreshold = 8,
 }
 
 /// <summary>One problem found while validating the draft: the field it belongs to and what to do about it (ST-4).</summary>
