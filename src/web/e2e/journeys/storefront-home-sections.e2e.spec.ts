@@ -45,6 +45,15 @@ test.describe('the home page', () => {
     expect(html).toContain('class="rp-quick"');
   });
 
+  test('FRD-4 FRD-5 the trust strip shows free delivery only when every charged city shares one amount', async ({ request }) => {
+    const settings = (await (await request.get('/api/storefront/settings')).json()) as { delivery?: { enabled: boolean; charge: number; freeOver?: number }[] };
+    const charged = (settings.delivery ?? []).filter((r) => r.enabled && r.charge > 0);
+    const amounts = new Set(charged.map((r) => r.freeOver));
+    const expected = charged.length > 0 && amounts.size === 1 && [...amounts][0] != null;
+    const html = await (await request.get('/')).text();
+    expect(html.includes('Free delivery over Rs.')).toBe(expected);
+  });
+
   test('HMS-6 the New in toggle switches the list in place and View all follows it; axe stays clean', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const group = page.getByRole('group', { name: 'Show new in for' });
