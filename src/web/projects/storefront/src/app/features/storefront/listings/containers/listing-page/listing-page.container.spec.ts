@@ -1,4 +1,5 @@
 import { RESPONSE_INIT } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { Store, provideState, provideStore } from '@ngrx/store';
@@ -67,6 +68,43 @@ function render(result: ListingResult, query: Record<string, string | string[]> 
   return { el: fixture.nativeElement as HTMLElement, get, fixture };
 }
 
+describe('ListingPageContainer approved copy (listing-copy)', () => {
+  const description = () => TestBed.inject(Meta).getTag('name="description"')?.content;
+
+  it('LC-2 /girls/dresses shows the approved heading and lead and sets the approved title and description', () => {
+    const { el } = render(ok([tile(1)]));
+
+    expect(el.querySelector('h1')!.textContent).toBe("Girls' dresses and frocks");
+    expect(el.querySelector('.rp-lhead .rp-lead')!.textContent).toContain('Soft cotton day dresses and party frocks for Eid, birthdays and weddings');
+    expect(TestBed.inject(Title).getTitle()).toBe("Girls' dresses and frocks, 1 to 8 years | Romp Kids");
+    expect(description()).toContain("Girls' dresses and frocks for ages 1 to 8");
+    expect(el.querySelectorAll('h1')).toHaveLength(1);
+  });
+
+  it('LC-4 /collections/winter/jackets follows the season pattern', () => {
+    const { el } = render(ok([tile(1)], { title: 'Winter Jackets' }), {}, undefined, { params: { code: 'winter', category: 'jackets' }, kind: 'collection' });
+
+    expect(el.querySelector('h1')!.textContent).toBe('Winter jackets');
+    expect(TestBed.inject(Title).getTitle()).toBe('Winter jackets for kids, 1 to 8 years | Romp Kids');
+    expect(description()).toBe("Kids' winter jackets for ages 1 to 8, for girls and boys: hooded puffers, quilted and denim jackets. Cash on delivery across Pakistan.");
+  });
+
+  it('LC-3 page two keeps its own title and canonical address', () => {
+    render(ok([tile(1)], { page: 2, totalPages: 3 }));
+
+    expect(TestBed.inject(Title).getTitle()).toBe("Girls' dresses and frocks, 1 to 8 years, page 2 | Romp Kids");
+  });
+
+  it('LC-5 a page with no approved copy keeps the generic wording and has no lead line', () => {
+    const { el } = render(ok([tile(1)], { title: 'New in' }), {}, undefined, { params: { gender: 'girls' }, kind: 'new-in' });
+
+    expect(el.querySelector('h1')!.textContent).toBe('New in');
+    expect(el.querySelector('.rp-lhead .rp-lead')).toBeNull();
+    expect(TestBed.inject(Title).getTitle()).toBe('New in | Romp');
+    expect(description()).toContain('Shop new in at Romp');
+  });
+});
+
 describe('ListingPageContainer season category', () => {
   const season = { params: { code: 'winter', category: 'jackets' }, kind: 'collection' };
   const crumbs = [{ label: 'Home', path: '/' }, { label: 'Collections', path: '/collections' }, { label: 'Winter', path: '/collections/winter' }, { label: 'Jackets', path: null }];
@@ -77,7 +115,8 @@ describe('ListingPageContainer season category', () => {
     const items = [...el.querySelectorAll('nav[aria-label="Breadcrumb"] li')].map((li) => li.textContent!.trim());
     expect(items).toEqual(['Home', 'Collections', 'Winter', 'Jackets']);
     expect(el.querySelector('nav[aria-label="Breadcrumb"] [aria-current="page"]')!.textContent).toContain('Jackets');
-    expect(el.querySelector('h1')!.textContent).toContain('Winter Jackets');
+    // The heading is the approved copy (listing-copy LC-4); the breadcrumb keeps the API's names.
+    expect(el.querySelector('h1')!.textContent).toContain('Winter jackets');
   });
 
   it('SLD-10 its filter form posts to the season category address', () => {
@@ -136,7 +175,7 @@ describe('ListingPageContainer', () => {
   it('LST-12 shows one h1, the breadcrumb, and the tiles as articles in a list', () => {
     const { el } = render(ok([tile(1), tile(2)]));
     expect(el.querySelectorAll('h1').length).toBe(1);
-    expect(el.querySelector('h1')!.textContent).toContain('Dresses');
+    expect(el.querySelector('h1')!.textContent).toContain('dresses and frocks'); // the approved heading (listing-copy LC-2)
     expect(el.querySelector('nav[aria-label="Breadcrumb"] [aria-current="page"]')!.textContent).toContain('Dresses');
     expect(el.querySelectorAll('ul.rp-grid > li > rp-product-tile article').length).toBe(2);
   });

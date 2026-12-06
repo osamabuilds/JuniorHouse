@@ -1,3 +1,4 @@
+export { COLLECTIONS_COPY } from './utils/listing-copy';
 export { provideListings } from './listings.providers';
 export { ActiveFiltersComponent, type FilterChip } from './components/active-filters/active-filters.component';
 export { EmptyStateComponent } from './components/empty-state/empty-state.component';

@@ -4,7 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { SeoService } from '../../../../../shared/seo/seo.service';
 import { NotFoundComponent } from '../../../../../shared/ui/not-found/not-found.component';
-import { EMPTY_FILTER, PaginationComponent } from '../../../listings';
+import { COLLECTIONS_COPY, EMPTY_FILTER, PaginationComponent } from '../../../listings';
 import { BreadcrumbsComponent, Crumb } from '../../../navigation/components/breadcrumbs/breadcrumbs.component';
 import { selectBrand, selectTopLinks } from '../../../site-settings';
 import { CollectionTileComponent } from '../../components/collection-tile/collection-tile.component';
@@ -29,6 +29,8 @@ export class CollectionsPageContainer {
   private readonly store = inject(Store);
   private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoService);
+  /** The approved heading, lead, title and description (listing-copy). */
+  protected readonly copy = COLLECTIONS_COPY;
   private readonly responseInit = inject(RESPONSE_INIT, { optional: true });
 
   private readonly query = toSignal(this.route.queryParamMap, { requireSync: true });
@@ -72,9 +74,10 @@ export class CollectionsPageContainer {
 
       if (this.responseInit) this.responseInit.status = 200;
       this.seo.set({
-        // Copy.md, Collections (title 48 and description 133 characters before the site name).
-        title: 'Collections: Winter, Summer and more',
-        description: 'Browse Romp Kids collections by season and edit, each with the pieces in it. Western wear for ages 1 to 8, delivered across Pakistan.',
+        // The approved copy (docs/content/listings.md, listing-copy LC-1): the title already ends with the site name.
+        title: this.copy.title,
+        description: this.copy.description,
+        fullTitle: true,
         path: data.page > 1 ? `${PATH}?page=${data.page}` : PATH,
         siteName,
         crumbs: [{ name: 'Collections', path: PATH }],
