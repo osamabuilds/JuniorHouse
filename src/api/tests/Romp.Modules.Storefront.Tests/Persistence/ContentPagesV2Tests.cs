@@ -34,7 +34,7 @@ public sealed class ContentPagesV2Tests : IAsyncLifetime
         }
 
         Assert.NotNull(directory);
-        return JsonDocument.Parse(File.ReadAllText(Path.Combine(directory.FullName, "docs", "content", "pages.json"))).RootElement.Clone();
+        return JsonElement.Parse(File.ReadAllText(Path.Combine(directory.FullName, "docs", "content", "pages.json")));
     }
 
     private static async Task<int> DraftVersionAsync(StfrDbContext context) =>
