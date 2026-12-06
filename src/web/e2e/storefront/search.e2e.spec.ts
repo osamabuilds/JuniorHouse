@@ -22,9 +22,12 @@ test.describe('status codes and safety (no data needed)', () => {
     const response = await page.goto('/search?q=qzxjvkw');
     expect(response!.status()).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('.rp-empty h2')).toContainText('Nothing found for “qzxjvkw”');
+    await expect(page.locator('.rp-empty h2')).toContainText('No results for “qzxjvkw”');
     await expect(page.locator('.rp-empty a').first()).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+    // design-v10-collections-search CS-4, CS-5: popular searches as chips and a New in row, so it is never a dead end.
+    await expect(page.locator('.rp-empty__chips a.rp-chip').first()).toBeVisible();
+    await expect(page.locator('section[aria-labelledby="search-new-h"] .rp-grid li').first()).toBeVisible();
   });
 
   test('SRC-11 the canonical is the search itself, never paging or filters', async ({ page }) => {

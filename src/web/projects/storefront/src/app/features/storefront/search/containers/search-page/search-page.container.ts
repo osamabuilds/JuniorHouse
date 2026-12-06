@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, RESPONSE_INIT, computed, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, RESPONSE_INIT, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -10,14 +10,16 @@ import {
   FilterChip,
   FilterBarComponent,
   ListingFilter,
+  ListingTile,
   PaginationComponent,
   ProductTileComponent,
   parseFilter,
   toCanonicalQuery,
   toQueryString,
 } from '../../../listings';
+import { ListingsApi } from '../../../listings/services/listings-api.service';
 import { Crumb, BreadcrumbsComponent } from '../../../navigation/components/breadcrumbs/breadcrumbs.component';
-import { selectBrand, selectTopLinks } from '../../../site-settings';
+import { selectBrand, selectPopularSearches, selectTopLinks } from '../../../site-settings';
 import { SearchResult } from '../../models/search.model';
 import { normaliseQuery, searchKey, searchUrl } from '../../models/search-query';
 import { SearchApi } from '../../services/search-api.service';
@@ -49,7 +51,12 @@ export class SearchPageContainer {
   private readonly queryMap = toSignal(this.route.queryParamMap, { requireSync: true });
 
   protected readonly brand = this.store.selectSignal(selectBrand);
+  private readonly listings = inject(ListingsApi);
+  /** A New in row under an empty result so the page is never a dead end (design SearchPage). Asked for only when it is needed. */
+  protected readonly newIn = signal<readonly ListingTile[]>([]);
+  private newInAsked = false;
   protected readonly links = this.store.selectSignal(selectTopLinks);
+  protected readonly popular = this.store.selectSignal(selectPopularSearches);
   private readonly key = this.store.selectSignal(selectSearchKey);
   private readonly stored = this.store.selectSignal(selectSearchResult);
 
@@ -127,6 +134,14 @@ export class SearchPageContainer {
   protected readonly clearAll = computed((): ListingFilter => ({ ...this.filter(), sizes: [], colours: [], age: null, priceMin: null, priceMax: null, page: 1 }));
 
   constructor() {
+    effect(() => {
+      const r = this.shown();
+      const empty = r?.status === 'ok' && r.page.tiles.length === 0 && this.chips().length === 0;
+      if (empty && !this.newInAsked) {
+        this.newInAsked = true;
+        this.listings.tiles({ kind: 'new-in' }, 4).subscribe((tiles) => this.newIn.set(tiles));
+      }
+    });
     effect(() => {
       // One spelling per search: unknown keys, odd order and untidy text redirect to the clean address (SEO-06).
       const canonical = `q=${this.query()}${toQueryString(this.filter()) ? `&${toQueryString(this.filter())}` : ''}`;

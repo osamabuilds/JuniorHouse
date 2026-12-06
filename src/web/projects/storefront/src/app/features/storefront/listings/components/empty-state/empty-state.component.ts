@@ -17,4 +17,6 @@ export class EmptyStateComponent {
   /** Words that replace the default heading and message (for example "Nothing found for ..." on a search). */
   readonly heading = input<string | null>(null);
   readonly message = input<string | null>(null);
+  /** Popular searches from the settings, shown as chips on a search with no results (design SearchPage). */
+  readonly popular = input<readonly string[]>([]);
 }

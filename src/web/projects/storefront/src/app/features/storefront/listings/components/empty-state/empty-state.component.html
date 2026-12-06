@@ -5,7 +5,18 @@
   <p class="rp-lead">
     @if (message(); as m) { {{ m }} } @else if (filtered()) { Try removing a filter, or start again. } @else { New pieces arrive often. Have a look at what is new, or another part of the shop. }
   </p>
+  @if (popular().length > 0) {
+    <h3 class="rp-eyebrow">Popular searches</h3>
+    <ul class="rp-empty__chips">
+      @for (term of popular(); track term) {
+        <li><a class="rp-chip" routerLink="/search" [queryParams]="{ q: term }">{{ term }}</a></li>
+      }
+    </ul>
+  }
   @if (suggestions().length > 0) {
+    @if (popular().length > 0) {
+      <h3 class="rp-eyebrow">Or browse</h3>
+    }
     <ul class="rp-empty__links">
       @for (s of suggestions(); track s.path) {
         <li><a class="rp-link" [routerLink]="s.path">{{ s.label }}</a></li>

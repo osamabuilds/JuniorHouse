@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { IconComponent } from '../../../../../shared/ui/icon/icon.component';
 import { CollectionTile } from '../../models/collections-page.model';
 
 const SIZES = '(min-width: 40rem) 50vw, 100vw';
@@ -11,7 +12,7 @@ const SIZES = '(min-width: 40rem) 50vw, 100vw';
  */
 @Component({
   selector: 'rp-collection-tile',
-  imports: [RouterLink],
+  imports: [RouterLink, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './collection-tile.component.html',
 })
