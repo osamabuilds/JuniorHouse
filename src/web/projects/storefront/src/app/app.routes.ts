@@ -58,9 +58,9 @@ export const routes: Routes = [
   },
   // Sign-in screens (accounts S9). Signed-in customers are sent on to their account; the screens are noindex (ACT-16).
   { path: 'cod/confirm', data: { shell: 'slim' }, providers: [provideCodConfirm()], loadComponent: () => import('./features/orders/cod-confirm/containers/cod-confirm-page/cod-confirm-page.container').then((m) => m.CodConfirmPageContainer) },
-  { path: 'checkout/pay', data: { shell: 'slim', mode: 'start' }, providers: [providePayments()], loadComponent: () => import('./features/orders/payments/containers/payment-page/payment-page.container').then((m) => m.PaymentPageContainer) },
-  { path: 'checkout/payment-return', data: { shell: 'slim', mode: 'return' }, providers: [providePayments()], loadComponent: () => import('./features/orders/payments/containers/payment-page/payment-page.container').then((m) => m.PaymentPageContainer) },
-  { path: 'checkout', data: { shell: 'slim' }, providers: [provideCheckout()], loadComponent: () => import('./features/orders/checkout/containers/checkout-page/checkout-page.container').then((m) => m.CheckoutPageContainer) },
+  { path: 'checkout/pay', data: { shell: 'slim', secure: true, mode: 'start' }, providers: [providePayments()], loadComponent: () => import('./features/orders/payments/containers/payment-page/payment-page.container').then((m) => m.PaymentPageContainer) },
+  { path: 'checkout/payment-return', data: { shell: 'slim', secure: true, mode: 'return' }, providers: [providePayments()], loadComponent: () => import('./features/orders/payments/containers/payment-page/payment-page.container').then((m) => m.PaymentPageContainer) },
+  { path: 'checkout', data: { shell: 'slim', secure: true }, providers: [provideCheckout()], loadComponent: () => import('./features/orders/checkout/containers/checkout-page/checkout-page.container').then((m) => m.CheckoutPageContainer) },
   { path: 'order-placed/:number', data: { shell: 'slim' }, providers: [provideCodConfirm()], loadComponent: () => import('./features/orders/confirmation/containers/order-placed-page/order-placed-page.container').then((m) => m.OrderPlacedPageContainer) },
   { path: 'track-order', providers: [provideOrderLookup()], loadComponent: () => import('./features/orders/order-lookup/containers/track-order-page/track-order-page.container').then((m) => m.TrackOrderPageContainer) },
   { path: 'track-parcel', loadComponent: () => import('./features/orders/order-lookup/containers/track-parcel-page/track-parcel-page.container').then((m) => m.TrackParcelPageContainer) },

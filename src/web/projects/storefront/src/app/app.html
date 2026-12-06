@@ -1,7 +1,13 @@
 <a class="rp-skip" href="#main">Skip to content</a>
 @if (slim()) {
   <header class="rp-header rp-header--slim">
-    <div class="rp-wrap"><a class="rp-logo" routerLink="/" aria-label="Romp, home">romp<i></i></a></div>
+    <div class="rp-wrap" [class.rp-header__secure]="secure()">
+      <a class="rp-logo" routerLink="/" aria-label="Romp, home">romp<i></i></a>
+      @if (secure()) {
+        <span class="rp-help">Secure checkout</span>
+        <a class="rp-link" routerLink="/cart">Back to bag</a>
+      }
+    </div>
   </header>
 } @else {
   <rp-announcement-bar />

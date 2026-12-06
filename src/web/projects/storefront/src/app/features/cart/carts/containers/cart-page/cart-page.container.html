@@ -48,10 +48,11 @@
             </li>
           }
         </ul>
+        <p class="rp-bag-continue"><a class="rp-link" routerLink="/new-in"><rp-icon name="arrow-left" />Continue shopping</a></p>
       </section>
 
       <aside class="rp-bag-summary" aria-label="Order summary">
-        <h2 class="rp-display-sm">Summary</h2>
+        <h2 class="rp-eyebrow">Order summary</h2>
         <rp-promo-code [appliedCode]="cart().discountCode" [error]="codeError()" [busy]="codeBusy()" (apply)="applyCode($event)" (remove)="removeCode()" />
         <rp-cart-summary
           [subtotal]="cart().subtotal"
