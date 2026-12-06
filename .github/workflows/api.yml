@@ -26,9 +26,16 @@ env:
   IT: Romp.Api.IntegrationTests
 
 jobs:
-  # Every test project except the API integration tests, plus the vulnerable-package check.
+  # Every test project except the API integration tests, split over three machines so no runner is overloaded
+  # (an overloaded runner made the Argon2 timing test exceed its band). Projects are dealt out by position in a
+  # sorted list, so every project lands on exactly one machine. Group 0 also runs the vulnerable-package check.
   build-test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2]
+    name: build-test (${{ matrix.group }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -41,11 +48,23 @@ jobs:
           restore-keys: nuget-${{ runner.os }}-
       - run: dotnet restore Romp.slnx
       - run: dotnet build Romp.slnx --no-restore -c Release
-      - name: Unit and module tests (integration tests run in the shards below)
-        run: dotnet test Romp.slnx --no-build -c Release --filter "FullyQualifiedName!~${IT}."
+      - name: Unit and module tests, group ${{ matrix.group }} of 3 (integration tests run in the shards below)
+        run: |
+          # Every test project in the solution must live in tests/, or it would be missed below.
+          grep -oE 'Path="[^"]*Tests[^"]*\.csproj"' Romp.slnx | sed 's/Path=//;s/"//g' | sort > "$RUNNER_TEMP/sln.txt"
+          ls tests/*/*.csproj | sort > "$RUNNER_TEMP/dir.txt"
+          if ! diff "$RUNNER_TEMP/sln.txt" "$RUNNER_TEMP/dir.txt"; then echo "::error::a test project is outside tests/ or not in the solution"; exit 1; fi
+          mapfile -t all < <(grep -v "/${IT}/" "$RUNNER_TEMP/dir.txt")
+          mine=(); for i in "${!all[@]}"; do if (( i % 3 == ${{ matrix.group }} )); then mine+=("${all[$i]}"); fi; done
+          echo "This machine runs ${#mine[@]} of ${#all[@]} test projects:"; printf '  %s\n' "${mine[@]}"
+          pids=(); for p in "${mine[@]}"; do dotnet test "$p" --no-build -c Release & pids+=($!); done
+          failed=0; for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+          exit $failed
+
 
       # SEC-23: fail on critical-severity vulnerable NuGet packages.
       - name: Vulnerable package check
+        if: matrix.group == 0
         run: |
           dotnet list Romp.slnx package --vulnerable --include-transitive | tee vulnerable.txt
           if grep -q "Critical" vulnerable.txt; then
