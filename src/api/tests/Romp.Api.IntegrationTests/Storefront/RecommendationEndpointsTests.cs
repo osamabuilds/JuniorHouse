@@ -70,7 +70,8 @@ public sealed class RecommendationEndpointsTests(ProductionApiFixture api)
         var body = JsonElement.Parse(await response.Content.ReadAsStringAsync());
         var similar = body.GetProperty("similar").EnumerateArray().ToList();
         Assert.Equal(JsonValueKind.Array, body.GetProperty("trending").ValueKind);
-        Assert.InRange(similar.Count, 1, 4);
+        // The row size is a setting, 4 to 12 with a default of 8 (SCRUM-218, recommendations spec), so a row holds up to eight cards.
+        Assert.InRange(similar.Count, 1, 8);
         Assert.All(similar, card =>
         {
             Assert.NotEqual(path, card.GetProperty("path").GetString());
