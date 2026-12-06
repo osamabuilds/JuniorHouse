@@ -147,7 +147,7 @@ public sealed class OutcomeHandlerTests
         var messages = await host.WithDbAsync(db => db.Set<OutboxMessage>().AsNoTracking()
             .Where(m => m.EventType.StartsWith("QcBatch")).OrderBy(m => m.Id).ToListAsync());
         Assert.Equal(["QcBatchAcceptedEvent", "QcBatchRejectedEvent", "QcBatchReworkRequestedEvent"], messages.Select(m => m.EventType).ToArray());
-        var subIds = messages.Select(m => JsonDocument.Parse(m.Payload).RootElement.GetProperty("SubBatchId").GetInt64()).ToArray();
+        var subIds = messages.Select(m => JsonElement.Parse(m.Payload).GetProperty("SubBatchId").GetInt64()).ToArray();
         Assert.Equal(result.SubBatches.Select(s => s.Id).ToArray(), subIds);
         Assert.All(messages, m => Assert.Equal(batchId, m.AggregateId));
     }

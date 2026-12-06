@@ -126,7 +126,7 @@ public sealed class ReserveStockTests(WarehousePostgres postgres)
 
         await using var db = postgres.NewContext();
         var events = db.Set<OutboxMessage>().Where(m => m.EventType == "StockLevelChangedEvent").AsEnumerable()
-            .Where(m => m.Payload.Contains(a.Sku, StringComparison.Ordinal)).OrderBy(m => m.Id).Select(m => System.Text.Json.JsonDocument.Parse(m.Payload).RootElement).ToList();
+            .Where(m => m.Payload.Contains(a.Sku, StringComparison.Ordinal)).OrderBy(m => m.Id).Select(m => System.Text.Json.JsonElement.Parse(m.Payload)).ToList();
         Assert.Equal(3, events.Count); // the putaway, the reserve, the release
         Assert.Equal([10, 7, 10], events.Select(e => e.GetProperty("Available").GetInt32()));
         Assert.Equal([10, 10, 10], events.Select(e => e.GetProperty("OnHand").GetInt32()));

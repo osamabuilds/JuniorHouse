@@ -56,7 +56,7 @@ public sealed class DemoStorefrontSeederTests(ProductionApiFixture api)
         // The winter jackets page: all three pieces are there, the sold-out one comes last and says so.
         var response = await api.Client.GetAsync("/api/storefront/listings?scope=collection&collection=winter&category=jackets");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        var page = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+        var page = JsonElement.Parse(await response.Content.ReadAsStringAsync());
         var tiles = page.GetProperty("tiles").EnumerateArray().ToList();
         Assert.Equal(PiecesPerCategory, tiles.Count);
         var soldOut = tiles.Select(t => t.TryGetProperty("soldOut", out var s) && s.GetBoolean()).ToList();

@@ -22,7 +22,7 @@ public sealed class EventPayloadTests
 
         var created = Outbox(provider).Single(m => m.EventType == "PoCreatedEvent");
 
-        Assert.Equal(po.Id, JsonDocument.Parse(created.Payload).RootElement.GetProperty("PoId").GetInt64()); // was 0 in Sprint 2
+        Assert.Equal(po.Id, JsonElement.Parse(created.Payload).GetProperty("PoId").GetInt64()); // was 0 in Sprint 2
         Assert.Equal(po.Id, created.AggregateId); // per-aggregate ordering key is now set
         Assert.Equal("PurchaseOrder", created.AggregateType);
     }
@@ -47,8 +47,8 @@ public sealed class EventPayloadTests
         await sender.Send(new AcknowledgePurchaseOrderCommand(po.Id));
         await sender.Send(new CancelPurchaseOrderCommand(po.Id, 6));
 
-        var sent = JsonDocument.Parse(Outbox(provider).Single(m => m.EventType == "PoSentToVendorEvent").Payload).RootElement;
-        var cancelled = JsonDocument.Parse(Outbox(provider).Single(m => m.EventType == "PoCancelledEvent").Payload).RootElement;
+        var sent = JsonElement.Parse(Outbox(provider).Single(m => m.EventType == "PoSentToVendorEvent").Payload);
+        var cancelled = JsonElement.Parse(Outbox(provider).Single(m => m.EventType == "PoCancelledEvent").Payload);
 
         // v1 fields keep their names and meaning...
         Assert.Equal(po.PoNo, sent.GetProperty("PoNo").GetString());
@@ -72,7 +72,7 @@ public sealed class EventPayloadTests
             null, null, po.PaymentTermId, po.AdvancePercent, po.FabricResponsibilityId, po.Lines));
 
         var message = Outbox(provider).Single(m => m.EventType == "PoRevisionPutInForceEvent");
-        var payload = JsonDocument.Parse(message.Payload).RootElement;
+        var payload = JsonElement.Parse(message.Payload);
 
         Assert.NotEqual(Guid.Empty, payload.GetProperty("EventId").GetGuid());
         Assert.Equal("PoRevisionPutInForceEvent", payload.GetProperty("EventType").GetString());

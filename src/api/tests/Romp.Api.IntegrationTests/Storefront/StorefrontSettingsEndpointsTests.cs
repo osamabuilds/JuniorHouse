@@ -130,7 +130,7 @@ public sealed class StorefrontSettingsEndpointsTests(ProductionApiFixture api)
         Assert.Equal(HttpStatusCode.OK, settings.StatusCode);
         var etag = settings.Headers.ETag!.Tag;
         Assert.Equal("public, max-age=60", settings.Headers.CacheControl!.ToString());
-        Assert.Equal("Romp", JsonDocument.Parse(await settings.Content.ReadAsStringAsync()).RootElement.GetProperty("brand").GetProperty("name").GetString());
+        Assert.Equal("Romp", JsonElement.Parse(await settings.Content.ReadAsStringAsync()).GetProperty("brand").GetProperty("name").GetString());
 
         var conditional = new HttpRequestMessage(HttpMethod.Get, "/api/storefront/settings");
         conditional.Headers.TryAddWithoutValidation("If-None-Match", etag);
@@ -138,6 +138,6 @@ public sealed class StorefrontSettingsEndpointsTests(ProductionApiFixture api)
 
         var delivery = await api.Client.GetAsync("/api/storefront/pages/delivery");
         Assert.Equal(HttpStatusCode.OK, delivery.StatusCode);
-        Assert.Equal("delivery", JsonDocument.Parse(await delivery.Content.ReadAsStringAsync()).RootElement.GetProperty("slug").GetString());
+        Assert.Equal("delivery", JsonElement.Parse(await delivery.Content.ReadAsStringAsync()).GetProperty("slug").GetString());
     }
 }

@@ -31,7 +31,7 @@ public sealed class SearchEndpointsTests(ProductionApiFixture api)
         var (status, body, cache) = await GetAsync($"{Search}?q=qzxjvk");
 
         Assert.Equal(HttpStatusCode.OK, status);
-        var json = JsonDocument.Parse(body).RootElement;
+        var json = JsonElement.Parse(body);
         Assert.Equal(0, json.GetProperty("total").GetInt32());
         Assert.Equal(JsonValueKind.Array, json.GetProperty("tiles").ValueKind);
         Assert.Equal("qzxjvk", json.GetProperty("query").GetString());
@@ -62,7 +62,7 @@ public sealed class SearchEndpointsTests(ProductionApiFixture api)
         var (status, body, _) = await GetAsync($"{Search}?q={new string('a', 6000)}");
 
         Assert.Equal(HttpStatusCode.OK, status);
-        Assert.True(JsonDocument.Parse(body).RootElement.GetProperty("query").GetString()!.Length <= 100);
+        Assert.True(JsonElement.Parse(body).GetProperty("query").GetString()!.Length <= 100);
     }
 
     [Theory]
@@ -86,7 +86,7 @@ public sealed class SearchEndpointsTests(ProductionApiFixture api)
         var (status, body, _) = await GetAsync($"{Search}/suggest?q=");
 
         Assert.Equal(HttpStatusCode.OK, status);
-        Assert.Equal(JsonValueKind.Array, JsonDocument.Parse(body).RootElement.GetProperty("items").ValueKind);
+        Assert.Equal(JsonValueKind.Array, JsonElement.Parse(body).GetProperty("items").ValueKind);
     }
 
     [Theory]

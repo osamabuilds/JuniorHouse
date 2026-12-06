@@ -46,7 +46,7 @@ public sealed class RecommendationEndpointsTests(ProductionApiFixture api)
         }
 
         var listing = await api.Client.GetAsync("/api/storefront/listings?scope=collection&collection=winter&category=jackets");
-        var page = JsonDocument.Parse(await listing.Content.ReadAsStringAsync()).RootElement;
+        var page = JsonElement.Parse(await listing.Content.ReadAsStringAsync());
         return page.GetProperty("tiles").EnumerateArray().First().GetProperty("path").GetString()!;
     }
 
@@ -67,7 +67,7 @@ public sealed class RecommendationEndpointsTests(ProductionApiFixture api)
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal("no-cache", response.Headers.CacheControl?.ToString());
-        var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement;
+        var body = JsonElement.Parse(await response.Content.ReadAsStringAsync());
         var similar = body.GetProperty("similar").EnumerateArray().ToList();
         Assert.Equal(JsonValueKind.Array, body.GetProperty("trending").ValueKind);
         Assert.InRange(similar.Count, 1, 4);
@@ -109,7 +109,7 @@ public sealed class RecommendationEndpointsTests(ProductionApiFixture api)
     public async Task AnEvent_IsCounted_AndNeedsNoSignIn()
     {
         var path = await SeededProductPathAsync();
-        var page = JsonDocument.Parse(await (await api.Client.GetAsync($"{Url}?path={Uri.EscapeDataString(path)}")).Content.ReadAsStringAsync()).RootElement;
+        var page = JsonElement.Parse(await (await api.Client.GetAsync($"{Url}?path={Uri.EscapeDataString(path)}")).Content.ReadAsStringAsync());
         var productId = page.GetProperty("similar").EnumerateArray().First().GetProperty("productId").GetInt64();
 
         var response = await api.Client.PostAsJsonAsync($"{Url}/events", new { row = "SIMILAR", productId, action = "click" });
