@@ -11,6 +11,8 @@ export interface ContactValues {
   readonly announcementOn: boolean;
   /** Whole units as typed; empty means the shop default (LST-S1). */
   readonly lowStockThreshold: string;
+  /** The product address Shop the look features, for example /girls/dresses/floral-summer-dress; empty hides the card (LOOK-1). */
+  readonly featuredProduct: string;
   readonly popularSearches: readonly string[];
 }
 
@@ -27,6 +29,7 @@ export function toContactValues(draft: DraftSettings | null): ContactValues {
     announcement: valueOf(items, 'Announcement'),
     announcementOn: valueOf(items, 'AnnouncementOn') === 'true',
     lowStockThreshold: valueOf(items, 'LowStockThreshold'),
+    featuredProduct: valueOf(items, 'FeaturedProduct'),
     popularSearches: draft?.popularSearches ?? [],
   };
 }
@@ -42,6 +45,7 @@ export function toSettingItems(values: ContactValues): SettingItem[] {
     { key: 'Announcement', value: values.announcement.trim() },
     { key: 'AnnouncementOn', value: values.announcementOn ? 'true' : 'false' },
     { key: 'LowStockThreshold', value: values.lowStockThreshold.trim() },
+    { key: 'FeaturedProduct', value: values.featuredProduct.trim() },
   ];
 }
 

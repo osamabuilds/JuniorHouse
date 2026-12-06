@@ -15,6 +15,12 @@ describe('contact values (spec ST-4, S-3)', () => {
     expect(toSettingItems({ ...values, lowStockThreshold: ' 4 ' }).find((i) => i.key === 'LowStockThreshold')?.value).toBe('4');
   });
 
+  it('LOOK-1 sends the featured product address trimmed, empty when unset', () => {
+    const values = toContactValues(draftSettings());
+    expect(values.featuredProduct).toBe('');
+    expect(toSettingItems({ ...values, featuredProduct: ' /girls/dresses/floral-summer-dress ' }).find((i) => i.key === 'FeaturedProduct')?.value).toBe('/girls/dresses/floral-summer-dress');
+  });
+
   it('starts empty before the draft has loaded', () => {
     expect(toContactValues(null)).toMatchObject({ brandName: '', popularSearches: [] });
   });
@@ -22,7 +28,7 @@ describe('contact values (spec ST-4, S-3)', () => {
   it('sends every setting, so clearing a field clears it on the shop', () => {
     const items = toSettingItems({ ...toContactValues(draftSettings()), email: '', announcementOn: true, whatsapp: '+92 331 5613217 ' });
 
-    expect(items.map((i) => i.key)).toEqual(['BrandName', 'Tagline', 'Whatsapp', 'Email', 'Hours', 'Announcement', 'AnnouncementOn', 'LowStockThreshold']);
+    expect(items.map((i) => i.key)).toEqual(['BrandName', 'Tagline', 'Whatsapp', 'Email', 'Hours', 'Announcement', 'AnnouncementOn', 'LowStockThreshold', 'FeaturedProduct']);
     expect(items.find((i) => i.key === 'Email')?.value).toBe('');
     expect(items.find((i) => i.key === 'AnnouncementOn')?.value).toBe('true');
     expect(items.find((i) => i.key === 'Whatsapp')?.value).toBe('+923315613217');

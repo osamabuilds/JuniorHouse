@@ -258,6 +258,7 @@ GET,/api/discounts/{id:long},discounts.manage
 PUT,/api/discounts/{id:long},discounts.manage
 PUT,/api/discounts/{id:long}/active,discounts.manage
 GET,/api/storefront/categories,anonymous
+GET,/api/storefront/featured-look,anonymous
 GET,/api/storefront/collections,anonymous
 GET,/api/storefront/home,anonymous
 GET,/api/storefront/listings/,anonymous

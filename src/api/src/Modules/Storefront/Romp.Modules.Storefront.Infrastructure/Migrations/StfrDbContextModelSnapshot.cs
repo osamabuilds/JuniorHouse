@@ -3234,6 +3234,15 @@ namespace Romp.Modules.Storefront.Infrastructure.Migrations
                             IsActive = true,
                             Name = "Low-stock threshold",
                             SortSeq = (short)8
+                        },
+                        new
+                        {
+                            Id = (short)9,
+                            Code = "FEATURED_PRODUCT",
+                            Description = "The product address for Shop the look, for example /girls/dresses/floral-summer-dress; empty hides the card",
+                            IsActive = true,
+                            Name = "Featured product",
+                            SortSeq = (short)9
                         });
                 });
 

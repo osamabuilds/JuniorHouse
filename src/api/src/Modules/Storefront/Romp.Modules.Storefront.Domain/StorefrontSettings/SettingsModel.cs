@@ -74,6 +74,7 @@ public enum SettingKey : short
     Announcement = 6,
     AnnouncementOn = 7,
     LowStockThreshold = 8,
+    FeaturedProduct = 9,
 }
 
 /// <summary>One problem found while validating the draft: the field it belongs to and what to do about it (ST-4).</summary>

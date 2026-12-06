@@ -42,6 +42,14 @@ public static class NavigationEndpoints
             return Results.Ok(await sender.Send(new GetCategoryCountsQuery(gender, page, pageSize), cancellationToken));
         });
 
+        // The product Shop the look features (docs/specs/storefront/shop-the-look, LOOK-3, LOOK-7): one tile, or nothing.
+        group.MapGet("/featured-look", async (HttpContext http, ISender sender, CancellationToken cancellationToken) =>
+        {
+            http.Response.Headers[HeaderNames.CacheControl] = "public, max-age=60";
+            var tile = await sender.Send(new Application.Navigation.GetFeaturedLookQuery(), cancellationToken);
+            return tile is null ? Results.NoContent() : Results.Ok(tile);
+        });
+
         group.MapGet("/menu", async (HttpContext http, ISender sender, CancellationToken cancellationToken) =>
         {
             http.Response.Headers[HeaderNames.CacheControl] = "public, max-age=60";

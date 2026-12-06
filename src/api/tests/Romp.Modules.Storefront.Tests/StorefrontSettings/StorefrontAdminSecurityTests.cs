@@ -137,7 +137,7 @@ public sealed class StorefrontAdminSecurityTests
 
         var routes = Routes(app, StorefrontSettingsEndpoints.PublicPrefix);
 
-        Assert.Equal(16, routes.Count); // settings and pages, menu, collections, home, categories (design-v10 category-counts), listings (3), search (3), product page, product cards, recommendations and its event counter
+        Assert.Equal(17, routes.Count); // settings and pages, menu, collections, home, categories (design-v10 category-counts), featured look (shop-the-look), listings (3), search (3), product page, product cards, recommendations and its event counter
         Assert.All(routes.Where(r => !r.Path.EndsWith("/recommendations/events", StringComparison.Ordinal)), r => Assert.Equal("GET", r.Method)); // the event counter is the one POST (REC-12)
         Assert.All(routes, r => Assert.Contains(r.Endpoint.Metadata.GetOrderedMetadata<IAuthorizeData>(), a => a.Policy == Policies.Public));
         var policy = await app.Services.GetRequiredService<IAuthorizationPolicyProvider>().GetPolicyAsync(Policies.Public);
@@ -152,7 +152,7 @@ public sealed class StorefrontAdminSecurityTests
         await using var app = await StartAsync(enableAdminRoutes: false);
 
         Assert.Empty(Routes(app, StorefrontSettingsEndpoints.AdminPrefix));
-        Assert.Equal(16, Routes(app, StorefrontSettingsEndpoints.PublicPrefix).Count); // 15 plus categories (docs/specs/storefront/category-counts)
+        Assert.Equal(17, Routes(app, StorefrontSettingsEndpoints.PublicPrefix).Count); // 16 plus featured-look (docs/specs/storefront/shop-the-look)
         Assert.Equal(HttpStatusCode.NotFound, await SendAsync(app, "GET", $"{StorefrontSettingsEndpoints.AdminPrefix}/draft", "catalog.read"));
     }
 

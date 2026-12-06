@@ -36,6 +36,14 @@ export class ListingsApi {
     );
   }
 
+  /** The product the owner picked for Shop the look, or null when none is set, it cannot be bought now, or the call failed (LOOK-3, LOOK-6). */
+  featuredLook(): Observable<ListingTile | null> {
+    return this.http.get<ListingTile | null>('/api/storefront/featured-look').pipe(
+      map((tile) => tile ?? null),
+      catchError(() => of(null)),
+    );
+  }
+
   get(scope: ListingScope, filter: ListingFilter): Observable<ListingResult> {
     return this.http.get<ListingPage>(BASE, { params: params(scope, filter) }).pipe(
       switchMap((page) =>

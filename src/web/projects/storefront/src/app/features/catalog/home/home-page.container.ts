@@ -10,6 +10,7 @@ import { ProductTileComponent } from '../../storefront/listings/components/produ
 import { GarmentComponent } from '../../../shared/garment/garment.component';
 import { SeoService } from '../../../shared/seo/seo.service';
 import { selectAges, selectBrand, selectFacts } from '../../storefront/site-settings';
+import { stockedSizes } from '../../storefront/listings/utils/stocked-sizes.util';
 import { commonFreeOver } from '../../storefront/product-pages/utils/free-delivery.util';
 import { IconComponent } from '../../../shared/ui/icon/icon.component';
 
@@ -51,6 +52,10 @@ export class HomePageContainer {
   /** The sale edit: the first four sale cards that can be bought now; none means no section (an empty list while no sale is live). */
   protected readonly sale = signal<readonly ListingTile[]>([]);
 
+  /** Shop the look: the product the owner picked, or null (the card is then left out). */
+  protected readonly look = signal<ListingTile | null>(null);
+  protected readonly lookSizes = computed(() => stockedSizes(this.look()));
+
   /** New in: "all" is the server-rendered list; choosing an audience asks the listing endpoint for that audience's eight. */
   protected readonly newInFor = signal<string>('all');
   private readonly audienceTiles = signal<readonly ListingTile[]>([]);
@@ -78,6 +83,7 @@ export class HomePageContainer {
     this.store.dispatch(NavigationActions.loadHome());
     this.store.dispatch(NavigationActions.loadCategories());
     this.listings.tiles({ kind: 'sale' }, 4).subscribe((tiles) => this.sale.set(tiles));
+    this.listings.featuredLook().subscribe((tile) => this.look.set(tile));
     // Home meta and the site-wide structured data come from the brand setting, so a renamed brand changes them all (NAV-10, NAV-11).
     effect(() => {
       const brand = this.brand();

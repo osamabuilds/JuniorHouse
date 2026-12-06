@@ -63,3 +63,13 @@ internal sealed partial class LowStockLoader(IServiceScopeFactory scopes, Publis
     [LoggerMessage(Level = LogLevel.Warning, Message = "The published low-stock threshold could not be loaded; the configured default is used.")]
     private static partial void LogLoadFailed(ILogger logger, Exception exception);
 }
+
+/// <summary>Reads <c>featured.path</c> out of the published settings (the 60-second cached document), for Shop the look (LOOK-2, LOOK-3).</summary>
+public sealed class FeaturedLookSettings(ISender sender) : Application.Navigation.IFeaturedLookSettings
+{
+    public async Task<string?> PathAsync(CancellationToken cancellationToken)
+    {
+        var current = await sender.Send(new GetPublishedSettingsQuery(), cancellationToken);
+        return current is null ? null : JsonNode.Parse(current.Json)?["featured"]?["path"]?.GetValue<string>();
+    }
+}

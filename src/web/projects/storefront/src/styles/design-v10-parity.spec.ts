@@ -34,12 +34,6 @@ const DEFERRED: Record<string, string> = {
   'rp-offer__eyebrow': 'step 5',
   'rp-offer__big': 'step 5',
   'rp-ranges': 'step 5',
-  'rp-look': 'step 5',
-  'rp-look__img': 'step 5',
-  'rp-look__body': 'step 5',
-  'rp-look__name': 'step 5',
-  'rp-look__meta': 'step 5',
-  'rp-look__go': 'step 5',
   // Step 6 bag and checkout
   'rp-saved': 'step 6',
   'rp-sumrow--sale': 'step 6',
