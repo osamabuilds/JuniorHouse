@@ -48,7 +48,7 @@ public sealed class CreateOrderCommandHandler(IOrdersDbContext dbContext, IOrder
             request.CustomerId,
             request.Contact,
             request.Address,
-            [.. priced.Lines.Select(l => new OrderLineData(l.VariantId, l.ProductId, l.Sku, l.Name, l.Colour, l.Size, l.UnitPrice, l.Quantity))],
+            [.. priced.Lines.Select(l => new OrderLineData(l.VariantId, l.ProductId, l.Sku, l.Name, l.Colour, l.Size, l.UnitPrice, l.Quantity, l.ImageWebpUrl, l.ImageJpegUrl, l.ImageAlt))],
             priced.Discount,
             priced.ShippingKnown ? priced.Shipping : 0m,
             request.DiscountCode,

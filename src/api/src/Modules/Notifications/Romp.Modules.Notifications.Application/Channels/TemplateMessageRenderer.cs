@@ -3,6 +3,7 @@ using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
+using Romp.BuildingBlocks.Email;
 using Romp.Modules.Notifications.Application.Abstractions;
 using Romp.Modules.Notifications.Application.Delivery;
 using Romp.Modules.Notifications.Application.OrderConfirmation;
@@ -65,13 +66,14 @@ public static partial class TemplateEngine
                 ["OrderNumber"] = WebUtility.HtmlEncode(Clean(order.OrderNumber)),
                 ["CustomerName"] = WebUtility.HtmlEncode(Clean(order.ContactName)),
                 ["Total"] = WebUtility.HtmlEncode(total),
-                ["Lines"] = HtmlLines(order),
+                ["Lines"] = OrderEmailParts.Items(order.Lines),
                 ["NextStep"] = WebUtility.HtmlEncode(OrderWording.NextStep(order.PaymentMethodCode, order.CodConfirmUrl is null ? null : Clean(order.CodConfirmUrl))),
                 ["Reason"] = WebUtility.HtmlEncode(OrderWording.Reason(order.CancelReasonCode)),
                 ["ConfirmLink"] = WebUtility.HtmlEncode(Clean(order.CodConfirmUrl ?? string.Empty)),
                 ["TrackLink"] = WebUtility.HtmlEncode(Clean(order.TrackUrl ?? string.Empty)),
             };
-            html = Fill(template.Html, htmlValues);
+            // The stored body is the content; the shell, the brand styles and the hidden preview line come from the design (handoff/email).
+            html = BrandedEmail.Document(subject, subject, Fill(template.Html, htmlValues));
         }
 
         return new RenderedMessage(subject, text, html);
@@ -90,18 +92,6 @@ public static partial class TemplateEngine
         }
 
         return sb.ToString().TrimEnd('\n');
-    }
-
-    private static string HtmlLines(OrderNotificationView order)
-    {
-        var sb = new StringBuilder("<ul>");
-        foreach (var line in order.Lines)
-        {
-            sb.Append("<li>").Append(line.Quantity.ToString(CultureInfo.InvariantCulture)).Append(" x ").Append(WebUtility.HtmlEncode(Clean(line.Name)))
-                .Append(" (").Append(WebUtility.HtmlEncode(Clean(line.Colour))).Append(", ").Append(WebUtility.HtmlEncode(Clean(line.Size))).Append(")</li>");
-        }
-
-        return sb.Append("</ul>").ToString();
     }
 
     private static string Clean(string value) => new(value.Where(c => !char.IsControl(c)).ToArray());

@@ -13,6 +13,7 @@
     <ProjectReference Include="../../Shipping/Romp.Modules.Shipping.Contracts/Romp.Modules.Shipping.Contracts.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlocks\Romp.BuildingBlocks\Romp.BuildingBlocks.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlocks\Romp.BuildingBlocks.Application\Romp.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Romp.BuildingBlocks.Email\Romp.BuildingBlocks.Email.csproj" />
   </ItemGroup>
 
 </Project>

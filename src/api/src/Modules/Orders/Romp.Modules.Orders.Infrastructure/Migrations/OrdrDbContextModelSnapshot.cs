@@ -952,6 +952,21 @@ namespace Romp.Modules.Orders.Infrastructure.Migrations
                         .HasColumnType("character varying(60)")
                         .HasColumnName("CLR_NAME");
 
+                    b.Property<string>("ImageAlt")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("IMG_ALT");
+
+                    b.Property<string>("ImageJpegUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("IMG_JPEG_URL");
+
+                    b.Property<string>("ImageWebpUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("IMG_WEBP_URL");
+
                     b.Property<string>("InsrBy")
                         .IsRequired()
                         .HasMaxLength(100)

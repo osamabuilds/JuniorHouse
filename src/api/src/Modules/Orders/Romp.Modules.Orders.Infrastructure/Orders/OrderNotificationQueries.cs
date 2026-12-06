@@ -59,10 +59,35 @@ internal sealed class OrderNotificationQueries(OrdrDbContext dbContext, Applicat
             order.ContactMobile,
             order.WhatsAppOptIn,
             order.Total,
-            lines.Select(l => new OrderNotificationLine(l.Name, l.Colour, l.Size, l.Quantity, l.LineTotal)).ToList(),
+            lines.Select(l => new OrderNotificationLine(l.Name, l.Colour, l.Size, l.Quantity, l.LineTotal, PictureUrl(l.ImageJpegUrl), l.ImageAlt)).ToList(),
             reasonId is { } id && CancelReasons.IsKnown(id) ? CancelReasons.CodeOf(id) : null,
             ConfirmUrl(order.StatusId, order.PaymentMethodId, order.OrderNumber),
             TrackUrl(order.OrderNumber));
+    }
+
+    /// <summary>
+    /// The picture saved on the line, as an absolute address for a mail client (OLI-3). Null when the line has none, or when the public site address
+    /// is not set, because a relative path is broken in an email (OLI-6). Only the saved JPEG leaves Orders: many clients cannot show WebP.
+    /// </summary>
+    private string? PictureUrl(string? saved)
+    {
+        if (string.IsNullOrWhiteSpace(saved))
+        {
+            return null;
+        }
+
+        // Not Uri.TryCreate alone: on Linux a rooted path such as /media/a.jpg parses as an absolute file address.
+        if (saved.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || saved.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+        {
+            return Uri.TryCreate(saved, UriKind.Absolute, out var absolute) && absolute.Scheme is "http" or "https" ? saved : null;
+        }
+
+        if (saved.Contains(':', StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        return string.IsNullOrWhiteSpace(site.Value.PublicBaseUrl) ? null : site.Value.PublicBaseUrl.TrimEnd('/') + (saved.StartsWith('/') ? saved : "/" + saved);
     }
 
     /// <summary>
