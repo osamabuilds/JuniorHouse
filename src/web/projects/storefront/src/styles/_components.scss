@@ -569,6 +569,9 @@ dialog.rp-lb-dialog::backdrop { background: var(--lightbox); }
 .rp-size--low::after { content: ""; position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--action-deep); }
 .rp-stock { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); font: 600 13px/18px var(--font-sans); color: var(--ink); }
 .rp-stock::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--action-deep); }
+.rp-eta { display: grid; grid-template-columns: 20px 1fr; gap: 2px var(--space-3); padding: var(--space-4); background: var(--surface-sunken); border-radius: var(--radius-sm); font: 400 14px/20px var(--font-sans); }
+.rp-eta .rp-ico { width: 20px; height: 20px; grid-row: span 2; } .rp-eta b { font-weight: 600; } .rp-eta span { color: var(--ink-muted); font-size: 13px; }
+.rp-eta + .rp-eta { margin-top: -12px; }
 
 .rp-swatches { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
 .rp-swatchbox { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); cursor: pointer; font: 400 14px/20px var(--font-sans); }

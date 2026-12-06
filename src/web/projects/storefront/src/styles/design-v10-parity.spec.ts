@@ -29,7 +29,6 @@ const DEFERRED: Record<string, string> = {
   // Step 4 product page
   'rp-gallery__swipe': 'step 4',
   'rp-gallery__grid': 'step 4',
-  'rp-eta': 'step 4',
   'rp-wa-wrap--inline': 'not built: preview-only inline variant of the floating button',
   'rp-quick': 'step 4',
   // Step 5 home

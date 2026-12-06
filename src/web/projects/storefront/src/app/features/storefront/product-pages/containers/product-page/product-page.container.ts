@@ -21,6 +21,7 @@ import { BuyBarComponent } from '../../components/buy-bar/buy-bar.component';
 import { ColourOptionsComponent } from '../../components/colour-options/colour-options.component';
 import { CompositionCareComponent } from '../../components/composition-care/composition-care.component';
 import { ProductGalleryComponent } from '../../components/product-gallery/product-gallery.component';
+import { DeliveryEtaComponent } from '../../components/delivery-eta/delivery-eta.component';
 import { ProductPerksComponent } from '../../components/product-perks/product-perks.component';
 import { ProductPriceComponent } from '../../components/product-price/product-price.component';
 import { SizeChartComponent } from '../../components/size-chart/size-chart.component';
@@ -52,6 +53,7 @@ const META_DESCRIPTION_LENGTH = 155;
     IconComponent,
     BreadcrumbsComponent,
     ProductGalleryComponent,
+    DeliveryEtaComponent,
     ProductPriceComponent,
     ColourOptionsComponent,
     SizeOptionsComponent,
@@ -154,7 +156,8 @@ export class ProductPageContainer {
   });
 
   /** Delivery, exchange and WhatsApp lines from the settings; a missing fact leaves its line out (BUY-10, BUY-11). */
-  protected readonly perks = computed(() => buildPerks(this.facts()));
+  protected readonly perks = computed(() => buildPerks(this.facts(), { delivery: false }));
+  protected readonly deliveryRules = computed(() => this.facts().deliveryRules);
 
   // The bottom buy bar (BUY-1..9): below 64rem, while the main Add to bag button is off screen. It is created only in the browser.
   private readonly addArea = viewChild<ElementRef<HTMLElement>>('addArea');
