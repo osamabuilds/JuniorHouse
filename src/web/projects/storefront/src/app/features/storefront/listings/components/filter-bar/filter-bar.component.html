@@ -28,8 +28,8 @@
 </div>
 
 <div class="rp-filterbar__in rp-filterbar__phone">
-  <details class="rp-filterbar__sheet" rpSheet>
-    <summary class="rp-chip" [class.is-on]="activeCount() > 0">Filter and sort@if (activeCount() > 0) { <span class="rp-chip__n"> ({{ activeCount() }})</span> }</summary>
+  <details class="rp-filterbar__sheet rp-filterfab" rpSheet>
+    <summary class="rp-btn rp-btn--primary">Filter and sort@if (activeCount() > 0) { <span> · {{ activeCount() }}</span> }</summary>
     <form method="get" [attr.action]="action()" aria-label="Filter and sort" (submit)="submit($event)" (change)="draftChanged($event)">
       @for (field of extraFields(); track field[0]) {
         <input type="hidden" [name]="field[0]" [value]="field[1]" />

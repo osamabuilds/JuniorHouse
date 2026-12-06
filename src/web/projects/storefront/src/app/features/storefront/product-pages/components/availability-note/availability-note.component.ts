@@ -10,7 +10,7 @@ import { SizeOption } from '../../models/product-page.model';
   selector: 'rp-availability-note',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p class="note" role="status">{{ text() }}</p>
+    <p [class]="size()?.availability === 'LowStock' ? 'note rp-stock' : 'note'" role="status">{{ text() }}</p>
     <p class="note note--fine">Availability is a guide and can change. It is checked again when you order.</p>
   `,
   styles: `

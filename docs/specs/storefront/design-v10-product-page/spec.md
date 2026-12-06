@@ -14,10 +14,14 @@ The product page, gallery, lightbox, sticky buy bar and size selector were built
 | WA-2 | With no valid number configured nothing renders (the feature stays hidden) | owner rule: settings, never hard-coded |
 | WA-3 | The link's accessible name is "Size help on WhatsApp"; it opens in a new tab with `rel="noopener noreferrer"` | NFR-19, security |
 | WA-4 | On a page with the sticky buy bar the button rides 72px above it | Pages.md |
+| SZL-1 | A size with only a few left (availability LowStock) carries `rp-size--low` (amber dot) and is worded "Few left"; the dot is never the only signal. | SizeSelector README |
+| SZL-2 | Sold-out and unavailable sizes never get the dot. | (new) |
+| STK-1 | When the chosen size has a few left, the note under the sizes is an `rp-stock` line ("Size 3-4Y: only a few left."), with no stock count (PCT-3). | ProductDetail |
+| STK-2 | Any other state keeps the plain note. | (new) |
 
 ## Not built (Owner to confirm)
 These approved proposals need a new Storefront-settings value (a settings field, an API change and a migration), which this autonomous run did not add. Each must be a setting and stays hidden until it has a value:
-1. **Low-stock dot** (`rp-size--low`, `rp-stock`): needs a low-stock threshold setting. Suggested: a number of units, per shop.
+1. **Low-stock threshold setting**: the dot and line are built from the existing availability class (threshold in configuration, 5). Making the threshold an admin setting is the next PR. Suggested: a number of units, per shop.
 2. **Delivery estimate** (`rp-eta`): needs delivery-days settings (min and max days by city or shop-wide).
 3. Gallery grid at 64rem (`rp-gallery__grid`, `rp-gallery__swipe`) and `rp-quick`: the built gallery and the card's version differ; not compared in this step.
 Also open: PDP e2e tests PDP-2/3/15, PDP-11 and BUY-4 fail locally because they look for sizes named "2-3 Years" while the local data says "2-3Y" (stale tests/data, unchanged by this step; not edited).

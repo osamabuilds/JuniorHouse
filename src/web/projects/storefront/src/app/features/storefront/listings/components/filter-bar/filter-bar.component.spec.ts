@@ -124,6 +124,20 @@ describe('FilterBarComponent', () => {
     expect(sheet.querySelectorAll('.rp-swatchbox').length).toBe(2);
   });
 
+  it('FAB-1 the phone disclosure is the floating "Filter and sort" button (design-v10-card-listing), and its count follows the applied filters', () => {
+    const { el } = render();
+    const sheet = phone(el).querySelector('details.rp-filterbar__sheet')!;
+    expect(sheet.classList.contains('rp-filterfab')).toBe(true);
+    const summary = sheet.querySelector('summary')!;
+    expect(summary.classList.contains('rp-btn')).toBe(true);
+    expect(summary.textContent!.trim()).toBe('Filter and sort');
+  });
+
+  it('FAB-1 the floating button shows the number of applied filters', () => {
+    const { el } = render({ filter: { ...EMPTY_FILTER, sizes: ['5-6y'] } });
+    expect(phone(el).querySelector('summary')!.textContent!.replace(/\s+/g, ' ').trim()).toBe('Filter and sort · 1');
+  });
+
   it('FLT-10 the phone sheet has a visible Close button that closes it and returns focus to the summary', () => {
     const { el } = render();
     const sheet = phone(el).querySelector<HTMLDetailsElement>('details.rp-filterbar__sheet')!;

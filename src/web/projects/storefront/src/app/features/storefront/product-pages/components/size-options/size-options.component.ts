@@ -31,6 +31,7 @@ const NOTES: Record<SizeAvailability, string | null> = {
                 [queryParams]="{ colour: colour(), size: size.code }"
                 [attr.aria-current]="size.code === selected() ? 'true' : null"
                 [class.size--sold]="size.availability === 'SoldOut'"
+                [class.rp-size--low]="size.availability === 'LowStock'"
                 replaceUrl
                 >{{ size.name }}@if (note(size); as n) { <span class="size__note">{{ n }}</span> }</a
               >
@@ -44,7 +45,7 @@ const NOTES: Record<SizeAvailability, string | null> = {
   `,
   styles: `
     .sizes { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
-    .size { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 56px; min-height: 48px; padding: var(--space-1) var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: 400 14px/20px var(--font-sans); text-decoration: none; color: var(--ink); }
+    .size { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 56px; min-height: 48px; padding: var(--space-1) var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font: 400 14px/20px var(--font-sans); text-decoration: none; color: var(--ink); }
     a.size:hover { border-color: var(--ink); }
     a.size[aria-current='true'] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
     a.size--sold { color: var(--ink-muted); }
