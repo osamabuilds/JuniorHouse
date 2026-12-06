@@ -445,11 +445,14 @@ describe('ProductPageContainer buy bar and perks', () => {
     store.dispatch(SiteSettingsActions.loadSuccess({ settings: { ...launchSettings, delivery: [{ city: 'Lahore', minDays: 2, maxDays: 4, charge: 200, courier: 'TCS', enabled: true }], exchange: { windowDays: 7, conditions: [] } }, source: 'api' }));
     fixture.detectChanges();
     const lines = [...el.querySelectorAll('.rp-perks li')].map((li) => li.textContent!.trim());
-    expect(lines).toEqual(['Delivery in 2-4 days', 'Exchange within 7 days', 'Questions? Message us on WhatsApp']);
+    // design-v10-product-page ETA-8: the delivery line is the rp-eta box now, so the perks keep only exchange and WhatsApp.
+    expect(lines).toEqual(['Exchange within 7 days', 'Questions? Message us on WhatsApp']);
+    expect(el.querySelector('.rp-eta b')!.textContent).toBe('Delivered in 2-4 days');
 
     store.dispatch(SiteSettingsActions.loadSuccess({ settings: { ...launchSettings, delivery: [], exchange: { windowDays: 0, conditions: [] }, brand: { ...launchSettings.brand, whatsapp: '' } }, source: 'api' }));
     fixture.detectChanges();
     expect(el.querySelector('.rp-perks')).toBeNull();
+    expect(el.querySelector('.rp-eta')).toBeNull();
   });
 });
 
