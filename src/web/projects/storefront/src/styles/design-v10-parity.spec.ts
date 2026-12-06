@@ -58,12 +58,10 @@ const DEFERRED: Record<string, string> = {
   'rp-status--ok': 'step 7',
   'rp-status--muted': 'step 7',
   'rp-avatar': 'step 7',
-  'rp-cookie': 'step 7',
   'rp-bar': 'step 7',
   'rp-bar--mobile': 'step 7',
   'rp-feed': 'step 7',
   'rp-narrow': 'step 7',
-  'rp-switchrow': 'step 7',
 };
 
 describe('design v10.5 parity (step 1)', () => {

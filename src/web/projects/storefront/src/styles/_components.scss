@@ -730,3 +730,19 @@ body:has(.rp-buybar) .rp-wa-wrap { bottom: calc(var(--space-4) + 72px); }
 .rp-bag-continue .rp-link { display: inline-flex; align-items: center; gap: var(--space-2); }
 /* The Place order label is longer now (PaymentPages): on a narrow screen it wraps instead of widening the page. */
 .rp-bag-summary .rp-btn { white-space: normal; text-align: center; }
+
+/* Cookie banner (CookieBanner, ported from the handoff) and the switch row. */
+.rp-cookie { position: sticky; bottom: var(--space-4); z-index: 40; margin: var(--space-4); padding: var(--space-5); display: grid; gap: var(--space-4); background: var(--surface-raised); border: var(--border-line) solid var(--ink); border-radius: var(--radius-sm); box-shadow: var(--shadow-float); }
+@media (min-width: 40rem) { .rp-cookie { grid-template-columns: 1fr auto; align-items: center; } }
+.rp-switchrow { display: flex; justify-content: space-between; align-items: center; gap: 16px; } .rp-switchrow > span { display: grid; gap: 2px; }
+.rp-switchrow input { width: 44px; height: 24px; accent-color: var(--ink); }
+.rp-cookie__text { margin-top: var(--space-1); }
+.rp-cookie__manage { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+.rp-cookie__group { margin: 0; padding: 0; border: 0; }
+.rp-cookie__list { margin: var(--space-2) 0 0; padding-left: var(--space-5); font: 400 14px/22px var(--font-sans); }
+.rp-cookie__list code { font: 600 13px/20px var(--font-sans); }
+.rp-cookie__acts { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.rp-cookie__acts .rp-btn { flex: 1 1 auto; justify-content: center; }
+@media (min-width: 40rem) { .rp-cookie__acts .rp-btn { flex: none; } }
+.rp-footer__legal { justify-content: flex-start; column-gap: var(--space-4); }
+.rp-footer__cookies { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
