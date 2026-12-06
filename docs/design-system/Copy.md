@@ -4,6 +4,8 @@ The words on every storefront page: the `<title>` and meta description (SEO-04),
 
 These are **proposals for the owner to approve**. When approved, they go into the route data and page settings in the same PR as any spec change. Figures in braces (`{n}`, `{q}`) are filled in by the server.
 
+> **Full page and listing copy (v10.6):** see [`docs/content/`](../content/README.md). Where a title or description there differs from the table above, `docs/content/` is newer and wins.
+
 ## Rules
 
 - **Title:** `<what the page is> | Romp Kids`, at most **60** characters, unique per page. Lead with the words a parent types ("girls' dresses", "winter clothes for kids"), then the age range where it fits.
