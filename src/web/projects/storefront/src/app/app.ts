@@ -13,11 +13,12 @@ import { MiniCartContainer } from './features/cart/carts/containers/mini-cart/mi
 import { MobileMenuComponent } from './layout/mobile-menu/mobile-menu.component';
 import { SearchOverlayComponent } from './layout/search-overlay/search-overlay.component';
 import { SiteFooterComponent } from './layout/site-footer/site-footer.component';
+import { CookieBannerComponent } from './layout/cookie-banner/cookie-banner.component';
 import { WhatsappHelpComponent } from './layout/whatsapp-help/whatsapp-help.component';
 import { SiteHeaderComponent } from './layout/site-header/site-header.component';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, MiniCartContainer, AnnouncementBarComponent, VerifyEmailBarComponent, SiteHeaderComponent, SiteFooterComponent, WhatsappHelpComponent, MobileMenuComponent, SearchOverlayComponent, WishlistGuestPromptComponent],
+  imports: [RouterOutlet, RouterLink, MiniCartContainer, AnnouncementBarComponent, VerifyEmailBarComponent, SiteHeaderComponent, SiteFooterComponent, WhatsappHelpComponent, MobileMenuComponent, SearchOverlayComponent, WishlistGuestPromptComponent, CookieBannerComponent],
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'rp-root' },

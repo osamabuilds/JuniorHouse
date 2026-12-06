@@ -1,0 +1,6 @@
+{
+  "cookies": [
+    { "name": "romp-consent", "value": "v1.essential", "domain": "localhost", "path": "/", "expires": 4102444800, "httpOnly": false, "secure": false, "sameSite": "Lax" }
+  ],
+  "origins": []
+}

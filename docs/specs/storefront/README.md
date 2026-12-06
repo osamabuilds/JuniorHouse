@@ -23,6 +23,7 @@ The public, server-rendered shop window (Sprint 9, "Sell: browse"): navigation, 
 | [design-v10-collections-search](design-v10-collections-search/spec.md) | Collections and Search pages brought in line with the v10.5 cards | NFR-01 | Implemented |
 | [design-v10-account-and-pages](design-v10-account-and-pages/spec.md) | Sign-in, result, track, 404 and wishlist pages brought in line with the v10.5 cards (step 7) | NFR-01 | Implemented |
 | [design-v10-bag-checkout](design-v10-bag-checkout/spec.md) | Bag and checkout: secure header, summary box, Place order wording (step 6) | NFR-01 | Implemented |
+| [cookie-banner](cookie-banner/spec.md) | Cookie banner: Manage, Reject optional, Accept all; choice kept in a cookie and changeable from the footer | NFR-19 | Implemented |
 | [design-v10-copy-seo](design-v10-copy-seo/spec.md) | Design v10.5 step 8: Copy.md titles and descriptions where the app owns them (API and content-page copy wait) | SEO-04, NFR-19 | Partly implemented |
 | [chrome-redesign](chrome-redesign/spec.md) | Header and footer re-laid out to the 2026-10-24 design references (account, bag and newsletter stay deferred) | FR-01, NFR-17, NFR-19 | Implemented |
 | [pages-redesign](pages-redesign/spec.md) | Discount treatment, card size line, 404/410 pages and help-page layout to the PR #52 design system (cart, accounts, wishlist stay out) | FR-01, FR-02, FR-03, NFR-17, NFR-19, SEC-09, SEO-04 | Implemented (Lighthouse CI pending) |

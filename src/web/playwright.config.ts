@@ -14,6 +14,8 @@ export default defineConfig({
   use: {
     baseURL: process.env['ADMIN_BASE_URL'] ?? 'http://localhost:4201',
     trace: 'on-first-retry',
+    // The cookie banner (docs/specs/storefront/cookie-banner) would sit over the bottom of every page in a fresh browser: the journeys start with the choice made. The banner's own journey starts with no cookie.
+    storageState: 'e2e/consent.storage.json',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 });

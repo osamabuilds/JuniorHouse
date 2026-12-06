@@ -5,6 +5,7 @@ import { SiteSettingsActions, provideSiteSettings } from '../../features/storefr
 import { launchSettings } from '../../shared/data/launch-settings';
 import { SiteSettings } from '../../shared/models/site-settings.model';
 import { provideNewsletter } from '../../features/customers/newsletter/newsletter.providers';
+import { CookieConsentService } from '../cookie-banner/cookie-consent.service';
 import { SiteFooterComponent } from './site-footer.component';
 
 function render(settings: SiteSettings = launchSettings): ComponentFixture<SiteFooterComponent> {
@@ -26,6 +27,17 @@ describe('SiteFooterComponent', () => {
     expect(root.querySelectorAll('nav ul').length).toBe(3);
     const hrefs = [...root.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual(expect.arrayContaining(['/new-in', '/delivery', '/exchanges', '/size-guide', '/contact', '/our-story', '/made-in-pakistan']));
+  });
+
+  it('CKB-5 has a Cookie settings button that asks for the banner again with the choices open', () => {
+    const f = render();
+    const consent = TestBed.inject(CookieConsentService);
+    const button = [...el(f).querySelectorAll('footer button')].find((b) => b.textContent?.trim() === 'Cookie settings') as HTMLButtonElement;
+
+    expect(button.type).toBe('button');
+    button.click();
+
+    expect(consent.manageOpen()).toBe(true);
   });
 
   it('SC-11 O-7 CR-4 shows a WhatsApp link built from the brand number', () => {
