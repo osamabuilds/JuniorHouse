@@ -1,6 +1,6 @@
 using System.Globalization;
-using System.Net;
 using System.Text;
+using Romp.BuildingBlocks.Email;
 using Romp.Modules.Notifications.Domain.Delivery;
 using Romp.Modules.Orders.Contracts;
 
@@ -51,21 +51,28 @@ public sealed class PlainMessageRenderer : IMessageRenderer
             return new RenderedMessage(subject, text.ToString(), null);
         }
 
-        var html = new StringBuilder()
-            .Append("<p>").Append(WebUtility.HtmlEncode(intro)).Append("</p><p>Order ").Append(WebUtility.HtmlEncode(order.OrderNumber)).Append("</p><ul>");
-        foreach (var line in order.Lines)
+        var heading = kind switch
         {
-            html.Append("<li>").Append(line.Quantity.ToString(CultureInfo.InvariantCulture)).Append(" x ").Append(WebUtility.HtmlEncode(line.Name))
-                .Append(" (").Append(WebUtility.HtmlEncode(line.Colour)).Append(", ").Append(WebUtility.HtmlEncode(line.Size)).Append(")</li>");
-        }
-
-        html.Append("</ul><p>Total: ").Append(WebUtility.HtmlEncode(total)).Append("</p>");
+            NotificationKind.OrderConfirmation => "Thank you for your order",
+            NotificationKind.OrderCancelled => "Your order was cancelled",
+            NotificationKind.CodConfirmationRequest => "Please confirm your order",
+            NotificationKind.OrderShipped => "Your order is on its way",
+            NotificationKind.DeliveryAttemptFailed => "We could not deliver your order",
+            _ => "Part of your order is delayed",
+        };
+        var body = new StringBuilder()
+            .Append(BrandedEmail.Eyebrow($"Order {Clean(order.OrderNumber)}"))
+            .Append(BrandedEmail.Heading(heading))
+            .Append(BrandedEmail.Paragraph(intro))
+            .Append(OrderEmailParts.Items(order.Lines))
+            .Append(OrderEmailParts.TotalRow("Total", order.Total));
         if (trackLink is not null)
         {
-            html.Append("<p><a href=\"").Append(WebUtility.HtmlEncode(trackLink)).Append("\">Track your parcel</a></p>");
+            body.Append(BrandedEmail.Button("Track your parcel", trackLink));
         }
 
-        return new RenderedMessage(subject, text.ToString(), html.ToString());
+        var html = BrandedEmail.Document(subject, intro, body.ToString());
+        return new RenderedMessage(subject, text.ToString(), html);
     }
 
     private static string Clean(string value) => new(value.Where(c => !char.IsControl(c)).ToArray());

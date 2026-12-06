@@ -86,6 +86,9 @@ internal sealed class OrderLineConfiguration : IEntityTypeConfiguration<OrderLin
         builder.Property(l => l.Size).HasColumnName("SIZE_NAME").HasMaxLength(40).IsRequired();
         builder.Property(l => l.UnitPrice).HasColumnName("UNIT_PRIC").HasPrecision(12, 2).IsRequired();
         builder.Property(l => l.Quantity).HasColumnName("QTY").IsRequired();
+        builder.Property(l => l.ImageWebpUrl).HasColumnName("IMG_WEBP_URL").HasMaxLength(500);
+        builder.Property(l => l.ImageJpegUrl).HasColumnName("IMG_JPEG_URL").HasMaxLength(500);
+        builder.Property(l => l.ImageAlt).HasColumnName("IMG_ALT").HasMaxLength(300);
         builder.Ignore(l => l.LineTotal);
 
         // One line per variant per order: the basket merges equal variants before it gets here.

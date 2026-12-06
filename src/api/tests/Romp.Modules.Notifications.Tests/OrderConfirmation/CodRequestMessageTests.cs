@@ -32,7 +32,9 @@ public sealed class CodRequestMessageTests(NotificationsPostgres postgres) : ICl
             NotificationKind.CodConfirmationRequest, NotificationChannel.Email, OrderMessageKit.Order(confirmUrl: url), CancellationToken.None);
 
         Assert.Contains(url, rendered.Text, StringComparison.Ordinal);
-        Assert.Contains("<a href=\"" + url + "\">Confirm my order</a>", rendered.Html, StringComparison.Ordinal);
+        // The brand styles the anchor inline (design v10.5, handoff/email): the address and the words are the same, the style follows the address.
+        Assert.Contains("<a href=\"" + url + "\" style=", rendered.Html, StringComparison.Ordinal);
+        Assert.Contains(">Confirm my order</a>", rendered.Html, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -47,7 +49,8 @@ public sealed class CodRequestMessageTests(NotificationsPostgres postgres) : ICl
         var whatsApp = await renderer.RenderAsync(NotificationKind.OrderConfirmation, NotificationChannel.WhatsApp, OrderMessageKit.Order(trackUrl: url), CancellationToken.None);
 
         Assert.Contains(url, email.Text, StringComparison.Ordinal);
-        Assert.Contains("<a href=\"" + url + "\">Track your order</a>", email.Html, StringComparison.Ordinal);
+        Assert.Contains("<a href=\"" + url + "\" style=", email.Html, StringComparison.Ordinal);
+        Assert.Contains(">Track your order</a>", email.Html, StringComparison.Ordinal);
         Assert.DoesNotContain("track-order", whatsApp.Text, StringComparison.Ordinal);
     }
 

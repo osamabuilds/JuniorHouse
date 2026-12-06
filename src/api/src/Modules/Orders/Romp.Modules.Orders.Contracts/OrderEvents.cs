@@ -72,7 +72,8 @@ public interface IOrderNotificationQueries
     Task<OrderNotificationView?> FindAsync(long orderId, CancellationToken cancellationToken);
 }
 
-public sealed record OrderNotificationLine(string Name, string Colour, string Size, int Quantity, decimal LineTotal);
+/// <summary>One line of an order for a message. <c>ImageUrl</c> is the picture saved on the line at order time as an absolute address, or null (OLI-1, OLI-4, OLI-6).</summary>
+public sealed record OrderNotificationLine(string Name, string Colour, string Size, int Quantity, decimal LineTotal, string? ImageUrl = null, string? ImageAlt = null);
 
 public sealed record OrderNotificationView(
     long OrderId,

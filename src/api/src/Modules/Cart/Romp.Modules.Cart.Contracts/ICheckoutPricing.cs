@@ -1,9 +1,15 @@
 namespace Romp.Modules.Cart.Contracts;
 
-/// <summary>One basket line as checkout and the order see it: the server's price, never anything the client sent (SEC-09).</summary>
+/// <summary>
+/// One basket line as checkout and the order see it: the server's price, never anything the client sent (SEC-09). The picture fields are the
+/// addresses and alt text the bag showed for the line, so the order can keep them (OLI-1).
+/// </summary>
 public sealed record CheckoutLine(
     long VariantId, long ProductId, string Name, string Path, string? Sku, string Colour, string Size, decimal UnitPrice, int Quantity, decimal LineTotal,
-    long StockVariantId = 0);
+    long StockVariantId = 0,
+    string? ImageWebpUrl = null,
+    string? ImageJpegUrl = null,
+    string? ImageAlt = null);
 
 /// <summary>
 /// The caller's basket priced for checkout. <see cref="CanOrder"/> is false when the basket is empty or any line is unavailable or short of
