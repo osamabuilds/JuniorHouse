@@ -19,6 +19,12 @@ export interface PaymentMethod {
   readonly isOnline: boolean;
 }
 
+/** What the Place order button says it will do next (PaymentPages): a gateway sends the shopper on to pay, cash on delivery pays at the door. */
+export function placeOrderLabel(method: PaymentMethod | null): string {
+  if (method === null) return 'Place order';
+  return method.isOnline ? 'Place order · continue to payment' : 'Place order · pay on delivery';
+}
+
 export interface SavedAddress {
   readonly id: number;
   readonly recipientName: string;

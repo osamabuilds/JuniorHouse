@@ -65,6 +65,14 @@ describe('CartPageContainer', () => {
     expect(el.querySelector('rp-cart-summary dl')!.getAttribute('aria-live')).toBe('polite');
   });
 
+  it('C-2 the bag ends its lines with a Continue shopping link, and the summary box is headed by an Order summary eyebrow', () => {
+    const { el, show } = render();
+    show(cartOf([line(1, 1)]));
+
+    expect(el.querySelector('.rp-bag-continue a')!.getAttribute('href')).toBe('/new-in');
+    expect(el.querySelector('.rp-bag-summary h2.rp-eyebrow')!.textContent).toBe('Order summary');
+  });
+
   it('a quantity press and Remove go to the store', () => {
     const { el, store, show } = render();
     show(cartOf([line(1, 2)]));

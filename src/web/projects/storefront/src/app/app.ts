@@ -35,12 +35,27 @@ export class App {
     { initialValue: this.isSlim() },
   );
 
+  /** Checkout and payment add "Secure checkout" and a way back to the bag to the slim header (route data `secure`). */
+  protected readonly secure = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map(() => this.isSecure()),
+    ),
+    { initialValue: this.isSecure() },
+  );
+
   constructor() {
     const store = inject(Store);
     store.dispatch(SiteSettingsActions.load());
     store.dispatch(NavigationActions.loadMenu());
     // The bag count in the header comes from the browser's own cookies, so the basket is read there.
     afterNextRender(() => store.dispatch(CartActions.load()));
+  }
+
+  private isSecure(): boolean {
+    let route = this.router.routerState.snapshot.root;
+    while (route.firstChild) route = route.firstChild;
+    return route.data['secure'] === true;
   }
 
   private isSlim(): boolean {

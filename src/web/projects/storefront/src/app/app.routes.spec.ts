@@ -17,6 +17,12 @@ describe('routes', () => {
     expect(own).toBeLessThan(routes.findIndex((r) => r.matcher === productMatcher));
   });
 
+  it('C-1 checkout and the payment pages use the secure slim header, and no other slim page does', () => {
+    const secure = routes.filter((r) => r.data?.['secure'] === true).map((r) => r.path);
+    expect(secure.sort()).toEqual(['checkout', 'checkout/pay', 'checkout/payment-return']);
+    for (const r of routes.filter((x) => x.data?.['secure'] === true)) expect(r.data?.['shell']).toBe('slim');
+  });
+
   it('PDP-13 one, two and four parts are never a product', () => {
     for (const parts of [['girls'], ['girls', 'dresses'], ['collections', 'summer'], ['a', 'b', 'c', 'd']]) {
       expect(productMatcher(segments(...parts), null as never, null as never)).toBeNull();

@@ -1,7 +1,6 @@
 <div class="rp-wrap">
   <div class="rp-checkout__bar">
     <h1 class="rp-display-lg">Checkout</h1>
-    <a class="rp-link" routerLink="/cart">Back to bag</a>
   </div>
 
   @if (status() === 'idle' || status() === 'loading') {
@@ -150,7 +149,7 @@
         </div>
 
         <aside class="rp-bag-summary" aria-label="Order summary">
-          <h2 class="rp-display-sm">Order summary</h2>
+          <h2 class="rp-eyebrow">Order summary</h2>
           <ul class="rp-sumlist">
             @for (line of s.lines; track line.variantId) {
               <li>
@@ -168,7 +167,7 @@
             <div class="rp-sumrow rp-sumrow--total"><dt>Total</dt><dd>Rs. {{ s.total | number }}</dd></div>
           </dl>
           <p class="rp-help">The final total is calculated again when you place the order.</p>
-          <button rpBtn="action" type="submit" [block]="true" [disabled]="placing()" [attr.aria-busy]="placing()">Place order</button>
+          <button rpBtn="action" type="submit" [block]="true" [disabled]="placing()" [attr.aria-busy]="placing()">{{ placeLabel() }}</button>
           <p class="rp-help">By placing your order you agree to our <a class="rp-link" routerLink="/terms">Terms</a> and <a class="rp-link" routerLink="/privacy">Privacy Policy</a>.</p>
         </aside>
       </form>

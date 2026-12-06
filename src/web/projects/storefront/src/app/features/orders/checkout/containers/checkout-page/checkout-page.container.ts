@@ -8,7 +8,7 @@ import { FieldComponent } from '../../../../../shared/ui/field/field.component';
 import { IconComponent } from '../../../../../shared/ui/icon/icon.component';
 import { selectBrand } from '../../../../storefront/site-settings';
 import { CartActions } from '../../../../cart/carts/store/cart.actions';
-import { CheckoutForm, EMPTY_FORM, FieldErrors, PlacedOrder } from '../../models/checkout.model';
+import { CheckoutForm, EMPTY_FORM, FieldErrors, PlacedOrder, placeOrderLabel } from '../../models/checkout.model';
 import { CheckoutActions } from '../../store/checkout.actions';
 import {
   selectCheckoutCities,
@@ -66,6 +66,7 @@ export class CheckoutPageContainer {
 
   protected readonly savedAddresses = computed(() => this.summary()?.savedAddresses ?? []);
   protected readonly usingSaved = computed(() => this.form().savedAddressId !== null);
+  protected readonly placeLabel = computed(() => placeOrderLabel(this.selectedMethod()));
   protected readonly selectedMethod = computed(() => this.summary()?.paymentMethods.find((m) => m.code === this.form().paymentMethod) ?? null);
 
   /** What the server said was wrong (field messages) or why it refused (stock, code), shown beside the boxes and at the top. */

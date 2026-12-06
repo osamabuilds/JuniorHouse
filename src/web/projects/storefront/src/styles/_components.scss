@@ -463,7 +463,7 @@
 .rp-line__head { display: flex; justify-content: space-between; gap: var(--space-4); }
 .rp-line__head a { color: inherit; text-decoration: none; }
 .rp-line__head a:hover { text-decoration: underline; }
-.rp-bag-summary { display: grid; gap: var(--space-4); padding: var(--space-6); border: var(--border-line) solid var(--line); border-radius: var(--radius-sm); }
+.rp-bag-summary { display: grid; gap: var(--space-4); padding: var(--space-6); border: var(--border-line) solid var(--ink); border-radius: var(--radius-sm); background: var(--surface-raised); }
 .rp-promo { display: flex; gap: var(--space-2); }
 .rp-promo .rp-input { height: 48px; }
 .rp-promo .rp-btn { height: 48px; padding: 0 var(--space-5); }
@@ -723,3 +723,10 @@ body:has(.rp-buybar) .rp-wa-wrap { bottom: calc(var(--space-4) + 72px); }
 .rp-state .rp-lead { margin: 0; }
 .rp-state__acts { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-3); }
 .rp-state > .rp-box { width: 100%; }
+
+/* Checkout and payment header: wordmark, "Secure checkout", and the way back to the bag (CheckoutPage). */
+.rp-header--slim .rp-header__secure { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.rp-bag-continue { margin: var(--space-6) 0 0; }
+.rp-bag-continue .rp-link { display: inline-flex; align-items: center; gap: var(--space-2); }
+/* The Place order label is longer now (PaymentPages): on a narrow screen it wraps instead of widening the page. */
+.rp-bag-summary .rp-btn { white-space: normal; text-align: center; }
