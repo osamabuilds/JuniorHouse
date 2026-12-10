@@ -132,7 +132,7 @@ jobs:
           path: ${{ github.workspace }}/.nuget/packages
           key: nuget-${{ runner.os }}-${{ hashFiles('src/api/**/*.csproj', 'src/api/Directory.Packages.props', 'src/api/Directory.Build.props') }}
           restore-keys: nuget-${{ runner.os }}-
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: trx-*
           path: ${{ runner.temp }}/trx
